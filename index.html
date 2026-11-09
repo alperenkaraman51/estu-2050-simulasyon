@@ -48,6 +48,10 @@
           <span class="icon-svg text-[16px]" data-icon="query_stats"></span>
           <span>Yatırım &amp; Politika Analizi</span>
         </a>
+        <a class="nav-tab px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5" data-target="ulasim-sec" href="#ulasim-sec">
+          <span class="icon-svg text-[16px]" data-icon="electric_car"></span>
+          <span>Akıllı Ulaşım &amp; E-Ring</span>
+        </a>
       </nav>
     </div>
 
@@ -925,6 +929,201 @@
       </div>
     </section>
 
+    <!-- 6B. AKILLI ULAŞIM & E-RİNG CANLI SİMÜLASYONU (#ulasim-sec) -->
+    <section class="flex flex-col gap-4" id="ulasim-sec">
+      <!-- Bölüm Başlığı & Hızlı Kontroller -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 lg:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">Canlı Mikro-Simülasyon • CBS Uydu Altlığı</span>
+            <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 text-[10px] font-bold uppercase tracking-wider">6 Durak • 2,4 km Ring • 40 Kişilik E-Otobüs</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold font-headline-lg text-gray-900 tracking-tight flex items-center gap-2 mt-0.5">
+            <span class="icon-svg text-primary text-[22px]" data-icon="electric_car"></span>
+            <span>Akıllı Ulaşım &amp; E-Ring Filo Optimizasyon Laboratuvarı</span>
+          </h2>
+          <p class="text-xs text-gray-500">
+            Gerçek uydu görüntüsü üzerinde önerilen e-ring hattı: öğrenciler binalardan duraklara yürür, elektrikli otobüsler taşır ve Doğu Kapı Şarj Hub'ında GES ile şarj olur.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button id="tr-rs" type="button" class="px-3 py-2 rounded-lg bg-gray-100 border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer flex items-center gap-1.5">
+            <span class="icon-svg text-[15px] text-primary" data-icon="autorenew"></span>
+            <span>Günü Yeniden Başlat</span>
+          </button>
+          <button id="tr-vwb" type="button" class="px-3 py-2 rounded-lg bg-primary text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm">
+            <span class="icon-svg text-[15px]" data-icon="hub"></span>
+            <span id="tr-vwb-lbl">Genel Görünüm</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2 Bölgeli Mühendislik Çalışma Tezgâhı (Sol 8 Sütun Harita + KPI, Sağ 4 Sütun Kontrol + Optimizasyon + Telemetri) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Sol Sütun (lg:col-span-8): Uydu Harita Sahnesi + 12 Canlı Telemetri KPI Kartı -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <!-- Uydu Sahne Kartı -->
+          <div class="p-4 lg:p-5 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">İki Eylül Yerleşkesi • Dinamik Trafik &amp; Şarj Telemetrisi</span>
+                <h3 class="text-sm font-bold text-gray-900">Canlı E-Ring Güzergâhı, Durak Kuyrukları ve GES Şarj İstasyonu</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-sky-600"></span>Ring Hattı (2,4 km)
+                </span>
+                <span class="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>Doğu Kapı DC Şarj Hub
+                </span>
+                <span class="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>Durak Yoğunluk Isı Haritası
+                </span>
+              </div>
+            </div>
+
+            <canvas id="tr-scene"></canvas>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500 pt-1 border-t border-gray-100">
+              <span><strong>Duraklar:</strong> 1 Doğu Kapı &amp; Şarj Hub • 2 Güney Binaları • 3 Mühendislik Fak. • 4 Stadyum &amp; Spor • 5 Rektörlük • 6 Kırmızı Çatılı Binalar</span>
+              <span class="text-primary font-semibold">Ölçek: ≈3,4 m/piksel (4,53 km² kalibreli)</span>
+            </div>
+          </div>
+
+          <!-- 12 Canlı Ulaşım Telemetri KPI Kartı -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2.5" id="tr-kp"></div>
+        </div>
+
+        <!-- Sağ Sütun (lg:col-span-4): Parametre Konsolu + Gün Boyu Grafik + Optimizasyon + Filo Telemetrisi -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <!-- Ulaşım Parametre Kontrol Kartı -->
+          <div class="p-4 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-primary/10 text-primary flex items-center justify-center">
+                  <span class="icon-svg text-[15px]" data-icon="tune"></span>
+                </div>
+                <h3 class="text-sm font-bold text-gray-900">E-Ring Operasyon Parametreleri</h3>
+              </div>
+              <span class="text-[10px] font-bold text-primary bg-emerald-50 px-2 py-0.5 rounded">06:00–22:00</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- E-ring araç sayısı -->
+              <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <label for="tr-N" class="font-medium text-gray-700">E-Ring Araç Sayısı</label>
+                  <span class="font-bold text-primary text-[11px]" id="tr-vN">4</span>
+                </div>
+                <input id="tr-N" type="range" min="1" max="12" value="4" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[9px] text-gray-400 mt-1">
+                  <span>1 araç</span><span>12 araç</span>
+                </div>
+              </div>
+
+              <!-- Zirve talep -->
+              <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <label for="tr-D" class="font-medium text-gray-700">Zirve Talep (öğr/sa)</label>
+                  <span class="font-bold text-secondary text-[11px]" id="tr-vD">1200</span>
+                </div>
+                <input id="tr-D" type="range" min="200" max="3000" step="100" value="1200" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[9px] text-gray-400 mt-1">
+                  <span>200</span><span>3.000/sa</span>
+                </div>
+              </div>
+
+              <!-- Simülasyon hızı -->
+              <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <label for="tr-S" class="font-medium text-gray-700">Simülasyon Hızı</label>
+                  <span class="font-bold text-amber-700 text-[11px]" id="tr-vS">300×</span>
+                </div>
+                <input id="tr-S" type="range" min="60" max="1200" step="30" value="300" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[9px] text-gray-400 mt-1">
+                  <span>60×</span><span>1200×</span>
+                </div>
+              </div>
+
+              <!-- Senaryo Seçimi -->
+              <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
+                <label for="tr-SC" class="text-xs font-medium text-gray-700 mb-1">Gün Senaryosu</label>
+                <select id="tr-SC" class="tr-select">
+                  <option value="n">Normal ders günü</option>
+                  <option value="s">Sınav haftası (−%20 talep)</option>
+                  <option value="y">Yağmurlu gün (+%25 talep, yavaş)</option>
+                  <option value="h">Hafta sonu (−%75 talep)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 text-xs font-medium text-gray-700 cursor-pointer">
+              <span class="flex items-center gap-1.5">
+                <span class="icon-svg text-amber-600 text-[15px]" data-icon="solar_power"></span>
+                <span>Akıllı Şarj (GES saatlerine kaydır)</span>
+              </span>
+              <input id="tr-SM" type="checkbox" checked class="w-3.5 h-3.5 rounded" />
+            </label>
+          </div>
+
+          <!-- Gün Boyu: Bekleyen Öğrenci ve GES Üretimi -->
+          <div class="p-4 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between pb-1.5 border-b border-gray-100">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Zaman Serisi (06:00–22:00)</span>
+                <h3 class="text-xs font-bold text-gray-900">Gün Boyu: Bekleyen Öğrenci &amp; GES Üretimi</h3>
+              </div>
+              <div class="flex items-center gap-2 text-[10px]">
+                <span class="flex items-center gap-1 text-gray-600"><span class="w-2.5 h-2 rounded bg-amber-500"></span>GES Üretimi</span>
+                <span class="flex items-center gap-1 text-gray-600"><span class="w-2.5 h-2 rounded" style="background:#e5484d"></span>Bekleyen</span>
+              </div>
+            </div>
+            <canvas id="tr-chart"></canvas>
+          </div>
+
+          <!-- Optimizasyon: En Düşük Toplam Maliyetli Filo -->
+          <div class="p-4 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-gray-100">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-primary">Endüstri Mühendisliği Karar Modeli</span>
+                <h3 class="text-xs font-bold text-gray-900">Optimizasyon: En Düşük Toplam Maliyetli Filo</h3>
+              </div>
+              <button id="tr-opt" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#1F7A5A] text-white text-[11px] font-bold cursor-pointer shadow-sm shrink-0">
+                Optimum Filoyu Bul
+              </button>
+            </div>
+            <p class="text-[11px] text-gray-500">
+              1–12 araç için tam gün simüle edilir; filo + enerji + bekleme zamanı + vazgeçen yolcu maliyeti toplanır.
+            </p>
+            <div id="tr-optT" class="text-xs font-bold text-primary bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 hidden"></div>
+            <div class="tr-bars" id="tr-bars"></div>
+            <div class="flex flex-wrap items-center gap-3 text-[10px] text-gray-500 pt-1 border-t border-gray-100">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded" style="background:#0f9d6b"></span>Filo ($140/gün)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded" style="background:#f0a020"></span>Bekleme ($3/sa)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded" style="background:#e5484d"></span>Vazgeçen + Enerji</span>
+            </div>
+          </div>
+
+          <!-- Filo Telemetrisi Tablosu -->
+          <div class="p-4 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between pb-1.5 border-b border-gray-100">
+              <h3 class="text-xs font-bold text-gray-900">Canlı Filo Telemetrisi</h3>
+              <span class="text-[10px] text-gray-500">100 kWh LFP Batarya • 40 Yolcu Kapasite</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="tr-tel-table" id="tr-tel"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metodoloji ve Kalibrasyon Notu -->
+      <div class="p-3.5 rounded-xl bg-white border border-gray-200 shadow-sm text-[11px] text-gray-500 leading-relaxed">
+        <strong class="text-gray-700">Metodoloji &amp; Kalibrasyon Parametreleri:</strong>
+        Altlık, yüklenen Google Earth görüntüsüdür; kırmızı çizgi kampüs sınırıdır. Güzergâh ve durak yerleri görüntüden elle çizilmiş tahmindir, mevcut bir hat değil önerilen bir hattır. Ölçek ≈3,4 m/piksel (kampüs alanı 4,53 km²’ye göre kalibre). Varsayımlar: 6 m/s, 40 kişilik e-otobüs, 0,85 kWh/km + yolcu başına 0,012 kWh/km + 6 kW klima, 100 kWh batarya, 150 kW şarj (%80 üzerinde azalır), azami 30 km/sa, talebe göre durma, ders çıkışı yoğunlukları, araç takip mesafesi, araç başına 140 $/gün (amortisman + şoför), öğrenci zamanı 3 $/saat, vazgeçen yolcu 2 $, şebeke 0,14 $/kWh. Bu bir öğretici modeldir; gerçek veriyle kalibre edilmelidir.
+      </div>
+    </section>
+
     <!-- 7. ALT BİLGİ & AKADEMİK BEYAN -->
     <footer class="flex flex-col gap-3 mb-6">
       <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
@@ -1442,6 +1641,7 @@
     el('fmea-summary').innerHTML = 'Aktif Senaryo ile Genel Risk Düşüşü: <strong>%' + riskDrop + '</strong>';
 
     // 6. Topoloji Düğümleri ve Altbilgi
+    window.estuCurrentKwp = r.kwp;
     el('node-1-meta').textContent = 'Otonomi: ' + r.autoW + ' Gün Rezerv';
     el('node-2-desc').textContent = fmtInt(r.kwp) + ' kWp çatı panelleri ve ' + p.battery.toFixed(1) + ' MWh lityum-iyon mikroşebeke depolama.';
     el('node-2-meta').textContent = 'Yaz Fazlası: %' + expPct + ' Şebeke';
@@ -1582,10 +1782,543 @@
     }
   }
 
+  // 7. AKILLI ULAŞIM & E-RİNG CANLI SİMÜLASYONU (initTransitSim)
+  function initTransitSim() {
+    var cv = el('tr-scene');
+    var ch = el('tr-chart');
+    if (!cv || !ch) return;
+    var cx = cv.getContext('2d');
+    var cc = ch.getContext('2d');
+
+    var K = 6, V = 6, CAP = 40, DAY = 57600, BAT = 100, KWH = 1.3;
+    var L = 2400;
+    var P = [0, 1, 2, 3, 4, 5].map(function (i) { return i * L / K; });
+    var g = function (h, m, s) { return Math.exp(-Math.pow(h - m, 2) / (2 * s * s)); };
+    var prof = function (h) { return Math.min(1, 0.12 + 0.9 * g(h, 8.5, 1.1) + 0.55 * g(h, 12.5, 1.3) + 0.95 * g(h, 17, 1.4)); };
+    var irr = function (h) { return h < 6 || h > 20 ? 0 : Math.pow(Math.sin(Math.PI * (h - 6) / 14), 1.3); };
+    var VMAX = 8.3, ACC = 1.0, DEC = 1.1;
+    var SCN = { n: { m: 1, v: 1 }, s: { m: 0.8, v: 1 }, y: { m: 1.25, v: 0.85 }, h: { m: 0.25, v: 1 } };
+
+    function mk(N, dem, seed, smart, vis) {
+      var a = seed;
+      var rnd = function () {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        var t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+      var sc = SCN[el('tr-SC').value] || SCN.n;
+      var S = {
+        t: 0, N: N, dem: dem * sc.m, vf: sc.v, smart: smart, rnd: rnd, acc: 0,
+        q: Array.from({ length: K }, function () { return []; }),
+        b: [], w: 0, srv: 0, ab: 0, km: 0, kwh: 0, occ: 0, oT: 0,
+        hist: [], ev: [], vis: vis, last: Array(K).fill(-1), hs: 0, hn: 0, hq: 0
+      };
+      for (var i = 0; i < N; i++) {
+        S.b.push({ s: i * L / N, v: 0, pax: [], dw: 0, last: -1, soc: (0.55 + rnd() * 0.4) * BAT, f: 0.9 + rnd() * 0.2, chg: false });
+      }
+      return S;
+    }
+
+    function step(S, dt) {
+      S.t += dt;
+      var h = 6 + S.t / 3600, mn = (h % 1) * 60;
+      var burst = (h >= 8 && h <= 17) ? 1 + 1.6 * Math.exp(-Math.pow((mn - 26) / 3.5, 2) / 2) : 1;
+      S.acc += S.dem * prof(h) * burst / 3600 * dt;
+      var inb = g(h, 8.3, 1.2), outb = g(h, 17, 1.5);
+      var wo = [1 + 6 * inb, 1, 1, 1, 1, 1], wd = [1 + 6 * outb, 1, 1, 1, 1, 1];
+      var pick = function (w, ex) {
+        var t = 0;
+        for (var i = 0; i < K; i++) if (i !== ex) t += w[i];
+        var r = S.rnd() * t;
+        for (var j = 0; j < K; j++) {
+          if (j === ex) continue;
+          r -= w[j];
+          if (r <= 0) return j;
+        }
+        return K - 1;
+      };
+      while (S.acc >= 1) {
+        S.acc--;
+        var o = pick(wo, -1), d = pick(wd, o);
+        S.q[o].push({ t: S.t, d: d });
+        if (S.vis) S.ev.push({ t: S.t, o: o });
+      }
+      for (var qi = 0; qi < S.q.length; qi++) {
+        var q = S.q[qi];
+        while (q.length && S.t - q[0].t > 1500) { q.shift(); S.ab++; }
+      }
+      for (var bi = 0; bi < S.b.length; bi++) {
+        var b = S.b[bi];
+        if (b.chg) {
+          var p = b.soc < 0.8 * BAT ? 150 : 150 - (b.soc / BAT - 0.8) / 0.2 * 110;
+          b.soc = Math.min(BAT, b.soc + p / 3600 * dt);
+          if (b.soc >= 0.9 * BAT) b.chg = false;
+          b.v = 0;
+          continue;
+        }
+        if (b.dw > 0) {
+          b.dw -= dt; b.v = 0;
+          b.soc = Math.max(0, b.soc - 6 / 3600 * dt);
+          S.kwh += 6 / 3600 * dt;
+          continue;
+        }
+        b.f = Math.min(1.1, Math.max(0.8, b.f + (S.rnd() - 0.5) * 0.02));
+        var ns = 0, dist = 1e9;
+        for (var k = 0; k < K; k++) {
+          var dk = (P[k] - b.s + L) % L;
+          if (dk < dist && !(dk < 1 && b.last === k)) { dist = dk; ns = k; }
+        }
+        var low = ns === 0 && b.soc < 0.3 * BAT, qn = S.q[ns];
+        var need = b.pax.some(function (dest) { return dest === ns; }) || low || (qn.length > 0 && b.pax.length < CAP);
+        var vt = VMAX * b.f * S.vf;
+        if (need) vt = Math.min(vt, Math.sqrt(2 * DEC * Math.max(0, dist - 0.3)));
+        else if (dist < 25) vt = Math.min(vt, 5);
+        var gap = 1e9;
+        for (var oi = 0; oi < S.b.length; oi++) {
+          var ob = S.b[oi];
+          if (ob !== b && !ob.chg) {
+            var dg = (ob.s - b.s + L) % L;
+            if (dg < 0.01) dg = oi < bi ? 0 : L;
+            if (dg < gap) gap = dg;
+          }
+        }
+        if (gap < 90) vt = Math.min(vt, Math.sqrt(2 * DEC * Math.max(0, gap - 12)));
+        b.v += Math.max(-(gap < 25 ? 4 : DEC) * dt, Math.min(ACC * dt, vt - b.v));
+        var mv = b.v * dt;
+        if (need && dist <= Math.max(mv + 0.3, 0.8)) {
+          b.s = P[ns]; b.v = 0; b.last = ns;
+          var before = b.pax.length;
+          b.pax = b.pax.filter(function (dest) { return dest !== ns; });
+          var al = before - b.pax.length, bo = 0;
+          if (!low) {
+            while (qn.length && b.pax.length < CAP) {
+              var px = qn.shift();
+              b.pax.push(px.d); S.w += S.t - px.t; S.srv++; bo++;
+            }
+          }
+          b.dw = 5 + (al * 1.2 + bo * 2) / 2;
+          if (low) b.chg = true;
+          if (ns === 3) {
+            if (S.last[3] >= 0) { var hh = S.t - S.last[3]; S.hs += hh; S.hq += hh * hh; S.hn++; }
+            S.last[3] = S.t;
+          }
+        } else {
+          b.s = (b.s + mv) % L;
+          S.km += mv / 1000;
+          var e = (0.85 + 0.012 * b.pax.length) * mv / 1000 + 6 / 3600 * dt;
+          b.soc = Math.max(0, b.soc - e);
+          S.kwh += e;
+          if (b.v > 0.1) { S.occ += b.pax.length / CAP * dt; S.oT += dt; }
+          if (b.last >= 0 && (b.s - P[b.last] + L) % L > 5) b.last = -1;
+        }
+      }
+      if (Math.floor(S.t / 120) !== Math.floor((S.t - dt) / 120)) {
+        S.hist.push({
+          t: S.t,
+          q: S.q.reduce(function (a, qArr) { return a + qArr.length; }, 0),
+          pv: irr(h)
+        });
+      }
+    }
+
+    function econ(S) {
+      var kwh = S.kwh / 0.92, sh = S.smart ? 0.82 : 0.38;
+      var en = kwh * (sh * 0.03 + (1 - sh) * 0.14);
+      var fl = S.N * 140 * (S.t / DAY), wt = S.w / 3600 * 3, ab = S.ab * 2;
+      return { kwh: kwh, sh: sh, en: en, fl: fl, wt: wt, ab: ab, tot: fl + en + wt + ab, co2: S.km * 1.3 - kwh * 0.45 * (1 - sh) };
+    }
+
+    var IMGC = new Image(); IMGC.src = './assets/campus-near.jpg';
+    var IMG = new Image(); IMG.src = './assets/campus-overview.jpg';
+    var MPP = 3.4, VW = { y: { x: 690, y: 190, w: 410, h: 254 }, g: { x: 0, y: 0, w: 1170, h: 672 } };
+    var vw = VW.y, vk = 1, W = 410, H = 254, pts = [], cum = [], LPx = 0, SPi = [];
+    var ROUTE = [[1012, 358], [975, 392], [930, 404], [860, 404], [790, 402], [752, 392], [737, 350], [742, 322], [775, 300], [808, 284], [850, 282], [885, 282], [897, 298], [923, 333], [953, 353], [983, 364]];
+    var STOP = [
+      { n: 'Doğu Kapı & Şarj Hub', p: [1012, 358], b: [1036, 362] },
+      { n: 'Güney Binaları', p: [868, 404], b: [868, 372] },
+      { n: 'Mühendislik Fakültesi', p: [740, 336], b: [728, 352] },
+      { n: 'Stadyum & Spor Salonu', p: [808, 284], b: [815, 255] },
+      { n: 'Rektörlük', p: [885, 282], b: [884, 254] },
+      { n: 'Kırmızı Çatılı Binalar', p: [923, 333], b: [940, 305] }
+    ];
+
+    function fit(c) {
+      var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      var rw = r.width || 410, rh = r.height || 254;
+      c.width = rw * d; c.height = rh * d;
+      c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
+      return [rw, rh];
+    }
+
+    function at(s) {
+      var u = ((s % L + L) % L) / L * LPx;
+      var lo = 0, hi = cum.length - 1;
+      while (hi - lo > 1) { var m = (lo + hi) >> 1; if (cum[m] <= u) lo = m; else hi = m; }
+      var f = (u - cum[lo]) / ((cum[hi] - cum[lo]) || 1), a = pts[lo], b = pts[hi];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0])];
+    }
+
+    function route() {
+      pts = [];
+      var m = ROUTE.length;
+      for (var i = 0; i < m; i++) {
+        var p = [ROUTE[(i + m - 1) % m], ROUTE[i], ROUTE[(i + 1) % m], ROUTE[(i + 2) % m]];
+        for (var j = 0; j < 24; j++) {
+          var t = j / 24, t2 = t * t, t3 = t2 * t;
+          var fn = function (k) {
+            return 0.5 * (2 * p[1][k] + (-p[0][k] + p[2][k]) * t + (2 * p[0][k] - 5 * p[1][k] + 4 * p[2][k] - p[3][k]) * t2 + (-p[0][k] + 3 * p[1][k] - 3 * p[2][k] + p[3][k]) * t3);
+          };
+          pts.push([fn(0), fn(1)]);
+        }
+      }
+      pts.push(pts[0]);
+      cum = [0];
+      for (var idx = 1; idx < pts.length; idx++) {
+        cum.push(cum[idx - 1] + Math.hypot(pts[idx][0] - pts[idx - 1][0], pts[idx][1] - pts[idx - 1][1]));
+      }
+      LPx = cum[cum.length - 1];
+      L = LPx * MPP;
+      P = STOP.map(function (s, k) {
+        if (!k) return 0;
+        var bi = 0, bd = 1e9;
+        for (var i = 0; i < pts.length - 1; i++) {
+          var d = Math.hypot(pts[i][0] - s.p[0], pts[i][1] - s.p[1]);
+          if (d < bd) { bd = d; bi = i; }
+        }
+        return cum[bi] * MPP;
+      });
+      SPi = P.map(function (p) {
+        var pos = at(p), x = pos[0], y = pos[1], a = pos[2];
+        var ox = Math.sin(a), oy = -Math.cos(a);
+        if ((x - 870) * ox + (y - 340) * oy < 0) { ox = -ox; oy = -oy; }
+        return { x: x, y: y, ox: ox, oy: oy };
+      });
+    }
+
+    function build() {
+      var dim = fit(cv); W = dim[0]; H = dim[1];
+      fit(ch);
+      vk = W / vw.w;
+    }
+
+    function setView(k) {
+      vw = VW[k];
+      cv.style.aspectRatio = vw.w + '/' + vw.h;
+      build();
+      var lbl = el('tr-vwb-lbl') || el('tr-vwb');
+      if (lbl) lbl.textContent = k === 'y' ? 'Genel Görünüm' : 'Yakın Görünüm';
+    }
+
+    var X = function (x) { return (x - vw.x) * vk; };
+    var Y = function (y) { return (y - vw.y) * vk; };
+    var tag = function (t, x, y, sz) {
+      sz = sz || 10;
+      cx.font = '500 ' + sz + 'px ui-monospace,Menlo,Consolas,monospace';
+      var w = cx.measureText(t).width + 9;
+      cx.fillStyle = 'rgba(12,18,22,.74)';
+      cx.beginPath();
+      if (cx.roundRect) cx.roundRect(x - w / 2, y - sz / 2 - 3, w, sz + 6, 3);
+      else cx.rect(x - w / 2, y - sz / 2 - 3, w, sz + 6);
+      cx.fill();
+      cx.fillStyle = '#e8eef0';
+      cx.textAlign = 'center';
+      cx.fillText(t, x, y + sz / 3);
+    };
+
+    var S, seed = 7, pause = 0;
+    function reset() {
+      S = mk(Number(el('tr-N').value), Number(el('tr-D').value), seed, el('tr-SM').checked, 1);
+    }
+
+    function drawScene() {
+      var h = 6 + S.t / 3600, ir = irr(h), day = Math.min(1, ir * 2.4 + (h >= 6 && h <= 20 ? 0.18 : 0)), nA = 0.5 * (1 - day), near = vw === VW.y, zs = near ? 1 : 0.55;
+      cx.textAlign = 'center'; cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+      if (near && IMGC.complete && IMGC.naturalWidth) {
+        cx.drawImage(IMGC, (vw.x - 690) * 3, (vw.y - 190) * 3, vw.w * 3, vw.h * 3, 0, 0, W, H);
+      } else if (IMG.complete && IMG.naturalWidth) {
+        cx.drawImage(IMG, vw.x, vw.y, vw.w, vw.h, 0, 0, W, H);
+      } else {
+        cx.fillStyle = '#2d3b34'; cx.fillRect(0, 0, W, H);
+      }
+
+      cx.beginPath();
+      pts.forEach(function (p, i) { if (i) cx.lineTo(X(p[0]), Y(p[1])); else cx.moveTo(X(p[0]), Y(p[1])); });
+      cx.lineJoin = 'round';
+      cx.lineWidth = near ? 7 : 4; cx.strokeStyle = 'rgba(255,255,255,.92)'; cx.stroke();
+      cx.lineWidth = near ? 4 : 2; cx.strokeStyle = '#1a73e8'; cx.stroke();
+
+      for (var s = 40; s < L; s += 110) {
+        var pos = at(s);
+        cx.save(); cx.translate(X(pos[0]), Y(pos[1])); cx.rotate(pos[2]);
+        cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(3.5, 0); cx.lineTo(-2.5, -3.2); cx.lineTo(-2.5, 3.2); cx.fill();
+        cx.restore();
+      }
+
+      var hx = X(992), hy = Y(366), nch = S.b.filter(function (b) { return b.chg; }).length, u = vk / 2.5 * zs;
+      cx.fillStyle = '#222a30'; cx.fillRect(hx - 2, hy - 2, 44 * u + 6, 16 * u + 4);
+      for (var ci = 0; ci < 3; ci++) {
+        cx.fillStyle = '#6b757b'; cx.fillRect(hx + 1 + ci * 14 * u, hy, 11 * u, 12 * u);
+        cx.fillStyle = ci < nch ? '#3ddc97' : '#8a949a';
+        cx.beginPath(); cx.arc(hx + 6 * u + ci * 14 * u, hy + 3, 1.8, 0, 7); cx.fill();
+      }
+
+      while (S.ev.length && S.t - S.ev[0].t > 40) S.ev.shift();
+      cx.fillStyle = 'rgba(255,250,235,.95)';
+      for (var ei = 0; ei < S.ev.length; ei++) {
+        var e = S.ev[ei], pr = Math.min(1, (S.t - e.t) / 40), bld = STOP[e.o].b, qPos = SPi[e.o];
+        cx.beginPath();
+        cx.arc(X(bld[0] + (qPos.x + qPos.ox * 5 - bld[0]) * pr), Y(bld[1] + (qPos.y + qPos.oy * 5 - bld[1]) * pr), 1.6 * zs + 0.4, 0, 7);
+        cx.fill();
+      }
+
+      for (var k = 0; k < K; k++) {
+        var q = S.q[k], o = SPi[k], px = X(o.x + o.ox * 5), py = Y(o.y + o.oy * 5);
+        if (q.length) {
+          var wm = (S.t - q[0].t) / 60, hue = 120 - Math.min(wm / 20, 1) * 120, r = (8 + Math.sqrt(q.length) * 4) * zs + 3;
+          var gx = px + o.ox * r * 0.5, gy = py + o.oy * r * 0.5, gr = cx.createRadialGradient(gx, gy, 0, gx, gy, r);
+          gr.addColorStop(0, 'hsla(' + hue + ',90%,50%,.75)');
+          gr.addColorStop(1, 'hsla(' + hue + ',90%,50%,0)');
+          cx.fillStyle = gr; cx.fillRect(gx - r, gy - r, 2 * r, 2 * r);
+          if (near) tag(String(q.length), px + o.ox * (r + 9), py + o.oy * (r + 9), 9);
+        }
+        cx.fillStyle = '#fff'; cx.strokeStyle = '#1a73e8'; cx.lineWidth = 2.5;
+        cx.beginPath(); cx.arc(X(o.x), Y(o.y), near ? 9 : 5.5, 0, 7); cx.fill(); cx.stroke();
+        cx.fillStyle = '#0b3a8a'; cx.font = '700 ' + (near ? 11 : 8) + 'px system-ui'; cx.textAlign = 'center';
+        cx.fillText(k + 1, X(o.x), Y(o.y) + (near ? 4 : 3));
+      }
+
+      S.b.forEach(function (b, i) {
+        var pos = at(b.s), bx = pos[0], by = pos[1], ba = pos[2], f = b.pax.length / CAP;
+        var len = Math.max(near ? 13 : 7, 12 / MPP * vk), wd = len * 0.42;
+        cx.save(); cx.translate(X(bx), Y(by)); cx.rotate(ba);
+        cx.fillStyle = 'rgba(0,0,0,.35)'; cx.fillRect(-len / 2 + 1, -wd / 2 + 1.5, len, wd);
+        cx.fillStyle = '#f2f5f6'; cx.strokeStyle = '#4b5b63'; cx.lineWidth = 0.8;
+        cx.beginPath();
+        if (cx.roundRect) cx.roundRect(-len / 2, -wd / 2, len, wd, 1.5);
+        else cx.rect(-len / 2, -wd / 2, len, wd);
+        cx.fill(); cx.stroke();
+        cx.fillStyle = 'hsl(' + (135 - f * 125) + ' 70% 40%)';
+        cx.fillRect(-len / 2 + 1.5, -wd * 0.16, (len - 3) * Math.max(0.1, f), wd * 0.32);
+        cx.fillStyle = '#1d3446'; cx.fillRect(len / 2 - 2.4, -wd / 2 + 0.8, 1.8, wd - 1.6);
+        if (b.chg) { cx.strokeStyle = '#3ddc97'; cx.lineWidth = 1.3; cx.strokeRect(-len / 2 - 1.5, -wd / 2 - 1.5, len + 3, wd + 3); }
+        if (nA > 0.1) {
+          cx.globalCompositeOperation = 'lighter';
+          var gr = cx.createLinearGradient(len / 2, 0, len / 2 + 30, 0);
+          gr.addColorStop(0, 'rgba(255,240,180,' + (nA * 0.9) + ')');
+          gr.addColorStop(1, 'rgba(255,240,180,0)');
+          cx.fillStyle = gr;
+          cx.beginPath(); cx.moveTo(len / 2, -wd / 3); cx.lineTo(len / 2 + 30, -wd * 1.3); cx.lineTo(len / 2 + 30, wd * 1.3); cx.lineTo(len / 2, wd / 3); cx.fill();
+          cx.globalCompositeOperation = 'source-over';
+        }
+        cx.restore();
+        if (near) tag('E' + (i + 1) + '·' + b.pax.length, X(bx), Y(by) - 13, 8.5);
+      });
+
+      cx.fillStyle = 'rgba(6,10,30,' + nA + ')'; cx.fillRect(0, 0, W, H);
+      if (ir > 0 && ir < 0.25) { cx.fillStyle = 'rgba(255,160,90,' + (0.1 * (1 - ir / 0.25)) + ')'; cx.fillRect(0, 0, W, H); }
+
+      if (near) {
+        STOP.forEach(function (s, k) {
+          var o = SPi[k], lx = Math.min(W - 80, Math.max(80, X(o.x) + o.ox * 60)), ly = Math.min(H - 16, Math.max(16, Y(o.y) + o.oy * 40));
+          cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 1;
+          cx.beginPath(); cx.moveTo(X(o.x), Y(o.y)); cx.lineTo(lx, ly); cx.stroke();
+          tag((k + 1) + ' ' + s.n, lx, ly, 10);
+        });
+      } else {
+        tag('Kampüs sınırı (kırmızı) · ring hattı (mavi)', W / 2, H - 14, 10);
+        tag('Pist alanı', W * 0.35, H * 0.62, 10);
+      }
+
+      cx.textAlign = 'left'; cx.font = '600 14px ui-monospace,Menlo,Consolas,monospace';
+      var clk = String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.floor((h % 1) * 60)).padStart(2, '0') + '  GHI ' + Math.round(ir * 850) + ' W/m²';
+      var tw = cx.measureText(clk).width + 18;
+      cx.fillStyle = 'rgba(12,18,22,.78)';
+      cx.beginPath();
+      if (cx.roundRect) cx.roundRect(10, 10, tw, 28, 6);
+      else cx.rect(10, 10, tw, 28);
+      cx.fill();
+      cx.fillStyle = '#e8eef0'; cx.fillText(clk, 19, 29);
+
+      var mScale = 200 / MPP * vk;
+      cx.fillStyle = 'rgba(12,18,22,.7)'; cx.fillRect(10, H - 34, mScale + 16, 26);
+      cx.strokeStyle = '#fff'; cx.lineWidth = 2;
+      cx.beginPath(); cx.moveTo(18, H - 16); cx.lineTo(18 + mScale, H - 16); cx.moveTo(18, H - 20); cx.lineTo(18, H - 12); cx.moveTo(18 + mScale, H - 20); cx.lineTo(18 + mScale, H - 12); cx.stroke();
+      cx.fillStyle = '#fff'; cx.font = '10px ui-monospace,monospace'; cx.fillText('200 m', 22, H - 24);
+
+      cx.fillStyle = 'rgba(12,18,22,.7)'; cx.fillRect(W - 40, 10, 30, 40);
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(W - 25, 14); cx.lineTo(W - 19, 32); cx.lineTo(W - 31, 32); cx.closePath(); cx.fill();
+      cx.textAlign = 'center'; cx.fillText('K', W - 25, 46);
+    }
+
+    route();
+
+    function tel() {
+      var t = el('tr-tel');
+      if (!t) return;
+      var r = '<thead><tr><th>Araç</th><th>Durum</th><th>Yolcu</th><th>Batarya</th><th>Hız</th></tr></thead><tbody>';
+      S.b.forEach(function (b, i) {
+        var st = b.chg ? '<span class="text-emerald-700 font-bold">Şarjda</span>' : (b.dw > 0 ? '<span class="text-amber-700 font-medium">Durakta</span>' : 'Seyirde');
+        var p = b.soc / BAT * 100;
+        var col = p < 30 ? '#e5484d' : '#1F7A5A';
+        r += '<tr><td class="font-bold">E' + (i + 1) + '</td><td>' + st + '</td><td>' + b.pax.length + '/' + CAP + '</td><td><span class="tr-soc" style="width:' + (p * 0.55) + 'px;background:' + col + '"></span>%' + Math.round(p) + '</td><td>' + Math.round(b.v * 3.6) + ' km/sa</td></tr>';
+      });
+      r += '</tbody>';
+      t.innerHTML = r;
+    }
+
+    function drawChart() {
+      var r = ch.getBoundingClientRect(), w = r.width || 320, h = r.height || 145;
+      cc.clearRect(0, 0, w, h);
+      var isDark = document.documentElement.classList.contains('dark');
+      cc.strokeStyle = isDark ? '#1e2f26' : '#e2e8f0';
+      cc.fillStyle = isDark ? '#94a3b8' : '#64748b';
+      cc.font = '10px system-ui';
+      cc.textAlign = 'center';
+      for (var hr = 6; hr <= 22; hr += 2) {
+        var x = (hr - 6) / 16 * w;
+        cc.beginPath(); cc.moveTo(x, 0); cc.lineTo(x, h - 14); cc.stroke();
+        cc.fillText(hr + ':00', Math.min(Math.max(x, 14), w - 14), h - 3);
+      }
+      cc.beginPath(); cc.moveTo(0, h - 14);
+      for (var i = 0; i <= 160; i++) {
+        var hr2 = 6 + i / 10;
+        cc.lineTo(i / 160 * w, h - 14 - irr(hr2) * (h - 24));
+      }
+      cc.lineTo(w, h - 14);
+      cc.fillStyle = 'rgba(240,160,32,.28)'; cc.fill();
+
+      var mx = Math.max.apply(null, [60].concat(S.hist.map(function (p) { return p.q; })));
+      cc.beginPath();
+      S.hist.forEach(function (p, i) {
+        var x = p.t / DAY * w, y = h - 14 - p.q / mx * (h - 24);
+        if (i) cc.lineTo(x, y); else cc.moveTo(x, y);
+      });
+      cc.strokeStyle = '#e5484d'; cc.lineWidth = 2; cc.stroke(); cc.lineWidth = 1;
+    }
+
+    var KP = [
+      ['wt', 'Ort. Bekleme', 'text-gray-900'],
+      ['oc', 'Hat Doluluk', 'text-primary'],
+      ['sv', 'Taşınan Yolcu', 'text-gray-900'],
+      ['ab', 'Vazgeçen Yolcu', 'text-[#ba1a1a]'],
+      ['kw', 'Tüketim (kWh)', 'text-gray-900'],
+      ['sh', 'GES Şarj Payı', 'text-primary'],
+      ['co', 'CO₂ Azaltımı', 'text-emerald-700'],
+      ['tc', 'Günlük Maliyet', 'text-gray-900'],
+      ['pv', 'GES Anlık Güç', 'text-amber-700'],
+      ['ch', 'Ring + Şarj Çekiş', 'text-secondary'],
+      ['hw', 'Sefer Aralığı', 'text-gray-900'],
+      ['cv', 'Aralık Değişkenliği', 'text-gray-700']
+    ];
+    var kpContainer = el('tr-kp');
+    if (kpContainer) {
+      kpContainer.innerHTML = KP.map(function (item) {
+        return '<div class="kpi-card p-2.5 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col justify-between">' +
+          '<span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 truncate">' + item[1] + '</span>' +
+          '<span id="tr_k_' + item[0] + '" class="text-base sm:text-lg font-extrabold font-display-lg tracking-tight mt-0.5 ' + item[2] + '">–</span>' +
+          '</div>';
+      }).join('');
+    }
+
+    function kpis() {
+      var e = econ(S);
+      var set = function (i, v) { var node = el('tr_k_' + i); if (node) node.textContent = v; };
+      set('wt', S.srv ? (S.w / S.srv / 60).toFixed(1) + ' dk' : '–');
+      set('oc', S.oT ? Math.round(S.occ / S.oT * 100) + '%' : '–');
+      set('sv', S.srv.toLocaleString('tr-TR'));
+      set('ab', S.ab.toLocaleString('tr-TR'));
+      set('kw', Math.round(e.kwh).toLocaleString('tr-TR'));
+      set('sh', '%' + Math.round(e.sh * 100));
+      set('co', Math.round(e.co2).toLocaleString('tr-TR') + ' kg');
+      set('tc', '$' + Math.round(e.tot).toLocaleString('tr-TR'));
+      var hh = 6 + S.t / 3600;
+      var activeKwp = window.estuCurrentKwp || 8420;
+      set('pv', Math.round(activeKwp * 0.82 * irr(hh)).toLocaleString('tr-TR') + ' kW');
+      set('ch', Math.round(S.b.reduce(function (a, b) {
+        return a + (b.chg ? (b.soc < 0.8 * BAT ? 150 : 100) : b.dw > 0 ? 6 : (0.85 + 0.012 * b.pax.length) * b.v * 3.6 + 6);
+      }, 0)) + ' kW');
+      var mh = S.hn ? S.hs / S.hn : 0;
+      set('hw', S.hn ? (mh / 60).toFixed(1) + ' dk' : '–');
+      set('cv', S.hn > 2 ? (Math.sqrt(Math.max(0, S.hq / S.hn - mh * mh)) / mh > 0 ? (Math.sqrt(Math.max(0, S.hq / S.hn - mh * mh)) / mh).toFixed(2) : '0') : '–');
+      tel();
+    }
+
+    function runOpt() {
+      var D = Number(el('tr-D').value), sm = el('tr-SM').checked, res = [];
+      for (var n = 1; n <= 12; n++) {
+        var s = mk(n, D, 42, sm);
+        while (s.t < DAY) step(s, 2);
+        s.t = DAY;
+        var e = econ(s);
+        res.push({ n: n, fl: e.fl, wt: e.wt, ot: e.ab + e.en, tot: e.tot });
+      }
+      var best = res.reduce(function (a, b) { return b.tot < a.tot ? b : a; });
+      var mx = Math.max.apply(null, res.map(function (r) { return r.tot; }));
+      el('tr-bars').innerHTML = res.map(function (r) {
+        return '<div class="tr-col ' + (r === best ? 'best' : '') + '">$' + (Math.round(r.tot / 100) / 10) + 'k' +
+          '<i style="height:' + (r.fl / mx * 82) + 'px;background:#0f9d6b"></i>' +
+          '<i style="height:' + (r.wt / mx * 82) + 'px;background:#f0a020"></i>' +
+          '<i style="height:' + (r.ot / mx * 82) + 'px;background:#e5484d"></i>' +
+          '<span class="font-bold mt-0.5">' + r.n + '</span></div>';
+      }).join('');
+      var optT = el('tr-optT');
+      if (optT) {
+        optT.classList.remove('hidden');
+        optT.textContent = 'Optimum Filo: ' + best.n + ' E-Otobüs • Günlük Toplam Maliyet ≈ $' + Math.round(best.tot).toLocaleString('tr-TR');
+      }
+      el('tr-N').value = best.n;
+      el('tr-vN').textContent = best.n;
+      reset();
+    }
+
+    el('tr-opt').addEventListener('click', runOpt);
+    el('tr-rs').addEventListener('click', function () { seed++; reset(); });
+    el('tr-vwb').addEventListener('click', function () { setView(vw === VW.y ? 'g' : 'y'); });
+
+    ['N', 'D', 'S'].forEach(function (k) {
+      var inp = el('tr-' + k);
+      if (!inp) return;
+      inp.addEventListener('input', function () {
+        el('tr-v' + k).textContent = inp.value + (k === 'S' ? '×' : '');
+        if (k !== 'S') reset();
+      });
+    });
+
+    el('tr-SM').addEventListener('change', reset);
+    el('tr-SC').addEventListener('change', reset);
+    window.addEventListener('resize', build);
+
+    var fr = 0, last = performance.now(), carry = 0;
+    function loop(now) {
+      var dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (S.t >= DAY) {
+        pause += dt;
+        if (pause > 3) { pause = 0; seed++; reset(); }
+      } else {
+        carry += Number(el('tr-S').value) * dt;
+        var n = Math.floor(carry);
+        carry -= n;
+        for (var i = 0; i < n && S.t < DAY; i++) step(S, 1);
+      }
+      drawScene();
+      if (fr++ % 6 === 0) { kpis(); drawChart(); }
+      requestAnimationFrame(loop);
+    }
+
+    IMGC.onload = function () { drawScene(); };
+    IMG.onload = function () { drawScene(); };
+    build();
+    reset();
+    requestAnimationFrame(loop);
+  }
+
   // Başlangıç yüklemesi
   renderIcons();
   bindEvents();
   sync(5000);
+  initTransitSim();
 })();
 </script>
 </body>
