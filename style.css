@@ -4,51 +4,53 @@
    ========================================================================== */
 
 :root {
-  --bg-surface: #F6F7F4;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F9FAFB;
-  --bg-muted: #F3F4F6;
-  --border-color: #E5E7EB;
-  --border-subtle: #F3F4F6;
-  --text-main: #111827;
-  --text-secondary: #374151;
-  --text-muted: #6B7280;
-  --text-faint: #9CA3AF;
-  --primary: #1F7A5A;
-  --primary-hover: #186047;
-  --primary-soft: rgba(31, 122, 90, 0.1);
-  --secondary: #0284C7;
-  --amber: #D97706;
-  --danger: #BA1A1A;
-  --header-bg: rgba(255, 255, 255, 0.95);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --chart-grid: #F3F4F6;
-  --chart-axis: #E5E7EB;
-  --chart-label: #6B7280;
+  --bg-surface: #FFFFFF;
+  --bg-card: #F3F3F4;
+  --bg-subtle: #FFFFFF;
+  --bg-muted: #EAEAEB;
+  --border-color: #E0DFDF;
+  --border-subtle: #E8E7E7;
+  --text-main: #131314;
+  --text-secondary: #2C2B30;
+  --text-muted: #66646D;
+  --text-faint: #929099;
+  --primary: #131314;
+  --primary-hover: #2C2B30;
+  --primary-soft: rgba(19, 19, 20, 0.07);
+  --accent-emerald: #1F7A5A;
+  --secondary: #2A5C8A;
+  --amber: #C87A19;
+  --danger: #C93B3B;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --shadow-sm: none;
+  --chart-grid: #EAEAEB;
+  --chart-axis: #D8D7D7;
+  --chart-label: #66646D;
 }
 
 html.dark {
-  --bg-surface: #0B1210;
-  --bg-card: #121C18;
-  --bg-subtle: #182520;
-  --bg-muted: #1E2E28;
-  --border-color: #263830;
-  --border-subtle: #1C2B24;
-  --text-main: #ECFDF5;
-  --text-secondary: #D1FAE5;
-  --text-muted: #9CA3AF;
-  --text-faint: #6B7280;
-  --primary: #34D399;
-  --primary-hover: #10B981;
-  --primary-soft: rgba(52, 211, 153, 0.15);
-  --secondary: #38BDF8;
-  --amber: #FBBF24;
+  --bg-surface: #0B0B0C;
+  --bg-card: #151517;
+  --bg-subtle: #1C1C1F;
+  --bg-muted: #232327;
+  --border-color: #2A2A2E;
+  --border-subtle: #222226;
+  --text-main: #F3F3F4;
+  --text-secondary: #D8D7DC;
+  --text-muted: #9E9CA6;
+  --text-faint: #6E6C76;
+  --primary: #F3F3F4;
+  --primary-hover: #FFFFFF;
+  --primary-soft: rgba(243, 243, 244, 0.1);
+  --accent-emerald: #3DDC97;
+  --secondary: #58A6FF;
+  --amber: #F5A623;
   --danger: #F87171;
-  --header-bg: rgba(18, 28, 24, 0.95);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.35);
-  --chart-grid: #1E2E28;
-  --chart-axis: #2D4239;
-  --chart-label: #9CA3AF;
+  --header-bg: rgba(11, 11, 12, 0.92);
+  --shadow-sm: none;
+  --chart-grid: #222226;
+  --chart-axis: #323238;
+  --chart-label: #9E9CA6;
 }
 
 *, *::before, *::after {
@@ -261,6 +263,22 @@ header.bg-white\/95 { background-color: var(--header-bg); backdrop-filter: blur(
 .bg-gray-50 { background-color: var(--bg-subtle); }
 .bg-gray-100, .bg-gray-200 { background-color: var(--bg-muted); }
 .bg-primary, .bg-\[\#1F7A5A\] { background-color: #1F7A5A; }
+.bg-\[\#131314\] { background-color: #131314; }
+.border-0 { border: none !important; }
+.bg-transparent { background-color: transparent !important; }
+.p-0 { padding: 0 !important; }
+.rounded-2xl { border-radius: 1rem; }
+#btn-run {
+  background-color: #131314;
+  color: #ffffff;
+  border: 1px solid #131314;
+  border-radius: 9999px;
+  padding: 12px 22px;
+}
+html.dark #btn-run {
+  background-color: #1F7A5A;
+  border-color: #1F7A5A;
+}
 .bg-primary\/10 { background-color: var(--primary-soft); }
 .bg-secondary, .bg-sky-600 { background-color: #0284C7; }
 .bg-sky-400 { background-color: #38BDF8; }
@@ -386,7 +404,33 @@ tbody tr:hover {
 /* Grid Sütun Tanımları (375px Mobil Varsayılan) */
 .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
 .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .col-span-2 { grid-column: span 2 / span 2; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.gap-10 { gap: 2.5rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.pt-6 { padding-top: 1.5rem; }
+.pt-8 { padding-top: 2rem; }
+.pt-10 { padding-top: 2.5rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.pb-10 { padding-bottom: 2.5rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-10 { margin-top: 2.5rem; }
+.mt-14 { margin-top: 3.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-5 { margin-bottom: 1.25rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.h-20 { height: 5rem; }
+.w-4 { width: 1rem; }
+.h-4 { height: 1rem; }
+.items-end { align-items: flex-end; }
 
 /* Mobil (375px) İnce Ayarlar */
 @media (max-width: 639px) {
@@ -406,15 +450,19 @@ tbody tr:hover {
   .sm\:flex-row { flex-direction: row; }
   .sm\:items-center { align-items: center; }
   .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
   .sm\:py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
   .sm\:text-sm { font-size: 14px; line-height: 20px; }
+  .sm\:text-lg { font-size: 18px; line-height: 26px; }
   .sm\:text-2xl { font-size: 23px; line-height: 30px; }
   .sm\:mt-0 { margin-top: 0; }
 }
 
 @media (min-width: 768px) {
   .md\:block { display: block; }
+  .md\:hidden { display: none !important; }
+  .md\:flex { display: flex; }
   .md\:flex-row { flex-direction: row; }
   .md\:items-center { align-items: center; }
   .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -422,16 +470,34 @@ tbody tr:hover {
 
 @media (min-width: 1024px) {
   .lg\:flex { display: flex; }
+  .lg\:hidden { display: none !important; }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:items-center { align-items: center; }
+  .lg\:items-end { align-items: flex-end; }
+  .lg\:text-right { text-align: right; }
   .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .lg\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-6 { grid-column: span 6 / span 6; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
   .lg\:col-span-8 { grid-column: span 8 / span 8; }
   .lg\:gap-6 { gap: 1.5rem; }
   .lg\:p-5 { padding: 1.25rem; }
+  .lg\:p-10 { padding: 2.5rem; }
+  .lg\:p-12 { padding: 3rem; }
   .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .lg\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .lg\:py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+  .lg\:pt-14 { padding-top: 3.5rem; }
+  .lg\:mt-20 { margin-top: 5rem; }
+  .lg\:border-b-0 { border-bottom-width: 0 !important; }
+  .lg\:border-r { border-right: 1px solid var(--bj-line); }
 }
 
 @media (min-width: 1280px) {

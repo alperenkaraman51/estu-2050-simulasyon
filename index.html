@@ -7,129 +7,90 @@
   <title>ESTÜ 2050 • İki Eylül Kampüsü Sürdürülebilirlik &amp; İklim Dirençliliği Simülatörü</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="bg-surface font-body-md text-on-surface antialiased">
+<body class="bj-body antialiased">
 <div class="min-h-screen flex flex-col w-full">
 
-  <!-- TOP NAVIGATION BAR (FULL WIDTH, NO LEFT SIDEBAR) -->
-  <header class="sticky top-0 w-full h-16 bg-white/95 border-b border-gray-200 z-50 flex items-center justify-between px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-4 lg:gap-6">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center shadow-sm">
-          <span class="icon-svg text-lg" data-icon="hub"></span>
-        </div>
+  <!-- ÜST GEZİNTİ ÇUBUĞU (BEJAMAS FLOATING PILL NAV) -->
+  <header class="bj-header">
+    <div class="bj-container h-20 flex items-center justify-between gap-4">
+      <a href="#kpi" class="flex items-center gap-3 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-[#131314] text-white flex items-center justify-center font-bold text-sm tracking-tight">E50</span>
         <div class="flex flex-col">
-          <div class="flex items-center gap-1 leading-none">
-            <span class="font-headline-md text-lg tracking-tight font-bold text-primary">ESTÜ</span>
-            <span class="font-headline-md text-lg tracking-tight font-bold text-secondary">2050</span>
-            <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary uppercase">v4.2 PRO</span>
-          </div>
-          <span class="text-[11px] text-gray-500 font-medium">Karar Destek Sistemi • İki Eylül Kampüsü</span>
+          <span class="text-base font-semibold tracking-tight leading-none">ESTÜ 2050</span>
+          <span class="text-xs mt-1" style="color:var(--bj-muted)">İki Eylül Yerleşkesi</span>
         </div>
-      </div>
-      <div class="h-6 w-px bg-gray-200 hidden md:block"></div>
-      <nav class="hidden lg:flex items-center gap-1 text-[13px] font-medium text-gray-600" id="top-nav">
-        <a class="nav-tab px-3 py-1.5 rounded-md bg-gray-100 text-primary font-semibold flex items-center gap-1.5" data-target="kpi" href="#kpi">
-          <span class="icon-svg text-[16px]" data-icon="dashboard"></span>
-          <span>Genel Bakış &amp; Telemetri</span>
-        </a>
-        <a class="nav-tab px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5" data-target="ctl" href="#ctl">
-          <span class="icon-svg text-[16px]" data-icon="schema"></span>
-          <span>Sürdürülebilirlik Senaryoları</span>
-        </a>
-        <a class="nav-tab px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5" data-target="c1" href="#c1">
-          <span class="icon-svg text-[16px]" data-icon="bolt"></span>
-          <span>Enerji &amp; Karbon Bütçesi</span>
-        </a>
-        <a class="nav-tab px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5" data-target="resilience-sec" href="#resilience-sec">
-          <span class="icon-svg text-[16px]" data-icon="water_drop"></span>
-          <span>Su &amp; Ekolojik Direnç</span>
-        </a>
-        <a class="nav-tab px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5" data-target="c3" href="#c3">
-          <span class="icon-svg text-[16px]" data-icon="query_stats"></span>
-          <span>Yatırım &amp; Politika Analizi</span>
-        </a>
-        <a class="nav-tab px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5" data-target="ulasim-sec" href="#ulasim-sec">
-          <span class="icon-svg text-[16px]" data-icon="electric_car"></span>
-          <span>Akıllı Ulaşım &amp; E-Ring</span>
-        </a>
-        <a class="px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5 text-gray-700 font-medium" href="./cozumler.html">
-          <span class="icon-svg text-[16px]" data-icon="fact_check"></span>
-          <span>Çözüm Önerileri</span>
-        </a>
+      </a>
+
+      <nav class="hidden lg:flex items-center" id="top-nav">
+        <div class="bj-nav-pill">
+          <a class="nav-tab bj-nav-link active" data-target="kpi" href="#kpi">Telemetri</a>
+          <a class="nav-tab bj-nav-link" data-target="ctl" href="#ctl">Parametreler</a>
+          <a class="nav-tab bj-nav-link" data-target="c1" href="#c1">Enerji &amp; Su</a>
+          <a class="nav-tab bj-nav-link" data-target="resilience-sec" href="#resilience-sec">Dirençlilik</a>
+          <a class="nav-tab bj-nav-link" data-target="c3" href="#c3">Finansal</a>
+          <a class="nav-tab bj-nav-link" data-target="ulasim-sec" href="#ulasim-sec">Canlı Ulaşım</a>
+          <a class="bj-nav-link" href="./cozumler.html">Çözüm Önerileri →</a>
+        </div>
       </nav>
-    </div>
 
-    <div class="flex items-center gap-2.5">
-      <div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-gray-100 text-[12px] text-gray-700">
-        <span class="text-gray-500">Hedef Ufku:</span>
-        <div class="inline-flex rounded bg-white p-0.5 border border-gray-200" id="horizon-group">
-          <button class="horizon-btn px-2 py-0.5 rounded text-[11px] font-bold bg-primary text-white cursor-pointer" data-horizon="2030" type="button">2030</button>
-          <button class="horizon-btn px-2 py-0.5 rounded text-[11px] font-medium text-gray-600 cursor-pointer" data-horizon="2040" type="button">2040</button>
-          <button class="horizon-btn px-2 py-0.5 rounded text-[11px] font-medium text-gray-600 cursor-pointer" data-horizon="2050" type="button">2050</button>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full border" style="background:var(--bj-stone);border-color:var(--bj-line)">
+          <span class="text-xs px-1" style="color:var(--bj-muted)">Ufuk:</span>
+          <div class="inline-flex rounded-full p-0.5" id="horizon-group">
+            <button class="horizon-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary text-white cursor-pointer" data-horizon="2030" type="button">2030</button>
+            <button class="horizon-btn px-2.5 py-0.5 rounded-full text-[11px] font-medium text-gray-600 cursor-pointer" data-horizon="2040" type="button">2040</button>
+            <button class="horizon-btn px-2.5 py-0.5 rounded-full text-[11px] font-medium text-gray-600 cursor-pointer" data-horizon="2050" type="button">2050</button>
+          </div>
         </div>
-      </div>
 
-      <!-- Koyu / Açık Tema Düğmesi -->
-      <button id="btn-theme" type="button" aria-label="Temayı Değiştir" class="px-2.5 py-1.5 rounded-lg bg-gray-100 border border-gray-200 text-xs font-semibold text-gray-700 flex items-center gap-1.5 cursor-pointer transition-colors">
-        <span class="icon-svg text-[15px]" id="theme-icon" data-icon="dark_mode"></span>
-        <span class="hidden sm:inline" id="theme-label">Koyu Tema</span>
-      </button>
+        <a href="./cozumler.html" class="lg:hidden bj-pill-btn">Çözüm Önerileri →</a>
 
-      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-        <span class="hidden sm:inline">Açık Erişim Karar Portalı •</span> ÇEV515
+        <!-- Koyu / Açık Tema Düğmesi -->
+        <button id="btn-theme" type="button" aria-label="Temayı Değiştir" class="bj-pill-btn">
+          <span class="icon-svg text-[14px]" id="theme-icon" data-icon="dark_mode"></span>
+          <span class="hidden sm:inline" id="theme-label">Koyu Tema</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="w-full flex-1 px-4 sm:px-6 lg:px-8 py-5 max-w-[1780px] mx-auto flex flex-col gap-5">
+  <main class="bj-container w-full flex-1 py-6 lg:py-8 flex flex-col gap-6">
 
-    <!-- PAGE HEADER & TITLE BAR -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white p-4 lg:p-5 rounded-xl border border-gray-200 shadow-sm">
-      <div class="flex flex-col gap-1">
-        <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-semibold uppercase tracking-wider flex-wrap">
-          <span>ESTÜ Karar Destek Çekirdeği</span>
-          <span class="icon-svg text-[13px]" data-icon="chevron_right"></span>
-          <span>İki Eylül Yerleşkesi</span>
-          <span class="icon-svg text-[13px]" data-icon="chevron_right"></span>
-          <span class="text-primary font-bold">ÇEV515 Endüstri Müh. Ekip B</span>
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold font-headline-lg text-gray-900 tracking-tight flex items-center gap-2 flex-wrap">
-          <span>İki Eylül Kampüsü Sürdürülebilirlik &amp; İklim Dirençliliği Simülatörü</span>
-          <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">Stokastik Çekirdek Aktif</span>
-        </h1>
+    <!-- BEJAMAS DARK ARCHITECTURAL HERO BLOCK -->
+    <div class="bj-hero" style="padding:36px 32px 34px">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b" style="border-color:rgba(255,255,255,0.14)">
+        <span class="text-xs sm:text-sm" style="color:rgba(255,255,255,0.55)">(Eskişehir Teknik Üniversitesi • İki Eylül Yerleşkesi • Karar Destek ve Simülasyon Platformu)</span>
+        <a href="./cozumler.html" class="text-xs sm:text-sm text-white bj-underline">Kısa, orta ve uzun vadeli altyapı çözüm önerileri →</a>
       </div>
-      <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-700">
-          <span class="icon-svg text-[16px] text-secondary" data-icon="tune"></span>
-          <span class="font-medium" id="active-scenario-badge">Referans Senaryo S-3 (Dirençli Kampüs)</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="bj-hero-title" style="font-size:clamp(1.75rem,3.4vw,2.85rem)">
+            İki Eylül Kampüsü Sürdürülebilirlik &amp; İklim Dirençliliği Simülatörü
+          </h1>
         </div>
-        <a href="./cozumler.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-xs font-semibold text-primary hover:bg-gray-100 transition-colors">
-          <span>Çözüm Önerileri (Kısa / Orta / Uzun Vade) →</span>
-        </a>
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-2">
+          <span class="bj-hero-pill active" id="active-scenario-badge">Referans Senaryo S-3 (Dirençli Kampüs)</span>
+        </div>
       </div>
     </div>
 
     <!-- 2. ÜST PARAMETRE KONTROL KONSOLU (#ctl) -->
-    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 lg:p-5 flex flex-col gap-4" id="ctl">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100">
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="w-7 h-7 rounded-md bg-primary/10 text-primary flex items-center justify-center">
-            <span class="icon-svg text-[18px]" data-icon="tune"></span>
-          </div>
-          <span class="font-headline-md text-base font-bold text-gray-900">Merkezi Parametre Kontrol Konsolu</span>
-          <span class="text-xs text-gray-400 font-normal ml-1">Anlık Dinamik Simülasyon Girdileri</span>
+    <section class="bj-stone-block p-5 lg:p-6 flex flex-col gap-4" id="ctl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b" style="border-color:var(--bj-line)">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="font-headline-md text-lg font-medium tracking-tight" style="color:var(--bj-ink)">Merkezi Parametre Kontrol Konsolu</span>
+          <span class="text-xs" style="color:var(--bj-muted)">(Anlık dinamik simülasyon girdileri)</span>
         </div>
         <!-- Senaryo Önayarları (A, B, C) -->
-        <div class="flex flex-wrap items-center gap-1.5 bg-gray-100 p-1 rounded-lg" id="pre">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 px-2">Önayar:</span>
-          <button class="scenario-btn px-3 py-1.5 rounded-md text-xs font-medium transition-all bg-white text-gray-700 shadow-sm cursor-pointer" data-preset="A" type="button">
+        <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-full border" style="background:var(--bj-bg);border-color:var(--bj-line)" id="pre">
+          <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5" style="color:var(--bj-muted)">Senaryo:</span>
+          <button class="scenario-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-gray-700 cursor-pointer" data-preset="A" type="button">
             <strong>A •</strong> Mevcut Durum (2026)
           </button>
-          <button class="scenario-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-primary text-white shadow-sm cursor-pointer" data-preset="B" type="button">
+          <button class="scenario-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-primary text-white cursor-pointer" data-preset="B" type="button">
             <strong>B •</strong> Kademeli Müdahale (2–5 Yıl)
           </button>
-          <button class="scenario-btn px-3 py-1.5 rounded-md text-xs font-medium transition-all bg-white text-gray-700 shadow-sm cursor-pointer" data-preset="C" type="button">
+          <button class="scenario-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-gray-700 cursor-pointer" data-preset="C" type="button">
             <strong>C •</strong> Tam Dönüşüm &amp; Net-Zero
           </button>
         </div>
@@ -137,77 +98,77 @@
 
       <!-- Kontrol Grid'i: Kaydırıcılar, Politikalar ve Sağda Büyük Çalıştır Butonu -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-center">
-        <!-- Sliders: 6 Kompakt Parametre (xl:col-span-8) -->
-        <div class="xl:col-span-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <!-- Sliders: 6 Parametre (3x2 ferah ızgara - yazılar asla sıkışmaz) -->
+        <div class="xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           <!-- Param 1: GES Çatı Payı -->
-          <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <label for="sl-ges" class="font-medium text-gray-700 truncate">GES Çatı Payı</label>
-              <span class="font-bold text-amber-700 text-[11px]" id="val-ges">65%</span>
+          <div class="p-3 rounded-xl bg-white border border-gray-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <label for="sl-ges" class="font-medium text-gray-700">GES Çatı Payı</label>
+              <span class="font-bold text-amber-700 text-xs shrink-0" id="val-ges">65%</span>
             </div>
             <input class="w-full cursor-pointer" id="sl-ges" max="100" min="0" step="1" type="range" value="65" />
-            <div class="flex justify-between text-[9px] text-gray-400 mt-1">
+            <div class="flex justify-between text-[10px] text-gray-400 mt-1">
               <span>%0</span><span>%100</span>
             </div>
           </div>
 
           <!-- Param 2: Sarnıç Hacmi -->
-          <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <label for="sl-cistern" class="font-medium text-gray-700 truncate">Sarnıç Hacmi</label>
-              <span class="font-bold text-secondary text-[11px]" id="val-cistern">3.500 m³</span>
+          <div class="p-3 rounded-xl bg-white border border-gray-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <label for="sl-cistern" class="font-medium text-gray-700">Sarnıç Hacmi</label>
+              <span class="font-bold text-secondary text-xs shrink-0" id="val-cistern">3.500 m³</span>
             </div>
             <input class="w-full cursor-pointer" id="sl-cistern" max="6000" min="0" step="100" type="range" value="3500" />
-            <div class="flex justify-between text-[9px] text-gray-400 mt-1">
+            <div class="flex justify-between text-[10px] text-gray-400 mt-1">
               <span>0</span><span>6.000 m³</span>
             </div>
           </div>
 
           <!-- Param 3: BESS Batarya -->
-          <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <label for="sl-battery" class="font-medium text-gray-700 truncate">BESS Batarya</label>
-              <span class="font-bold text-primary text-[11px]" id="val-battery">4.2 MWh</span>
+          <div class="p-3 rounded-xl bg-white border border-gray-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <label for="sl-battery" class="font-medium text-gray-700">BESS Batarya</label>
+              <span class="font-bold text-emerald-700 text-xs shrink-0" id="val-battery">4.2 MWh</span>
             </div>
             <input class="w-full cursor-pointer" id="sl-battery" max="10" min="0" step="0.2" type="range" value="4.2" />
-            <div class="flex justify-between text-[9px] text-gray-400 mt-1">
+            <div class="flex justify-between text-[10px] text-gray-400 mt-1">
               <span>0</span><span>10 MWh</span>
             </div>
           </div>
 
           <!-- Param 4: Eşdeğer Nüfus -->
-          <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <label for="sl-pop" class="font-medium text-gray-700 truncate">Eşdeğer Nüfus</label>
-              <span class="font-bold text-gray-800 text-[11px]" id="val-pop">14.500</span>
+          <div class="p-3 rounded-xl bg-white border border-gray-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <label for="sl-pop" class="font-medium text-gray-700">Eşdeğer Nüfus</label>
+              <span class="font-bold text-gray-900 text-xs shrink-0" id="val-pop">14.500</span>
             </div>
             <input class="w-full cursor-pointer" id="sl-pop" max="20000" min="10000" step="500" type="range" value="14500" />
-            <div class="flex justify-between text-[9px] text-gray-400 mt-1">
-              <span>10k</span><span>20k</span>
+            <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+              <span>10.000</span><span>20.000</span>
             </div>
           </div>
 
           <!-- Param 5: Çatı Alanı -->
-          <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <label for="sl-roof" class="font-medium text-gray-700 truncate">Çatı Alanı</label>
-              <span class="font-bold text-gray-800 text-[11px]" id="val-roof">82.000 m²</span>
+          <div class="p-3 rounded-xl bg-white border border-gray-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <label for="sl-roof" class="font-medium text-gray-700">Çatı Alanı</label>
+              <span class="font-bold text-gray-900 text-xs shrink-0" id="val-roof">82.000 m²</span>
             </div>
             <input class="w-full cursor-pointer" id="sl-roof" max="100000" min="60000" step="2000" type="range" value="82000" />
-            <div class="flex justify-between text-[9px] text-gray-400 mt-1">
-              <span>60k</span><span>100k m²</span>
+            <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+              <span>60.000</span><span>100.000 m²</span>
             </div>
           </div>
 
           <!-- Param 6: Elektrik Fiyatı -->
-          <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200/80 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <label for="sl-tariff" class="font-medium text-gray-700 truncate">Elektrik Fiyatı</label>
-              <span class="font-bold text-gray-800 text-[11px]" id="val-tariff">0.14 $/kWh</span>
+          <div class="p-3 rounded-xl bg-white border border-gray-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <label for="sl-tariff" class="font-medium text-gray-700">Elektrik Fiyatı</label>
+              <span class="font-bold text-gray-900 text-xs shrink-0" id="val-tariff">0.14 $/kWh</span>
             </div>
             <input class="w-full cursor-pointer" id="sl-tariff" max="0.25" min="0.08" step="0.01" type="range" value="0.14" />
-            <div class="flex justify-between text-[9px] text-gray-400 mt-1">
-              <span>$0.08</span><span>$0.25</span>
+            <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+              <span>$0.08</span><span>$0.25/kWh</span>
             </div>
           </div>
         </div>
@@ -215,23 +176,23 @@
         <!-- Toggles & Action Button (xl:col-span-4) -->
         <div class="xl:col-span-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <!-- 3 Politika Anahtarı -->
-          <div class="flex flex-col gap-1.5 flex-1 bg-gray-50 p-2 rounded-lg border border-gray-200/80">
-            <label class="flex items-center justify-between text-[11px] font-medium text-gray-700 cursor-pointer">
-              <span class="truncate">Rezervuarda Yağmur/Gri Su</span>
-              <input checked id="chk-grey" class="w-3.5 h-3.5 rounded" type="checkbox" />
+          <div class="flex flex-col gap-2.5 flex-1 bg-white p-3.5 rounded-xl border border-gray-200">
+            <label class="flex items-center justify-between text-xs font-medium text-gray-700 cursor-pointer">
+              <span>Rezervuarda Yağmur/Gri Su</span>
+              <input checked id="chk-grey" class="w-4 h-4 rounded" type="checkbox" />
             </label>
-            <label class="flex items-center justify-between text-[11px] font-medium text-gray-700 cursor-pointer">
-              <span class="truncate">Yemekhane Biyo-Kompost</span>
-              <input checked id="chk-compost" class="w-3.5 h-3.5 rounded" type="checkbox" />
+            <label class="flex items-center justify-between text-xs font-medium text-gray-700 cursor-pointer">
+              <span>Yemekhane Biyo-Kompost</span>
+              <input checked id="chk-compost" class="w-4 h-4 rounded" type="checkbox" />
             </label>
-            <label class="flex items-center justify-between text-[11px] font-medium text-gray-700 cursor-pointer">
-              <span class="truncate">ESCO / EPS Finansmanı</span>
-              <input id="chk-esco" class="w-3.5 h-3.5 rounded" type="checkbox" />
+            <label class="flex items-center justify-between text-xs font-medium text-gray-700 cursor-pointer">
+              <span>ESCO / EPS Finansmanı</span>
+              <input id="chk-esco" class="w-4 h-4 rounded" type="checkbox" />
             </label>
           </div>
 
-          <!-- BELİRGİN & CANLI SİMÜLE ET BUTONU (#1F7A5A) -->
-          <button class="shrink-0 px-4 py-3 sm:py-3.5 rounded-xl bg-[#1F7A5A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer" id="btn-run" type="button">
+          <!-- BELİRGİN & CANLI SİMÜLE ET BUTONU -->
+          <button class="shrink-0 px-5 py-4 rounded-2xl bg-[#131314] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer" id="btn-run" type="button">
             <span class="icon-svg text-[20px]" data-icon="play_circle"></span>
             <div class="flex flex-col text-left leading-tight">
               <span class="font-bold">Modeli Yeniden Çalıştır</span>
@@ -1485,9 +1446,13 @@
     out += '<text fill="#0284c7" font-size="8.5" font-weight="600" text-anchor="middle" x="' + p90X + '" y="28">P90: ' + fmtMUsd(m.p90) + '</text>';
 
     out += '<g fill="var(--chart-label)" font-size="9" text-anchor="middle">';
-    out += '<text x="65" y="190">' + fmtMUsd(minVal) + '</text>';
+    if (Math.abs(zeroX - 65) > 38) {
+      out += '<text x="65" y="190">' + fmtMUsd(minVal) + '</text>';
+    }
     out += '<text x="' + zeroX + '" y="190">$0.0M</text>';
-    out += '<text x="' + p50X + '" y="190">' + fmtMUsd(m.p50) + '</text>';
+    if (Math.abs(p50X - zeroX) > 38 && Math.abs(440 - p50X) > 38) {
+      out += '<text x="' + p50X + '" y="190">' + fmtMUsd(m.p50) + '</text>';
+    }
     out += '<text x="440" y="190">' + fmtMUsd(maxVal) + '</text>';
     out += '</g>';
 
@@ -1698,9 +1663,9 @@
         if (!preset) return;
 
         presetBtns.forEach(function (b) {
-          b.className = 'scenario-btn px-3 py-1.5 rounded-md text-xs font-medium transition-all bg-white text-gray-700 shadow-sm cursor-pointer';
+          b.className = 'scenario-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-gray-700 cursor-pointer';
         });
-        btn.className = 'scenario-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-primary text-white shadow-sm cursor-pointer';
+        btn.className = 'scenario-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-primary text-white cursor-pointer';
 
         el('sl-ges').value = preset.ges;
         el('sl-cistern').value = preset.cistern;
@@ -1723,9 +1688,9 @@
       btn.addEventListener('click', function () {
         currentHorizon = Number(btn.getAttribute('data-horizon'));
         horizonBtns.forEach(function (b) {
-          b.className = 'horizon-btn px-2 py-0.5 rounded text-[11px] font-medium text-gray-600 cursor-pointer';
+          b.className = 'horizon-btn px-2.5 py-0.5 rounded-full text-[11px] font-medium text-gray-600 cursor-pointer';
         });
-        btn.className = 'horizon-btn px-2 py-0.5 rounded text-[11px] font-bold bg-primary text-white cursor-pointer';
+        btn.className = 'horizon-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary text-white cursor-pointer';
         sync(5000);
       });
     });
@@ -1750,9 +1715,9 @@
     navTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         navTabs.forEach(function (t) {
-          t.className = 'nav-tab px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1.5';
+          t.classList.remove('active');
         });
-        tab.className = 'nav-tab px-3 py-1.5 rounded-md bg-gray-100 text-primary font-semibold flex items-center gap-1.5';
+        tab.classList.add('active');
         var targetId = tab.getAttribute('data-target');
         var sec = el(targetId);
         if (sec) {
