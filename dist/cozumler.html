@@ -3,298 +3,294 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ESTÜ 2050 • Sürdürülebilir Altyapı Çözüm Önerileri (Kısa, Orta ve Uzun Vadeli)</title>
+  <title>ESTÜ 2050 — Sürdürülebilir Altyapı Çözüm Önerileri (Kısa, Orta ve Uzun Vadeli)</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="bg-surface font-body-md text-on-surface antialiased">
+<body class="bj-body antialiased">
 <div class="min-h-screen flex flex-col w-full">
 
-  <!-- ÜST BAR -->
-  <header class="sticky top-0 w-full h-16 bg-white/95 border-b border-gray-200 z-50 flex items-center justify-between px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-4 lg:gap-6">
-      <a href="./index.html" class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded bg-primary text-white flex items-center justify-center">
-          <span class="icon-svg text-base" data-icon="hub"></span>
-        </div>
+  <!-- ÜST GEZİNTİ ÇUBUĞU (BEJAMAS FLOATING PILL NAV) -->
+  <header class="bj-header">
+    <div class="bj-container h-20 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-[#131314] text-white flex items-center justify-center font-bold text-sm tracking-tight">E50</span>
         <div class="flex flex-col">
-          <div class="flex items-center gap-1 leading-none">
-            <span class="font-headline-md text-base tracking-tight font-bold text-primary">ESTÜ</span>
-            <span class="font-headline-md text-base tracking-tight font-bold text-secondary">2050</span>
-          </div>
-          <span class="text-[11px] text-gray-500">İki Eylül Kampüsü • Altyapı Çözüm Önerileri</span>
+          <span class="text-base font-semibold tracking-tight leading-none">ESTÜ 2050</span>
+          <span class="text-xs mt-1" style="color:var(--bj-muted)">İki Eylül Yerleşkesi</span>
         </div>
       </a>
-      <div class="h-5 w-px bg-gray-200 hidden md:block"></div>
-      <nav class="hidden md:flex items-center gap-1 text-[13px] font-medium text-gray-600">
-        <a class="px-3 py-1.5 rounded hover:bg-gray-50 transition-colors text-gray-700" href="./index.html">
-          ← Kampüs Simülatörü
-        </a>
-        <a class="px-3 py-1.5 rounded hover:bg-gray-50 transition-colors" href="#ozet">Dönem Özeti</a>
-        <a class="px-3 py-1.5 rounded hover:bg-gray-50 transition-colors" href="#kisa-vade">Kısa Vade (2026–2028)</a>
-        <a class="px-3 py-1.5 rounded hover:bg-gray-50 transition-colors" href="#orta-vade">Orta Vade (2028–2035)</a>
-        <a class="px-3 py-1.5 rounded hover:bg-gray-50 transition-colors" href="#uzun-vade">Uzun Vade (2035–2050)</a>
-        <a class="px-3 py-1.5 rounded hover:bg-gray-50 transition-colors" href="#tablo">Yatırım Tablosu</a>
-      </nav>
-    </div>
 
-    <div class="flex items-center gap-2">
-      <a href="./index.html" class="md:hidden px-2.5 py-1.5 rounded bg-gray-100 border border-gray-200 text-xs font-medium text-gray-700">
-        ← Simülatör
-      </a>
-      <button id="btn-theme" type="button" aria-label="Temayı Değiştir" class="px-2.5 py-1.5 rounded bg-gray-100 border border-gray-200 text-xs font-medium text-gray-700 flex items-center gap-1.5 cursor-pointer">
-        <span class="icon-svg text-[14px]" id="theme-icon" data-icon="dark_mode"></span>
-        <span class="hidden sm:inline" id="theme-label">Koyu Tema</span>
-      </button>
+      <nav class="hidden lg:flex items-center">
+        <div class="bj-nav-pill">
+          <a href="./index.html" class="bj-nav-link">← Simülatör</a>
+          <a href="#kisa-vade" class="bj-nav-link">Kısa Vade (2026–28)</a>
+          <a href="#orta-vade" class="bj-nav-link">Orta Vade (2028–35)</a>
+          <a href="#uzun-vade" class="bj-nav-link">Uzun Vade (2035–50)</a>
+          <a href="#analitik" class="bj-nav-link">Analitik</a>
+          <a href="#yatirim-listesi" class="bj-nav-link">Yatırım Planı</a>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="./index.html" class="lg:hidden bj-pill-btn">← Simülatör</a>
+        <button id="btn-theme" type="button" class="bj-pill-btn">
+          <span class="icon-svg text-[14px]" id="theme-icon" data-icon="dark_mode"></span>
+          <span id="theme-label">Koyu Tema</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ANA İÇERİK (SADE MÜHENDİSLİK RAPORU DÜZENİ) -->
-  <main class="rp-wrap w-full flex-1 flex flex-col gap-6">
+  <main class="bj-container flex-1 flex flex-col gap-10 py-6 lg:py-10">
 
-    <!-- BAŞLIK VE AÇIKLAMA -->
-    <div class="rp-panel p-5 flex flex-col gap-2">
-      <div class="text-xs text-gray-500">
-        Eskişehir Teknik Üniversitesi • İki Eylül Yerleşkesi (4,53 km² • 14.500 Eşdeğer Nüfus • 82.000 m² Çatı Alanı)
-      </div>
-      <h1 class="text-xl sm:text-2xl font-bold font-headline-lg text-gray-900 tracking-tight">
-        Sürdürülebilir Altyapı Çözüm Önerileri: Kısa, Orta ve Uzun Vadeli Uygulama Planı
-      </h1>
-      <p class="text-sm text-gray-600 leading-relaxed">
-        Bu çalışma; İki Eylül Kampüsü'nün enerji, su, ulaşım ve atık altyapısını 2026 baz durumundan 2050 net-sıfır emisyon hedefine taşıyacak teknik müdahaleleri üç yatırım dönemine ayırır. Aşağıdaki dönem kartlarından birini seçerek veya proje satırlarındaki kutuları işaretleyerek seçili portföyün teknik ve mali sonuçlarını hesaplayabilirsiniz.
-      </p>
-    </div>
-
-    <!-- 1. DÖNEMLERE GÖRE KARŞILAŞTIRMALI ÖZET (MEVCUT / KISA / ORTA / UZUN) -->
-    <section class="flex flex-col gap-3" id="ozet">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-gray-900">1. Dönemlere Göre Kümülatif Altyapı Göstergeleri</h2>
-        <span class="text-xs text-gray-500">Dönem kartına tıklayarak ilgili fazın yatırım kapsamını seçebilirsiniz</span>
+    <!-- 1. DARK HERO BLOCK (BEJAMAS SIGNATURE ROUNDED-[2REM] #131314) -->
+    <section class="bj-hero">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-10 border-b" style="border-color:rgba(255,255,255,0.14)">
+        <span class="text-sm" style="color:rgba(255,255,255,0.55)">(Eskişehir Teknik Üniversitesi • 4,53 km² Kampüs • Sürdürülebilir Altyapı Yol Haritası)</span>
+        <a href="./index.html" class="text-sm text-white bj-underline">Canlı telemetri ve harita simülatörüne dön →</a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <!-- Mevcut Durum (2026) -->
-        <div class="rp-phase-card" data-phase-select="base" id="card-phase-base">
-          <div class="flex items-center justify-between text-xs text-gray-500 pb-2 mb-2 border-b border-gray-100">
-            <span class="font-semibold text-gray-700">Mevcut Durum</span>
-            <span>2026 Baz</span>
-          </div>
-          <div class="grid grid-cols-2 gap-y-2 text-xs">
-            <span class="text-gray-500">GES Kurulu Güç</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-base-kwp">2.591 kWp (%20)</span>
-            <span class="text-gray-500">Elektrik Karşılama</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-base-cov">%22,7</span>
-            <span class="text-gray-500">Su Geri Kazanım</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-base-wcov">%12,1</span>
-            <span class="text-gray-500">Su / Elek. Otonomi</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-base-auto">7 gün / 3,9 sa</span>
-            <span class="text-gray-500">CO₂ Azaltımı</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-base-co2">1.213 t/yıl</span>
-          </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-10 lg:pt-14 items-end">
+        <div class="lg:col-span-7">
+          <h1 class="bj-hero-title">
+            Altyapıyı büyütmek yetmez.<br />
+            Kampüsü kendi kendine yeten bir sisteme dönüştürüyoruz.
+          </h1>
         </div>
-
-        <!-- Kısa Vade (2026-2028) -->
-        <div class="rp-phase-card" data-phase-select="short" id="card-phase-short">
-          <div class="flex items-center justify-between text-xs text-gray-500 pb-2 mb-2 border-b border-gray-100">
-            <span class="font-semibold text-gray-900">I. Kısa Vade</span>
-            <span>2026–2028 (0–2 Yıl)</span>
-          </div>
-          <div class="grid grid-cols-2 gap-y-2 text-xs">
-            <span class="text-gray-500">GES Kurulu Güç</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-short-kwp">5.181 kWp (%40)</span>
-            <span class="text-gray-500">Elektrik Karşılama</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-short-cov">%45,4</span>
-            <span class="text-gray-500">Su Geri Kazanım</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-short-wcov">%22,6</span>
-            <span class="text-gray-500">Su / Elek. Otonomi</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-short-auto">18 gün / 7,4 sa</span>
-            <span class="text-gray-500">CO₂ Azaltımı</span>
-            <span class="text-right font-semibold text-primary" id="sum-short-co2">2.641 t/yıl</span>
-          </div>
-        </div>
-
-        <!-- Orta Vade (2028-2035) -->
-        <div class="rp-phase-card" data-phase-select="medium" id="card-phase-medium">
-          <div class="flex items-center justify-between text-xs text-gray-500 pb-2 mb-2 border-b border-gray-100">
-            <span class="font-semibold text-gray-900">II. Orta Vade</span>
-            <span>2028–2035 (2–7 Yıl)</span>
-          </div>
-          <div class="grid grid-cols-2 gap-y-2 text-xs">
-            <span class="text-gray-500">GES Kurulu Güç</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-med-kwp">8.420 kWp (%65)</span>
-            <span class="text-gray-500">Elektrik Karşılama</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-med-cov">%76,0</span>
-            <span class="text-gray-500">Su Geri Kazanım</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-med-wcov">%50,9</span>
-            <span class="text-gray-500">Su / Elek. Otonomi</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-med-auto">42 gün / 18,4 sa</span>
-            <span class="text-gray-500">CO₂ Azaltımı</span>
-            <span class="text-right font-semibold text-primary" id="sum-med-co2">4.307 t/yıl</span>
-          </div>
-        </div>
-
-        <!-- Uzun Vade (2035-2050) -->
-        <div class="rp-phase-card active" data-phase-select="long" id="card-phase-long">
-          <div class="flex items-center justify-between text-xs text-gray-500 pb-2 mb-2 border-b border-gray-100">
-            <span class="font-semibold text-primary">III. Uzun Vade (Tümü)</span>
-            <span>2035–2050 (7–25 Yıl)</span>
-          </div>
-          <div class="grid grid-cols-2 gap-y-2 text-xs">
-            <span class="text-gray-500">GES Kurulu Güç</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-long-kwp">12.305 kWp (%95)</span>
-            <span class="text-gray-500">Elektrik Karşılama</span>
-            <span class="text-right font-semibold text-primary" id="sum-long-cov">%114,4</span>
-            <span class="text-gray-500">Su Geri Kazanım</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-long-wcov">%57,8</span>
-            <span class="text-gray-500">Su / Elek. Otonomi</span>
-            <span class="text-right font-semibold text-gray-900" id="sum-long-auto">66 gün / 35,4 sa</span>
-            <span class="text-gray-500">CO₂ Azaltımı</span>
-            <span class="text-right font-semibold text-primary" id="sum-long-co2">6.327 t/yıl</span>
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <p class="bj-hero-lead">
+            2026 baz durumundan 2050 net-sıfır hedefine uzanan 15 mühendislik paketi. Dönem seçerek veya projeleri açıp kapatarak finansal ve fiziksel etkiyi canlı hesaplayın.
+          </p>
+          <div class="flex flex-wrap items-center gap-2" id="hero-phase-pills">
+            <button type="button" class="bj-hero-pill" data-phase-select="base">2026 Baz</button>
+            <button type="button" class="bj-hero-pill" data-phase-select="short">01 Kısa Vade (2026–28)</button>
+            <button type="button" class="bj-hero-pill" data-phase-select="medium">02 Orta Vade (2028–35)</button>
+            <button type="button" class="bj-hero-pill active" data-phase-select="long">03 Uzun Vade (2035–50)</button>
           </div>
         </div>
       </div>
 
-      <!-- Seçili Kapsamın Hesaplanan Mali ve Teknik Çıktı Şeridi -->
-      <div class="rp-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-col gap-0.5">
-          <span class="text-xs font-semibold text-gray-900" id="active-phase-badge">Seçili Kapsam: Kısa + Orta + Uzun Vadeli Tüm Çözümler (15/15 Proje)</span>
-          <span class="text-xs text-gray-500" id="pf-sub-summary">Model parametreleri: %95 Çatı GES, 5.500 m³ Sarnıç, 8,5 MWh Batarya, Gri Su ve Biyo-Kompost devrede</span>
+      <!-- BEJAMAS LEFT-BORDER DISPLAY METRICS (CANLI MODEL.JS ÇIKTILARI) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-14 lg:mt-20 pt-10 border-t" style="border-color:rgba(255,255,255,0.14)">
+        <div class="bj-stat-col">
+          <div>
+            <p class="bj-stat-label">Elektrik karşılama oranı</p>
+            <p class="text-xs mt-1" style="color:rgba(255,255,255,0.42)" id="hero-sub-kwp">12.305 kWp GES • 17.425 MWh/yıl</p>
+          </div>
+          <div class="bj-stat-val" id="hero-val-cov">%114,4</div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-xs" style="font-variant-numeric: tabular-nums;">
+
+        <div class="bj-stat-col">
           <div>
-            <div class="text-gray-500">Net Yatırım (CAPEX)</div>
-            <div class="text-base font-bold text-gray-900 mt-0.5" id="pf-capex">$5,14M</div>
+            <p class="bj-stat-label">Su döngüsü geri kazanımı</p>
+            <p class="text-xs mt-1" style="color:rgba(255,255,255,0.42)" id="hero-sub-water">5.500 m³ sarnıç • 66 gün otonomi</p>
           </div>
+          <div class="bj-stat-val" id="hero-val-wcov">%57,8</div>
+        </div>
+
+        <div class="bj-stat-col">
           <div>
-            <div class="text-gray-500">25 Yıllık NPV (%8)</div>
-            <div class="text-base font-bold text-primary mt-0.5" id="pf-npv">+$3,85M</div>
+            <p class="bj-stat-label">25 yıllık net bugünkü değer</p>
+            <p class="text-xs mt-1" style="color:rgba(255,255,255,0.42)" id="hero-sub-fin">Yatırım: $5,14M • Geri ödeme: 5,7 yıl</p>
           </div>
+          <div class="bj-stat-val" style="color:#3ddc97" id="hero-val-npv">+$3,85M</div>
+        </div>
+
+        <div class="bj-stat-col">
           <div>
-            <div class="text-gray-500">Geri Ödeme Süresi</div>
-            <div class="text-base font-bold text-gray-900 mt-0.5" id="pf-pb">5,7 yıl</div>
+            <p class="bj-stat-label">Yıllık karbon azaltımı</p>
+            <p class="text-xs mt-1" style="color:rgba(255,255,255,0.42)" id="hero-sub-co2">Monte Carlo P(NPV&gt;0): %99,8</p>
           </div>
-          <div>
-            <div class="text-gray-500">Monte Carlo P(NPV&gt;0)</div>
-            <div class="text-base font-bold text-primary mt-0.5" id="pf-ppos">%99,8</div>
-          </div>
+          <div class="bj-stat-val" id="hero-val-co2">6.327 t</div>
         </div>
       </div>
     </section>
 
-    <!-- 2. SEKTÖR FİLTRESİ VE DÖNEMSEL ÇÖZÜM ÖNERİLERİ -->
-    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-200">
-      <div class="flex flex-wrap items-center gap-1.5" id="sector-filters">
-        <span class="text-xs font-semibold text-gray-600 mr-1">Altyapı Alanı:</span>
-        <button type="button" class="sector-btn px-3 py-1 rounded text-xs font-semibold bg-primary text-white cursor-pointer" data-sector="all">Tümü (15)</button>
-        <button type="button" class="sector-btn px-3 py-1 rounded text-xs font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 cursor-pointer" data-sector="energy">Enerji ve Mikroşebeke</button>
-        <button type="button" class="sector-btn px-3 py-1 rounded text-xs font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 cursor-pointer" data-sector="water">Su ve Hidroloji</button>
-        <button type="button" class="sector-btn px-3 py-1 rounded text-xs font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 cursor-pointer" data-sector="transit">Ulaşım (E-Ring)</button>
-        <button type="button" class="sector-btn px-3 py-1 rounded text-xs font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 cursor-pointer" data-sector="waste">Atık ve Kompost</button>
-        <button type="button" class="sector-btn px-3 py-1 rounded text-xs font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 cursor-pointer" data-sector="digital">Otomasyon ve Finansman</button>
+    <!-- ALTYAPI ALANI FİLTRE ÇUBUĞU -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div class="flex flex-wrap items-center gap-2" id="sector-filters">
+        <button type="button" class="bj-pill-btn active" data-sector="all">Tüm Alanlar (15)</button>
+        <button type="button" class="bj-pill-btn" data-sector="energy">Enerji ve Mikroşebeke</button>
+        <button type="button" class="bj-pill-btn" data-sector="water">Su ve Hidroloji</button>
+        <button type="button" class="bj-pill-btn" data-sector="transit">Ulaşım (E-Ring)</button>
+        <button type="button" class="bj-pill-btn" data-sector="waste">Atık ve Kompost</button>
+        <button type="button" class="bj-pill-btn" data-sector="digital">Otomasyon ve Finansman</button>
       </div>
-      <div class="text-xs text-gray-500">
-        Seçili Proje: <strong class="text-gray-900" id="active-pkg-count">15 / 15</strong>
+      <div class="text-sm" style="color:var(--bj-muted)">
+        Hesaba dahil edilen proje: <strong style="color:var(--bj-ink)" id="active-pkg-count">15 / 15</strong>
       </div>
     </div>
 
-    <!-- I. KISA VADELİ ÇÖZÜM ÖNERİLERİ (2026–2028) -->
-    <section class="rp-panel overflow-hidden" id="kisa-vade">
-      <div class="p-4 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500">I. Dönem • 2026–2028 (0–2 Yıl)</div>
-          <h2 class="text-base font-bold text-gray-900">Kısa Vadeli Çözüm Önerileri: Hızlı Geri Dönüşlü Temel Müdahaleler</h2>
-        </div>
-        <div class="text-xs text-gray-600">
-          Dönem Bütçesi: <strong>$1.850.000</strong> • Ortalama Geri Ödeme: <strong>3,1 Yıl</strong>
-        </div>
-      </div>
-      <div id="list-short"></div>
-    </section>
+    <!-- 2. FAZ I — KISA VADELİ ÇÖZÜMLER (BEJAMAS 41%/59% SPLIT STONE SECTION) -->
+    <section class="bj-stone-block" id="kisa-vade">
+      <div class="bj-split-grid">
+        <div class="bj-split-left">
+          <div class="bj-sticky-box">
+            <div>
+              <div class="bj-section-tag">01 / Kısa Vadeli Çözüm Önerileri (2026–2028)</div>
+              <h2 class="bj-section-h2">
+                Kazı gerektirmeyen,<br />
+                3 yılda kendini ödeyen temel müdahaleler.
+              </h2>
+              <p class="text-sm mt-5 leading-relaxed" style="color:var(--bj-muted)">
+                İlk iki yılda mevcut bina çatılarına kurulan 2.330 kWp güneş panelleri, yemekhane organik atık kompost reaktörü, 1.000 m³ modüler yağmur sarnıcı ve 4 araçlık elektrikli ring hattı devreye alınır.
+              </p>
+            </div>
 
-    <!-- II. ORTA VADELİ ÇÖZÜM ÖNERİLERİ (2028–2035) -->
-    <section class="rp-panel overflow-hidden" id="orta-vade">
-      <div class="p-4 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500">II. Dönem • 2028–2035 (2–7 Yıl)</div>
-          <h2 class="text-base font-bold text-gray-900">Orta Vadeli Çözüm Önerileri: Kapasite Ölçekleme, Gri Su ve Depolama</h2>
-        </div>
-        <div class="text-xs text-gray-600">
-          Dönem Bütçesi: <strong>$2.615.000</strong> • Ortalama Geri Ödeme: <strong>3,6 Yıl</strong>
-        </div>
-      </div>
-      <div id="list-medium"></div>
-    </section>
-
-    <!-- III. UZUN VADELİ ÇÖZÜM ÖNERİLERİ (2035–2050) -->
-    <section class="rp-panel overflow-hidden" id="uzun-vade">
-      <div class="p-4 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500">III. Dönem • 2035–2050 (7–25 Yıl)</div>
-          <h2 class="text-base font-bold text-gray-900">Uzun Vadeli Çözüm Önerileri: Ada Modu Mikroşebeke, Kapalı Su Döngüsü ve Net-Sıfır</h2>
-        </div>
-        <div class="text-xs text-gray-600">
-          Dönem Bütçesi: <strong>$3.575.000</strong> • Ortalama Geri Ödeme: <strong>3,5 Yıl</strong>
-        </div>
-      </div>
-      <div id="list-long"></div>
-    </section>
-
-    <!-- 3. GRAFİKLER: TEKNİK KARŞILAŞTIRMA VE 25 YILLIK NAKİT AKIŞI -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4" id="analiz-sec">
-      <div class="lg:col-span-6 rp-panel p-4 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-gray-100">
-          <div>
-            <h3 class="text-sm font-bold text-gray-900">Dönemlere Göre Teknik Karşılama Oranları (%)</h3>
-            <span class="text-xs text-gray-500">Kısa, orta ve uzun vadeli yatırımların teknik göstergelere etkisi</span>
-          </div>
-          <div class="flex items-center gap-3 text-[11px] text-gray-600">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 inline-block" style="background:#94a3b8"></span>Kısa</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 inline-block" style="background:#2A5C8A"></span>Orta</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 inline-block" style="background:#1F7A5A"></span>Uzun</span>
+            <div class="pt-6 border-t" style="border-color:var(--bj-line)">
+              <div class="grid grid-cols-3 gap-4 mb-5" style="font-variant-numeric:tabular-nums">
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Dönem Bütçesi</div>
+                  <div class="text-lg font-semibold mt-1">$1,85M</div>
+                </div>
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Yıllık Tasarruf</div>
+                  <div class="text-lg font-semibold mt-1">+$596k/y</div>
+                </div>
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Amortisman</div>
+                  <div class="text-lg font-semibold mt-1">3,1 yıl</div>
+                </div>
+              </div>
+              <button type="button" class="text-sm font-medium bj-underline cursor-pointer bg-transparent border-0 p-0" style="color:var(--bj-ink)" data-phase-select="short">
+                Yalnızca kısa vadeli portföyü simüle et →
+              </button>
+            </div>
           </div>
         </div>
-        <svg id="svg-phase-bars" viewBox="0 0 540 205" class="w-full h-auto" role="img" aria-label="Dönem Karşılaştırma Grafiği"></svg>
-      </div>
 
-      <div class="lg:col-span-6 rp-panel p-4 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-gray-100">
-          <div>
-            <h3 class="text-sm font-bold text-gray-900">25 Yıllık Kümülatif İskontolu Nakit Akışı (2026–2050)</h3>
-            <span class="text-xs text-gray-500" id="svg-cf-foot">25. Yıl Net Bugünkü Değer (NPV): +$3,85M</span>
-          </div>
-          <span class="text-xs font-semibold text-primary" id="svg-cf-badge">Başabaş: 5,7 Yıl</span>
-        </div>
-        <svg id="svg-phase-cf" viewBox="0 0 540 205" class="w-full h-auto" role="img" aria-label="Kümülatif Nakit Akışı Grafiği"></svg>
+        <div id="list-short"></div>
       </div>
     </section>
 
-    <!-- 4. TOPLU YATIRIM VE UYGULAMA TAKVİMİ TABLOSU -->
-    <section class="rp-panel overflow-hidden" id="tablo">
-      <div class="p-4 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-gray-900">2. Yatırım Planı, Maliyet-Fayda ve Uygulama Takvimi Tablosu</h2>
-          <span class="text-xs text-gray-500">Seçili projelerin yatırım bedelleri, yıllık işletme tasarrufları ve uygulama dönemleri</span>
+    <!-- 3. FAZ II — ORTA VADELİ ÇÖZÜMLER (BEJAMAS 41%/59% SPLIT STONE SECTION) -->
+    <section class="bj-stone-block" id="orta-vade">
+      <div class="bj-split-grid">
+        <div class="bj-split-left">
+          <div class="bj-sticky-box">
+            <div>
+              <div class="bj-section-tag">02 / Orta Vadeli Çözüm Önerileri (2028–2035)</div>
+              <h2 class="bj-section-h2">
+                Döngüsel su şebekesi,<br />
+                batarya depolama ve sünger kampüs.
+              </h2>
+              <p class="text-sm mt-5 leading-relaxed" style="color:var(--bj-muted)">
+                Çatı ve otopark güneş gölgelikleriyle GES kapasitesi %65'e (8.420 kWp) çıkarılır. 4,2 MWh merkezi LFP batarya, 185.000 m³/yıl kapasiteli MBR gri su arıtma tesisi ve 7 araçlık optimum e-ring filosu tamamlanır.
+              </p>
+            </div>
+
+            <div class="pt-6 border-t" style="border-color:var(--bj-line)">
+              <div class="grid grid-cols-3 gap-4 mb-5" style="font-variant-numeric:tabular-nums">
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Dönem Bütçesi</div>
+                  <div class="text-lg font-semibold mt-1">$2,62M</div>
+                </div>
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Yıllık Tasarruf</div>
+                  <div class="text-lg font-semibold mt-1">+$733k/y</div>
+                </div>
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Amortisman</div>
+                  <div class="text-lg font-semibold mt-1">3,6 yıl</div>
+                </div>
+              </div>
+              <button type="button" class="text-sm font-medium bj-underline cursor-pointer bg-transparent border-0 p-0" style="color:var(--bj-ink)" data-phase-select="medium">
+                Kısa + orta vadeli portföyü simüle et →
+              </button>
+            </div>
+          </div>
         </div>
-        <span class="text-xs text-gray-500">Finansal Varsayım: %8 yıllık iskonto oranı • $0,14/kWh şebeke tarifesi</span>
+
+        <div id="list-medium"></div>
       </div>
-      <div class="overflow-x-auto">
-        <table class="rp-table">
-          <thead>
-            <tr>
-              <th>Kod</th>
-              <th>Proje Adı</th>
-              <th>Dönem</th>
-              <th>Alan</th>
-              <th>Uygulama Yeri</th>
-              <th class="num">Yatırım ($)</th>
-              <th class="num">Yıllık Getiri ($)</th>
-              <th class="num">Geri Ödeme</th>
-              <th>Takvim</th>
-            </tr>
-          </thead>
-          <tbody id="matrix-tbody"></tbody>
-          <tfoot id="matrix-tfoot"></tfoot>
-        </table>
+    </section>
+
+    <!-- 4. FAZ III — UZUN VADELİ ÇÖZÜMLER (BEJAMAS 41%/59% SPLIT STONE SECTION) -->
+    <section class="bj-stone-block" id="uzun-vade">
+      <div class="bj-split-grid">
+        <div class="bj-split-left">
+          <div class="bj-sticky-box">
+            <div>
+              <div class="bj-section-tag">03 / Uzun Vadeli Çözüm Önerileri (2035–2050)</div>
+              <h2 class="bj-section-h2">
+                Pozitif enerji üretimi,<br />
+                ada modu mikroşebeke ve net-sıfır 2050.
+              </h2>
+              <p class="text-sm mt-5 leading-relaxed" style="color:var(--bj-muted)">
+                %95 çatı GES ve cephe entegre fotovoltaikler (12.305 kWp) ile kampüs tükettiğinden %14 fazla elektrik üretir. 8,5 MWh batarya + hidrojen depolama, 5.500 m³ su rezervuarı ve otonom V2G e-ring hattı ile tam otonomi sağlanır.
+              </p>
+            </div>
+
+            <div class="pt-6 border-t" style="border-color:var(--bj-line)">
+              <div class="grid grid-cols-3 gap-4 mb-5" style="font-variant-numeric:tabular-nums">
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Dönem Bütçesi</div>
+                  <div class="text-lg font-semibold mt-1">$3,58M</div>
+                </div>
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Yıllık Tasarruf</div>
+                  <div class="text-lg font-semibold mt-1">+$1,03M/y</div>
+                </div>
+                <div>
+                  <div class="text-xs" style="color:var(--bj-muted)">Amortisman</div>
+                  <div class="text-lg font-semibold mt-1">3,5 yıl</div>
+                </div>
+              </div>
+              <button type="button" class="text-sm font-medium bj-underline cursor-pointer bg-transparent border-0 p-0" style="color:var(--bj-ink)" data-phase-select="long">
+                2050 tam dönüşüm portföyünü simüle et →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="list-long"></div>
       </div>
+    </section>
+
+    <!-- 5. ANALİTİK KARŞILAŞTIRMA GRAFİKLERİ (CLEAN ARCHITECTURAL SPLIT) -->
+    <section class="bj-stone-block" id="analitik">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        <div class="p-6 lg:p-12 border-b lg:border-b-0 lg:border-r" style="border-color:var(--bj-line)">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+              <div class="bj-section-tag">Teknik Performans Karşılaştırması</div>
+              <h3 class="text-xl font-medium tracking-tight mt-1">Dönemlere Göre Hedef Karşılama Oranları (%)</h3>
+            </div>
+            <div class="flex items-center gap-4 text-xs" style="color:var(--bj-muted)">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 inline-block rounded-full" style="background:#9e9ca6"></span>Kısa</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 inline-block rounded-full" style="background:#2A5C8A"></span>Orta</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 inline-block rounded-full" style="background:#1F7A5A"></span>Uzun</span>
+            </div>
+          </div>
+          <svg id="svg-phase-bars" viewBox="0 0 540 215" class="w-full h-auto" role="img" aria-label="Dönem Karşılaştırma Grafiği"></svg>
+        </div>
+
+        <div class="p-6 lg:p-12">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+              <div class="bj-section-tag">25 Yıllık Finansal Yörünge (%8 İskonto)</div>
+              <h3 class="text-xl font-medium tracking-tight mt-1">Kümülatif İskontolu Nakit Akışı (2026–2050)</h3>
+            </div>
+            <span class="text-sm font-medium" id="svg-cf-badge">Başabaş: 5,7 yıl</span>
+          </div>
+          <svg id="svg-phase-cf" viewBox="0 0 540 215" class="w-full h-auto" role="img" aria-label="Nakit Akışı Grafiği"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BEJAMAS SERVICES-STYLE NUMBERED INVESTMENT LIST (#yatirim-listesi) -->
+    <section class="py-6 lg:py-12" id="yatirim-listesi">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b" style="border-color:var(--bj-line)">
+        <div>
+          <div class="bj-section-tag">Toplu Yatırım ve Uygulama Planı</div>
+          <h2 class="bj-section-h2">15 Altyapı Projesinin Maliyet ve Takvim Dökümü</h2>
+        </div>
+        <div class="text-sm" style="color:var(--bj-muted)" id="list-summary-line">
+          Seçili Portföy Toplamı: $8.040.000 Brüt Yatırım • +$2.357.000/yıl Tasarruf
+        </div>
+      </div>
+
+      <div id="numbered-project-list"></div>
     </section>
 
   </main>
@@ -306,7 +302,6 @@
   'use strict';
 
   var ICONS = {
-    hub: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10 6.5 7.5M14.5 10l3-2.5M9.5 14l-3 2.5M14.5 14l3 2.5"/></svg>',
     dark_mode: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
     light_mode: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
   };
@@ -323,11 +318,12 @@
   }
 
   var SOLUTIONS = [
-    // I. KISA VADE (2026-2028)
+    // 01 KISA VADE (2026-2028)
     {
+      num: '01',
       id: 'K-01',
       phase: 'short',
-      phaseLabel: 'Kısa Vade',
+      phaseLabel: 'Kısa Vade (2026–28)',
       sector: 'energy',
       sectorLabel: 'Enerji',
       title: 'Öncelikli Çatı GES Kurulumu (+2.330 kWp)',
@@ -342,9 +338,10 @@
       active: true
     },
     {
+      num: '02',
       id: 'K-02',
       phase: 'short',
-      phaseLabel: 'Kısa Vade',
+      phaseLabel: 'Kısa Vade (2026–28)',
       sector: 'water',
       sectorLabel: 'Su Yönetimi',
       title: 'Çatı Yağmur Suyu Hasadı ve Modüler Sarnıç (+1.000 m³)',
@@ -359,9 +356,10 @@
       active: true
     },
     {
+      num: '03',
       id: 'K-03',
       phase: 'short',
-      phaseLabel: 'Kısa Vade',
+      phaseLabel: 'Kısa Vade (2026–28)',
       sector: 'waste',
       sectorLabel: 'Atık ve Kompost',
       title: 'Yemekhane Organik Atık Aerobik Biyo-Kompost Ünitesi',
@@ -376,9 +374,10 @@
       active: true
     },
     {
+      num: '04',
       id: 'K-04',
       phase: 'short',
-      phaseLabel: 'Kısa Vade',
+      phaseLabel: 'Kısa Vade (2026–28)',
       sector: 'transit',
       sectorLabel: 'Ulaşım',
       title: '4 Araçlık Elektrikli E-Ring Pilot Hat ve Doğu Kapı Şarj İstasyonu',
@@ -393,9 +392,10 @@
       active: true
     },
     {
+      num: '05',
       id: 'K-05',
       phase: 'short',
-      phaseLabel: 'Kısa Vade',
+      phaseLabel: 'Kısa Vade (2026–28)',
       sector: 'digital',
       sectorLabel: 'Otomasyon',
       title: 'Bina Bazlı Akıllı Sayaç (SCADA), LED ve Düşük Debili Armatür Dönüşümü',
@@ -410,11 +410,12 @@
       active: true
     },
 
-    // II. ORTA VADE (2028-2035)
+    // 02 ORTA VADE (2028-2035)
     {
+      num: '06',
       id: 'O-01',
       phase: 'medium',
-      phaseLabel: 'Orta Vade',
+      phaseLabel: 'Orta Vade (2028–35)',
       sector: 'energy',
       sectorLabel: 'Enerji',
       title: 'Faz II Çatı ve Otopark Gölgelik GES Kurulumu (+3.240 kWp)',
@@ -429,9 +430,10 @@
       active: true
     },
     {
+      num: '07',
       id: 'O-02',
       phase: 'medium',
-      phaseLabel: 'Orta Vade',
+      phaseLabel: 'Orta Vade (2028–35)',
       sector: 'energy',
       sectorLabel: 'Enerji',
       title: 'Merkezi Lityum-Demir-Fosfat Batarya Depolama (+2,7 MWh BESS)',
@@ -446,9 +448,10 @@
       active: true
     },
     {
+      num: '08',
       id: 'O-03',
       phase: 'medium',
-      phaseLabel: 'Orta Vade',
+      phaseLabel: 'Orta Vade (2028–35)',
       sector: 'water',
       sectorLabel: 'Su Yönetimi',
       title: 'Membran Biyoreaktör (MBR) Gri Su Arıtma ve Çift Tesisat Şebekesi',
@@ -463,9 +466,10 @@
       active: true
     },
     {
+      num: '09',
       id: 'O-04',
       phase: 'medium',
-      phaseLabel: 'Orta Vade',
+      phaseLabel: 'Orta Vade (2028–35)',
       sector: 'water',
       sectorLabel: 'Su Yönetimi',
       title: 'Geçirgen Otopark Kaplaması, Biyo-Hendekler ve Ek Sarnıç (+1.500 m³)',
@@ -480,9 +484,10 @@
       active: true
     },
     {
+      num: '10',
       id: 'O-05',
       phase: 'medium',
-      phaseLabel: 'Orta Vade',
+      phaseLabel: 'Orta Vade (2028–35)',
       sector: 'transit',
       sectorLabel: 'Ulaşım',
       title: 'Optimum 7 Araçlık E-Ring Filosu ve Kampüs Bisiklet Paylaşım Ağı',
@@ -497,11 +502,12 @@
       active: true
     },
 
-    // III. UZUN VADE (2035-2050)
+    // 03 UZUN VADE (2035-2050)
     {
+      num: '11',
       id: 'U-01',
       phase: 'long',
-      phaseLabel: 'Uzun Vade',
+      phaseLabel: 'Uzun Vade (2035–50)',
       sector: 'energy',
       sectorLabel: 'Enerji',
       title: 'Tam Kapasite Çatı GES (%95) ve Cephe Entegre PV (BIPV • 12.305 kWp)',
@@ -516,9 +522,10 @@
       active: true
     },
     {
+      num: '12',
       id: 'U-02',
       phase: 'long',
-      phaseLabel: 'Uzun Vade',
+      phaseLabel: 'Uzun Vade (2035–50)',
       sector: 'energy',
       sectorLabel: 'Enerji',
       title: '8,5 MWh BESS, Yeşil Hidrojen Depolama ve Ada Modu Mikroşebeke',
@@ -533,9 +540,10 @@
       active: true
     },
     {
+      num: '13',
       id: 'U-03',
       phase: 'long',
-      phaseLabel: 'Uzun Vade',
+      phaseLabel: 'Uzun Vade (2035–50)',
       sector: 'water',
       sectorLabel: 'Su Yönetimi',
       title: 'Kapalı Döngü Su Rejimi ve 5.500 m³ Rezervuar / Ekolojik Gölet Ağı',
@@ -550,9 +558,10 @@
       active: true
     },
     {
+      num: '14',
       id: 'U-04',
       phase: 'long',
-      phaseLabel: 'Uzun Vade',
+      phaseLabel: 'Uzun Vade (2035–50)',
       sector: 'transit',
       sectorLabel: 'Ulaşım',
       title: 'Otonom E-Ring Servisleri, Çift Yönlü Şarj (V2G) ve Sıfır Emisyon Bölgesi',
@@ -567,9 +576,10 @@
       active: true
     },
     {
+      num: '15',
       id: 'U-05',
       phase: 'long',
-      phaseLabel: 'Uzun Vade',
+      phaseLabel: 'Uzun Vade (2035–50)',
       sector: 'digital',
       sectorLabel: 'Finansman',
       title: 'ESCO Performans Sözleşmesi, Toprak Kaynaklı Isı Pompası ve Karbon Yutağı',
@@ -586,7 +596,7 @@
   ];
 
   var currentSector = 'all';
-  var selectedPhaseCard = 'long';
+  var selectedPhase = 'long';
 
   function buildModelParams(mode) {
     var p = {
@@ -631,38 +641,7 @@
     return p;
   }
 
-  function renderPhaseSummaryCards() {
-    var rBase = window.ESTU.run(buildModelParams('base'));
-    var rShort = window.ESTU.run(buildModelParams('short'));
-    var rMed = window.ESTU.run(buildModelParams('medium'));
-    var rLong = window.ESTU.run(buildModelParams('long_fixed'));
-
-    el('sum-base-kwp').textContent = fmtInt(rBase.kwp) + ' kWp (%20)';
-    el('sum-base-cov').textContent = '%' + rBase.cov.toFixed(1);
-    el('sum-base-wcov').textContent = '%' + rBase.wCov.toFixed(1);
-    el('sum-base-auto').textContent = rBase.autoW + ' gün / ' + rBase.autoE.toFixed(1) + ' sa';
-    el('sum-base-co2').textContent = fmtInt(rBase.co2) + ' t/yıl';
-
-    el('sum-short-kwp').textContent = fmtInt(rShort.kwp) + ' kWp (%40)';
-    el('sum-short-cov').textContent = '%' + rShort.cov.toFixed(1);
-    el('sum-short-wcov').textContent = '%' + rShort.wCov.toFixed(1);
-    el('sum-short-auto').textContent = rShort.autoW + ' gün / ' + rShort.autoE.toFixed(1) + ' sa';
-    el('sum-short-co2').textContent = fmtInt(rShort.co2) + ' t/yıl';
-
-    el('sum-med-kwp').textContent = fmtInt(rMed.kwp) + ' kWp (%65)';
-    el('sum-med-cov').textContent = '%' + rMed.cov.toFixed(1);
-    el('sum-med-wcov').textContent = '%' + rMed.wCov.toFixed(1);
-    el('sum-med-auto').textContent = rMed.autoW + ' gün / ' + rMed.autoE.toFixed(1) + ' sa';
-    el('sum-med-co2').textContent = fmtInt(rMed.co2) + ' t/yıl';
-
-    el('sum-long-kwp').textContent = fmtInt(rLong.kwp) + ' kWp (%95)';
-    el('sum-long-cov').textContent = '%' + rLong.cov.toFixed(1);
-    el('sum-long-wcov').textContent = '%' + rLong.wCov.toFixed(1);
-    el('sum-long-auto').textContent = rLong.autoW + ' gün / ' + rLong.autoE.toFixed(1) + ' sa';
-    el('sum-long-co2').textContent = fmtInt(rLong.co2) + ' t/yıl';
-  }
-
-  function renderLists() {
+  function renderArticles() {
     var lists = {
       short: el('list-short'),
       medium: el('list-medium'),
@@ -676,41 +655,39 @@
       if (s.active) activeCount++;
       if (currentSector !== 'all' && s.sector !== currentSector) return;
 
-      var row = document.createElement('div');
-      row.className = 'rp-item ' + (s.active ? '' : 'opacity-50');
-      row.innerHTML =
-        '<div class="flex flex-col gap-1">' +
-          '<div class="flex items-center gap-2 text-xs">' +
-            '<label class="inline-flex items-center gap-1.5 font-bold text-gray-900 cursor-pointer">' +
-              '<input type="checkbox" class="sol-chk w-3.5 h-3.5 rounded cursor-pointer" data-id="' + s.id + '" ' + (s.active ? 'checked' : '') + ' />' +
-              '<span>' + s.id + ' — ' + s.title + '</span>' +
-            '</label>' +
-          '</div>' +
-          '<div class="text-xs text-gray-500">' +
-            '<span class="font-medium text-gray-700">' + s.sectorLabel + '</span> • ' + s.loc + ' • Uygulama: ' + s.timeline +
-          '</div>' +
-          '<p class="text-xs text-gray-600 leading-relaxed mt-0.5">' + s.desc + '</p>' +
+      var art = document.createElement('article');
+      art.className = 'bj-article ' + (s.active ? '' : 'inactive');
+      art.innerHTML =
+        '<div class="bj-article-meta">' +
+          '<span>(' + s.id + ' • ' + s.sectorLabel + ' • ' + s.timeline + ')</span>' +
+          '<label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium" style="color:var(--bj-ink)">' +
+            '<input type="checkbox" class="sol-chk w-4 h-4 rounded cursor-pointer" data-id="' + s.id + '" ' + (s.active ? 'checked' : '') + ' />' +
+            '<span>' + (s.active ? 'Hesaba Dahil' : 'Devre Dışı') + '</span>' +
+          '</label>' +
         '</div>' +
-        '<div class="rp-metrics text-xs">' +
-          '<div>' +
-            '<div class="text-[11px] text-gray-500">Yatırım Bedeli</div>' +
-            '<div class="font-bold text-gray-900 mt-0.5">$' + fmtInt(s.capexUsd) + '</div>' +
+        '<h3 class="bj-article-h3">' + s.title + '</h3>' +
+        '<p class="text-xs font-medium mb-2" style="color:var(--bj-ink)">Uygulama alanı: ' + s.loc + '</p>' +
+        '<p class="bj-article-desc">' + s.desc + '</p>' +
+        '<div class="bj-article-specs">' +
+          '<div class="bj-spec-cell">' +
+            '<div class="bj-spec-k">Yatırım bedeli</div>' +
+            '<div class="bj-spec-v">$' + fmtInt(s.capexUsd) + '</div>' +
           '</div>' +
-          '<div>' +
-            '<div class="text-[11px] text-gray-500">Yıllık Tasarruf</div>' +
-            '<div class="font-bold text-primary mt-0.5">+$' + fmtInt(s.savingUsd) + '/y</div>' +
+          '<div class="bj-spec-cell">' +
+            '<div class="bj-spec-k">Yıllık tasarruf</div>' +
+            '<div class="bj-spec-v" style="color:var(--bj-accent)">+$' + fmtInt(s.savingUsd) + '/y</div>' +
           '</div>' +
-          '<div>' +
-            '<div class="text-[11px] text-gray-500">Geri Ödeme</div>' +
-            '<div class="font-bold text-gray-900 mt-0.5">' + s.paybackYr.toFixed(1).replace('.', ',') + ' yıl</div>' +
+          '<div class="bj-spec-cell">' +
+            '<div class="bj-spec-k">Amortisman</div>' +
+            '<div class="bj-spec-v">' + s.paybackYr.toFixed(1).replace('.', ',') + ' yıl</div>' +
           '</div>' +
-          '<div>' +
-            '<div class="text-[11px] text-gray-500">Teknik Kazanım</div>' +
-            '<div class="font-semibold text-gray-800 mt-0.5">' + s.impactText + '</div>' +
+          '<div class="bj-spec-cell">' +
+            '<div class="bj-spec-k">Fiziksel kazanım</div>' +
+            '<div class="bj-spec-v text-sm">' + s.impactText + '</div>' +
           '</div>' +
         '</div>';
 
-      if (lists[s.phase]) lists[s.phase].appendChild(row);
+      if (lists[s.phase]) lists[s.phase].appendChild(art);
     });
 
     el('active-pkg-count').textContent = activeCount + ' / ' + SOLUTIONS.length;
@@ -722,19 +699,18 @@
         SOLUTIONS.forEach(function (item) {
           if (item.id === id) item.active = e.target.checked;
         });
-        selectedPhaseCard = 'custom';
-        updatePhaseCardHighlight();
+        selectedPhase = 'custom';
+        updateHeroPills();
         updateAll();
       });
     }
   }
 
-  function renderTable() {
-    var tbody = el('matrix-tbody');
-    var tfoot = el('matrix-tfoot');
-    if (!tbody || !tfoot) return;
+  function renderNumberedList() {
+    var container = el('numbered-project-list');
+    if (!container) return;
 
-    var rows = '';
+    var html = '';
     var sumCapex = 0;
     var sumSaving = 0;
 
@@ -744,30 +720,28 @@
         sumCapex += s.capexUsd;
         sumSaving += s.savingUsd;
       }
-      rows +=
-        '<tr class="' + (s.active ? '' : 'opacity-50') + '">' +
-          '<td class="font-semibold text-gray-900">' + s.id + '</td>' +
-          '<td class="font-medium text-gray-900">' + s.title + '</td>' +
-          '<td>' + s.phaseLabel + '</td>' +
-          '<td>' + s.sectorLabel + '</td>' +
-          '<td class="text-gray-500">' + s.loc + '</td>' +
-          '<td class="num font-semibold">$' + fmtInt(s.capexUsd) + '</td>' +
-          '<td class="num font-semibold text-primary">+$' + fmtInt(s.savingUsd) + '</td>' +
-          '<td class="num">' + s.paybackYr.toFixed(1).replace('.', ',') + ' yıl</td>' +
-          '<td class="text-gray-500">' + s.timeline + '</td>' +
-        '</tr>';
+
+      html +=
+        '<div class="bj-list-row ' + (s.active ? '' : 'opacity-40') + '">' +
+          '<div class="flex items-start sm:items-center gap-4">' +
+            '<span class="bj-num-circle">' + s.num + '</span>' +
+            '<div>' +
+              '<div class="text-base sm:text-lg font-medium tracking-tight" style="color:var(--bj-ink)">' + s.title + '</div>' +
+              '<div class="text-xs mt-0.5" style="color:var(--bj-muted)">' + s.loc + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="text-xs font-medium" style="color:var(--bj-muted)">' + s.phaseLabel + '</div>' +
+          '<div class="text-xs" style="color:var(--bj-muted)">(' + s.sectorLabel + ')</div>' +
+          '<div class="text-sm font-semibold lg:text-right">$' + fmtInt(s.capexUsd) + '</div>' +
+          '<div class="text-sm font-semibold lg:text-right" style="color:var(--bj-accent)">+$' + fmtInt(s.savingUsd) + '/y</div>' +
+          '<div class="text-xs lg:text-right" style="color:var(--bj-muted)">' + s.paybackYr.toFixed(1).replace('.', ',') + ' yıl • ' + s.timeline + '</div>' +
+        '</div>';
     });
 
-    tbody.innerHTML = rows;
-    var avgPb = sumSaving > 0 ? (sumCapex / sumSaving).toFixed(1).replace('.', ',') + ' yıl' : '–';
-    tfoot.innerHTML =
-      '<tr>' +
-        '<td colspan="5">Seçili Projeler Toplamı</td>' +
-        '<td class="num">$' + fmtInt(sumCapex) + '</td>' +
-        '<td class="num text-primary">+$' + fmtInt(sumSaving) + '/yıl</td>' +
-        '<td class="num">' + avgPb + '</td>' +
-        '<td>2026–2050</td>' +
-      '</tr>';
+    container.innerHTML = html;
+    var avgPb = sumSaving > 0 ? (sumCapex / sumSaving).toFixed(1).replace('.', ',') : '0';
+    el('list-summary-line').textContent =
+      'Seçili Portföy Toplamı: $' + fmtInt(sumCapex) + ' Yatırım • +$' + fmtInt(sumSaving) + '/yıl Getiri • Ortalama ' + avgPb + ' Yıl Geri Ödeme';
   }
 
   function drawCharts(rCurr) {
@@ -782,32 +756,32 @@
         { label: 'Öz-Tüketim Oranı', s: rShort.self, m: rMed.self, l: rLong.self },
         { label: 'Su Geri Kazanım', s: rShort.wCov, m: rMed.wCov, l: rLong.wCov },
         { label: 'Su Otonomisi (Gün)', s: Math.min(100, rShort.autoW), m: Math.min(100, rMed.autoW), l: Math.min(100, rLong.autoW) },
-        { label: 'Net-Sıfır İlerlemesi', s: rShort.netZeroPct, m: rMed.netZeroPct, l: rLong.netZeroPct }
+        { label: 'Net-Sıfır Hedefi', s: rShort.netZeroPct, m: rMed.netZeroPct, l: rLong.netZeroPct }
       ];
 
       var out = '';
       for (var g = 0; g <= 4; g++) {
-        var gy = 168 - g * 35;
-        out += '<line class="stroke-gray-100" stroke-width="1" x1="42" x2="525" y1="' + gy + '" y2="' + gy + '"></line>';
-        out += '<text fill="var(--chart-label)" font-size="9" text-anchor="end" x="36" y="' + (gy + 3) + '">%' + (g * 30) + '</text>';
+        var gy = 172 - g * 36;
+        out += '<line stroke="var(--bj-line)" stroke-width="1" x1="42" x2="525" y1="' + gy + '" y2="' + gy + '"></line>';
+        out += '<text fill="var(--bj-muted)" font-size="9.5" text-anchor="end" x="36" y="' + (gy + 3) + '">%' + (g * 30) + '</text>';
       }
 
       metrics.forEach(function (item, idx) {
         var gx = 58 + idx * 95;
-        var hs = Math.round((item.s / 120) * 140);
-        var hm = Math.round((item.m / 120) * 140);
-        var hl = Math.round((item.l / 120) * 140);
+        var hs = Math.round((item.s / 120) * 144);
+        var hm = Math.round((item.m / 120) * 144);
+        var hl = Math.round((item.l / 120) * 144);
 
-        out += '<rect x="' + gx + '" y="' + (168 - hs) + '" width="17" height="' + hs + '" fill="#94a3b8"></rect>';
-        out += '<text x="' + (gx + 8.5) + '" y="' + (164 - hs) + '" fill="var(--chart-label)" font-size="8" font-weight="600" text-anchor="middle">' + Math.round(item.s) + '</text>';
+        out += '<rect x="' + gx + '" y="' + (172 - hs) + '" width="17" height="' + hs + '" rx="2" fill="#9e9ca6"></rect>';
+        out += '<text x="' + (gx + 8.5) + '" y="' + (167 - hs) + '" fill="var(--bj-muted)" font-size="8.5" font-weight="600" text-anchor="middle">' + Math.round(item.s) + '</text>';
 
-        out += '<rect x="' + (gx + 20) + '" y="' + (168 - hm) + '" width="17" height="' + hm + '" fill="#2A5C8A"></rect>';
-        out += '<text x="' + (gx + 28.5) + '" y="' + (164 - hm) + '" fill="#2A5C8A" font-size="8" font-weight="600" text-anchor="middle">' + Math.round(item.m) + '</text>';
+        out += '<rect x="' + (gx + 20) + '" y="' + (172 - hm) + '" width="17" height="' + hm + '" rx="2" fill="#2A5C8A"></rect>';
+        out += '<text x="' + (gx + 28.5) + '" y="' + (167 - hm) + '" fill="#2A5C8A" font-size="8.5" font-weight="600" text-anchor="middle">' + Math.round(item.m) + '</text>';
 
-        out += '<rect x="' + (gx + 40) + '" y="' + (168 - hl) + '" width="17" height="' + hl + '" fill="#1F7A5A"></rect>';
-        out += '<text x="' + (gx + 48.5) + '" y="' + (164 - hl) + '" fill="#1F7A5A" font-size="8" font-weight="600" text-anchor="middle">' + Math.round(item.l) + '</text>';
+        out += '<rect x="' + (gx + 40) + '" y="' + (172 - hl) + '" width="17" height="' + hl + '" rx="2" fill="#1F7A5A"></rect>';
+        out += '<text x="' + (gx + 48.5) + '" y="' + (167 - hl) + '" fill="#1F7A5A" font-size="8.5" font-weight="600" text-anchor="middle">' + Math.round(item.l) + '</text>';
 
-        out += '<text x="' + (gx + 28.5) + '" y="188" fill="var(--chart-label)" font-size="9" text-anchor="middle">' + item.label + '</text>';
+        out += '<text x="' + (gx + 28.5) + '" y="194" fill="var(--bj-muted)" font-size="9.5" text-anchor="middle">' + item.label + '</text>';
       });
 
       svgBars.innerHTML = out;
@@ -820,7 +794,7 @@
       var maxV = Math.max.apply(null, allVals);
       var span = Math.max(1, maxV - minV);
 
-      var yOf = function (v) { return Math.round(168 - ((v - minV) / span) * 140); };
+      var yOf = function (v) { return Math.round(172 - ((v - minV) / span) * 144); };
       var xOf = function (yr) { return Math.round(48 + (yr / 25) * 468); };
       var zeroY = yOf(0);
 
@@ -829,102 +803,92 @@
       };
 
       var cfOut = '';
-      cfOut += '<line class="stroke-gray-100" stroke-width="1" x1="48" x2="516" y1="28" y2="28"></line>';
-      cfOut += '<line class="stroke-gray-200" stroke-dasharray="3 3" stroke-width="1.2" x1="48" x2="516" y1="' + zeroY + '" y2="' + zeroY + '"></line>';
-      cfOut += '<text fill="var(--chart-label)" font-size="9" text-anchor="end" x="42" y="' + (zeroY + 3) + '">$0</text>';
-      cfOut += '<text fill="var(--chart-label)" font-size="9" text-anchor="end" x="42" y="32">+$' + (maxV / 1e6).toFixed(1) + 'M</text>';
-      cfOut += '<text fill="var(--chart-label)" font-size="9" text-anchor="end" x="42" y="170">-$' + (Math.abs(minV) / 1e6).toFixed(1) + 'M</text>';
+      cfOut += '<line stroke="var(--bj-line)" stroke-width="1" x1="48" x2="516" y1="28" y2="28"></line>';
+      cfOut += '<line stroke="var(--bj-line)" stroke-dasharray="3 3" stroke-width="1.2" x1="48" x2="516" y1="' + zeroY + '" y2="' + zeroY + '"></line>';
+      cfOut += '<text fill="var(--bj-muted)" font-size="9.5" text-anchor="end" x="42" y="' + (zeroY + 3) + '">$0</text>';
+      cfOut += '<text fill="var(--bj-muted)" font-size="9.5" text-anchor="end" x="42" y="32">+$' + (maxV / 1e6).toFixed(1) + 'M</text>';
+      cfOut += '<text fill="var(--bj-muted)" font-size="9.5" text-anchor="end" x="42" y="174">-$' + (Math.abs(minV) / 1e6).toFixed(1) + 'M</text>';
 
-      cfOut += '<path d="' + pathOf(rShort.cf) + '" fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.5"></path>';
+      cfOut += '<path d="' + pathOf(rShort.cf) + '" fill="none" stroke="#9e9ca6" stroke-dasharray="4 3" stroke-width="1.5"></path>';
       cfOut += '<path d="' + pathOf(rMed.cf) + '" fill="none" stroke="#2A5C8A" stroke-width="1.8"></path>';
-      cfOut += '<path d="' + pathOf(rCurr.cf) + '" fill="none" stroke="#1F7A5A" stroke-width="2.4"></path>';
+      cfOut += '<path d="' + pathOf(rCurr.cf) + '" fill="none" stroke="#1F7A5A" stroke-width="2.5"></path>';
 
       var pbX = xOf(Math.min(25, rCurr.pb));
-      cfOut += '<circle cx="' + pbX + '" cy="' + zeroY + '" r="4" fill="#1F7A5A" stroke="#ffffff" stroke-width="1.5"></circle>';
-      cfOut += '<text x="' + pbX + '" y="' + (zeroY - 8) + '" fill="#1F7A5A" font-size="9" font-weight="600" text-anchor="middle">' + rCurr.pb.toFixed(1) + ' yıl</text>';
+      cfOut += '<circle cx="' + pbX + '" cy="' + zeroY + '" r="4.5" fill="#1F7A5A" stroke="#ffffff" stroke-width="1.5"></circle>';
+      cfOut += '<text x="' + pbX + '" y="' + (zeroY - 9) + '" fill="var(--bj-ink)" font-size="9.5" font-weight="600" text-anchor="middle">' + rCurr.pb.toFixed(1) + ' yıl</text>';
 
       [0, 5, 10, 15, 20, 25].forEach(function (yr) {
-        cfOut += '<text x="' + xOf(yr) + '" y="188" fill="var(--chart-label)" font-size="9" text-anchor="middle">' + (2026 + yr) + '</text>';
+        cfOut += '<text x="' + xOf(yr) + '" y="194" fill="var(--bj-muted)" font-size="9.5" text-anchor="middle">' + (2026 + yr) + '</text>';
       });
 
       svgCf.innerHTML = cfOut;
-      el('svg-cf-badge').textContent = 'Başabaş: ' + rCurr.pb.toFixed(1) + ' Yıl';
-      el('svg-cf-foot').textContent = '25. Yıl Net Bugünkü Değer (NPV): ' + (rCurr.npv >= 0 ? '+' : '-') + '$' + (Math.abs(rCurr.npv) / 1e6).toFixed(2) + 'M';
+      el('svg-cf-badge').textContent = 'Başabaş: ' + rCurr.pb.toFixed(1).replace('.', ',') + ' yıl • NPV: ' + (rCurr.npv >= 0 ? '+' : '-') + '$' + (Math.abs(rCurr.npv) / 1e6).toFixed(2) + 'M';
     }
   }
 
-  function updatePhaseCardHighlight() {
-    var ids = ['base', 'short', 'medium', 'long'];
-    ids.forEach(function (k) {
-      var node = el('card-phase-' + k);
-      if (!node) return;
-      if (k === selectedPhaseCard) node.classList.add('active');
-      else node.classList.remove('active');
-    });
+  function updateHeroPills() {
+    var btns = document.querySelectorAll('#hero-phase-pills [data-phase-select]');
+    for (var i = 0; i < btns.length; i++) {
+      var k = btns[i].getAttribute('data-phase-select');
+      if (k === selectedPhase) btns[i].classList.add('active');
+      else btns[i].classList.remove('active');
+    }
   }
 
   function updateAll() {
-    renderPhaseSummaryCards();
-    renderLists();
-    renderTable();
+    renderArticles();
+    renderNumberedList();
 
-    var p = buildModelParams(null);
+    var p = buildModelParams(selectedPhase === 'base' ? 'base' : null);
     var r = window.ESTU.run(p);
     var m = window.ESTU.mc(p, 2500);
 
-    var activeCount = SOLUTIONS.filter(function (s) { return s.active; }).length;
-    var titles = {
-      base: 'Seçili Kapsam: 2026 Mevcut Durum (Baz Senaryo)',
-      short: 'Seçili Kapsam: I. Kısa Vadeli Çözümler (2026–2028 • 5 Proje)',
-      medium: 'Seçili Kapsam: I. Kısa + II. Orta Vadeli Çözümler (2026–2035 • 10 Proje)',
-      long: 'Seçili Kapsam: Kısa + Orta + Uzun Vadeli Tüm Çözümler (2026–2050 • 15 Proje)',
-      custom: 'Seçili Kapsam: Özel Portföy (' + activeCount + ' / ' + SOLUTIONS.length + ' Proje)'
-    };
-    el('active-phase-badge').textContent = titles[selectedPhaseCard] || titles.custom;
-    el('pf-sub-summary').textContent =
-      'Model parametreleri: %' + p.ges + ' Çatı GES (' + fmtInt(r.kwp) + ' kWp), ' +
-      fmtInt(p.cistern) + ' m³ Sarnıç, ' + p.battery.toFixed(1) + ' MWh Batarya, ' +
-      'Gri Su ' + (p.greywater ? 'Açık' : 'Kapalı') + ', Kompost ' + (p.compost ? 'Açık' : 'Kapalı');
+    el('hero-val-cov').textContent = '%' + r.cov.toFixed(1).replace('.', ',');
+    el('hero-sub-kwp').textContent = fmtInt(r.kwp) + ' kWp GES • ' + fmtInt(r.prod) + ' MWh/yıl';
 
-    el('pf-capex').textContent = '$' + (r.capex / 1e6).toFixed(2) + 'M';
-    el('pf-npv').textContent = (r.npv >= 0 ? '+' : '-') + '$' + (Math.abs(r.npv) / 1e6).toFixed(2) + 'M';
-    el('pf-pb').textContent = r.pb.toFixed(1) + ' yıl';
-    el('pf-ppos').textContent = '%' + m.pPos.toFixed(1);
+    el('hero-val-wcov').textContent = '%' + r.wCov.toFixed(1).replace('.', ',');
+    el('hero-sub-water').textContent = fmtInt(p.cistern) + ' m³ sarnıç • ' + r.autoW + ' gün otonomi';
+
+    el('hero-val-npv').textContent = (r.npv >= 0 ? '+' : '-') + '$' + (Math.abs(r.npv) / 1e6).toFixed(2).replace('.', ',') + 'M';
+    el('hero-sub-fin').textContent = 'Yatırım: $' + (r.capex / 1e6).toFixed(2).replace('.', ',') + 'M • Geri ödeme: ' + r.pb.toFixed(1).replace('.', ',') + ' yıl';
+
+    el('hero-val-co2').textContent = fmtInt(r.co2) + ' t';
+    el('hero-sub-co2').textContent = 'Monte Carlo P(NPV>0): %' + m.pPos.toFixed(1).replace('.', ',');
 
     drawCharts(r);
   }
 
   function setPhasePreset(phaseKey) {
-    selectedPhaseCard = phaseKey;
+    selectedPhase = phaseKey;
     SOLUTIONS.forEach(function (s) {
       if (phaseKey === 'base') s.active = false;
       else if (phaseKey === 'short') s.active = (s.phase === 'short');
       else if (phaseKey === 'medium') s.active = (s.phase === 'short' || s.phase === 'medium');
       else s.active = true;
     });
-    updatePhaseCardHighlight();
+    updateHeroPills();
     updateAll();
   }
 
   function bindEvents() {
-    var phaseCards = document.querySelectorAll('[data-phase-select]');
-    for (var i = 0; i < phaseCards.length; i++) {
-      phaseCards[i].addEventListener('click', function (e) {
+    var phaseBtns = document.querySelectorAll('[data-phase-select]');
+    for (var i = 0; i < phaseBtns.length; i++) {
+      phaseBtns[i].addEventListener('click', function (e) {
         var ph = e.currentTarget.getAttribute('data-phase-select');
         setPhasePreset(ph);
       });
     }
 
-    var secBtns = document.querySelectorAll('.sector-btn');
+    var secBtns = document.querySelectorAll('#sector-filters [data-sector]');
     for (var s = 0; s < secBtns.length; s++) {
       secBtns[s].addEventListener('click', function (e) {
         currentSector = e.currentTarget.getAttribute('data-sector');
         for (var k = 0; k < secBtns.length; k++) {
-          secBtns[k].className = 'sector-btn px-3 py-1 rounded text-xs font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 cursor-pointer';
+          secBtns[k].classList.remove('active');
         }
-        e.currentTarget.className = 'sector-btn px-3 py-1 rounded text-xs font-semibold bg-primary text-white cursor-pointer';
-        renderLists();
-        renderTable();
+        e.currentTarget.classList.add('active');
+        renderArticles();
+        renderNumberedList();
       });
     }
 
