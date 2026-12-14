@@ -6,6 +6,18 @@
   <meta name="shell-type" content="web_dashboard" />
   <title>ESTÜ 2050 • İki Eylül Kampüsü Sürdürülebilirlik &amp; İklim Dirençliliği Simülatörü</title>
   <link rel="stylesheet" href="./style.css" />
+  <style>
+    .twin-cta{display:inline-flex;align-items:center;gap:16px;margin-top:22px;padding:14px 16px 14px 24px;border-radius:999px;background:linear-gradient(135deg,#34d399,#10b981);color:#04221a;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 30px rgba(16,185,129,.35);position:relative;transition:transform .2s,box-shadow .2s}
+    .twin-cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(16,185,129,.5)}
+    .twin-cta .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#04221a;color:#34d399;font-size:15px}
+    .twin-cta::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(52,211,153,.6);animation:twinPulse 2.2s ease-out infinite;pointer-events:none}
+    @keyframes twinPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+    .twin-sub{display:block;margin-top:10px;font-size:13px;color:rgba(255,255,255,.6)}
+    .twin-hdr{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#10b981;color:#fff;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;transition:background .2s}
+    .twin-hdr:hover{background:#059669}
+    @media (max-width:560px){.hdr-sol{display:none!important}}
+    @media (prefers-reduced-motion:reduce){.twin-cta::after{animation:none;opacity:0}}
+  </style>
 </head>
 <body class="bj-body antialiased">
 <div class="min-h-screen flex flex-col w-full">
@@ -43,7 +55,8 @@
           </div>
         </div>
 
-        <a href="./cozumler.html" class="lg:hidden bj-pill-btn">Çözüm Önerileri →</a>
+        <a href="./ikiz3d.html" class="twin-hdr" aria-label="3B Dijital İkizi aç">▶ Dijital İkiz</a>
+        <a href="./cozumler.html" class="lg:hidden bj-pill-btn hdr-sol">Çözüm Önerileri →</a>
 
         <!-- Koyu / Açık Tema Düğmesi -->
         <button id="btn-theme" type="button" aria-label="Temayı Değiştir" class="bj-pill-btn">
@@ -71,6 +84,8 @@
           <h1 class="bj-hero-title" style="font-size:clamp(1.75rem,3.4vw,2.85rem)">
             İki Eylül Kampüsü Sürdürülebilirlik &amp; İklim Dirençliliği Simülatörü
           </h1>
+          <a href="./ikiz3d.html" class="twin-cta">3B Dijital İkizi Aç <span class="ic">▶</span></a>
+          <span class="twin-sub">Kampüsü 3 boyutlu gezin: sorunlar, çözümler, kazanımlar ve bütçe karşılaştırması</span>
         </div>
         <div class="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-2">
           <span class="bj-hero-pill active" id="active-scenario-badge">Referans Senaryo S-3 (Dirençli Kampüs)</span>
