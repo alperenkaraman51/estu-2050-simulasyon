@@ -23,13 +23,13 @@
 
       <nav class="hidden lg:flex items-center" id="top-nav">
         <div class="bj-nav-pill">
+          <a class="bj-nav-link" href="./ikiz3d.html">3B Dijital İkiz ↗</a>
           <a class="nav-tab bj-nav-link active" data-target="kpi" href="#kpi">Telemetri</a>
-          <a class="nav-tab bj-nav-link" data-target="ctl" href="#ctl">Parametreler</a>
           <a class="nav-tab bj-nav-link" data-target="c1" href="#c1">Enerji &amp; Su</a>
-          <a class="nav-tab bj-nav-link" data-target="resilience-sec" href="#resilience-sec">Dirençlilik</a>
-          <a class="nav-tab bj-nav-link" data-target="c3" href="#c3">Finansal</a>
-          <a class="nav-tab bj-nav-link" data-target="ulasim-sec" href="#ulasim-sec">Canlı Ulaşım</a>
-          <a class="bj-nav-link" href="./cozumler.html">Çözüm Önerileri →</a>
+          <a class="bj-nav-link" href="./ikiz3d.html#ckkv">ÇKKV (AHP·TOPSIS) ↗</a>
+          <a class="nav-tab bj-nav-link" data-target="ulasim-sec" href="#ulasim-sec">E-Ring</a>
+          <a class="bj-nav-link" href="./cozumler.html">Çözüm Önerileri</a>
+          <a class="bj-nav-link" href="./rapor.html">Final Raporu</a>
         </div>
       </nav>
 
@@ -59,8 +59,12 @@
     <!-- BEJAMAS DARK ARCHITECTURAL HERO BLOCK -->
     <div class="bj-hero" style="padding:36px 32px 34px">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b" style="border-color:rgba(255,255,255,0.14)">
-        <span class="text-xs sm:text-sm" style="color:rgba(255,255,255,0.55)">(Eskişehir Teknik Üniversitesi • İki Eylül Yerleşkesi • Karar Destek ve Simülasyon Platformu)</span>
-        <a href="./cozumler.html" class="text-xs sm:text-sm text-white bj-underline">Kısa, orta ve uzun vadeli altyapı çözüm önerileri →</a>
+        <span class="text-xs sm:text-sm" style="color:rgba(255,255,255,0.55)">(Eskişehir Teknik Üniversitesi • İki Eylül Yerleşkesi • 3B Dijital İkiz ve ÇKKV Karar Destek Platformu)</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="./ikiz3d.html" class="text-xs sm:text-sm text-emerald-300 bj-underline font-medium">Tam ekran 3B Dijital İkiz Komuta Merkezi ↗</a>
+          <a href="./ikiz3d.html#ckkv" class="text-xs sm:text-sm text-white bj-underline">Çok Kriterli Karar Verme (AHP + TOPSIS + VIKOR) ↗</a>
+          <a href="./cozumler.html" class="text-xs sm:text-sm text-white bj-underline">Altyapı çözüm önerileri →</a>
+        </div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-end">
         <div class="lg:col-span-8">
@@ -266,11 +270,11 @@
           <span class="icon-svg text-secondary text-[18px]" data-icon="water_drop"></span>
         </div>
         <div class="my-1.5 flex items-baseline justify-between">
-          <span class="font-data-metric text-2xl font-bold text-secondary" id="kpi-wcov">%46.5</span>
+          <span class="font-data-metric text-2xl font-bold text-secondary" id="kpi-wcov">%35.6</span>
           <span class="text-[10px] text-secondary font-semibold bg-sky-50 px-1.5 py-0.5 rounded">Geri Kazanım</span>
         </div>
         <div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
-          <div class="bg-secondary h-full rounded-full transition-all" id="bar-wcov" style="width: 46.5%;"></div>
+          <div class="bg-secondary h-full rounded-full transition-all" id="bar-wcov" style="width: 35.6%;"></div>
         </div>
         <span class="text-[11px] text-gray-500 mt-1.5" id="sub-wcov">3.500 m³ sarnıç depolama</span>
       </div>
@@ -518,7 +522,7 @@
           <div class="flex flex-col gap-1">
             <div class="flex justify-between text-[11px] text-gray-700 font-medium">
               <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-sky-600"></span>Belediye Şebeke Suyu</span>
-              <span class="font-bold text-gray-900" id="c5-val-grid">420.000 m³ (%53.5)</span>
+              <span class="font-bold text-gray-900" id="c5-val-grid">150.184 m³ (%64.4)</span>
             </div>
             <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
               <div class="bg-sky-600 h-full rounded-full transition-all" id="c5-bar-grid" style="width: 53.5%;"></div>
@@ -528,7 +532,7 @@
           <div class="flex flex-col gap-1">
             <div class="flex justify-between text-[11px] text-gray-700 font-medium">
               <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-sky-400"></span>Çatı Yağmur Hasadı</span>
-              <span class="font-bold text-sky-700" id="c5-val-rain">180.000 m³ (%22.9)</span>
+              <span class="font-bold text-sky-700" id="c5-val-rain">28.034 m³ (%12.0)</span>
             </div>
             <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
               <div class="bg-sky-400 h-full rounded-full transition-all" id="c5-bar-rain" style="width: 46.5%;"></div>
@@ -538,7 +542,7 @@
           <div class="flex flex-col gap-1">
             <div class="flex justify-between text-[11px] text-gray-700 font-medium">
               <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded bg-emerald-600"></span>Rezervuar Gri Su Döngüsü</span>
-              <span class="font-bold text-emerald-800" id="c5-val-grey">185.000 m³ (Tasarruf)</span>
+              <span class="font-bold text-emerald-800" id="c5-val-grey">54.930 m³ (Tasarruf)</span>
             </div>
             <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
               <div class="bg-emerald-600 h-full rounded-full transition-all" id="c5-bar-grey" style="width: 28%;"></div>
@@ -1115,7 +1119,7 @@
 </div>
 
 <!-- HESAPLAMA MOTORU (GÖRELİ YOL, DOKUNULMAMIŞ model.js) -->
-<script src="./model.js"></script>
+<script src="./model.js?v=2"></script>
 
 <!-- ARAYÜZ SENKRONİZASYON, SVG ÇİZİM VE ETKİLEŞİM MANTIĞI -->
 <script>

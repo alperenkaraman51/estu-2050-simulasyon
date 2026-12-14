@@ -85,7 +85,7 @@
             <p class="bj-stat-label">Su döngüsü geri kazanımı</p>
             <p class="text-xs mt-1" style="color:rgba(255,255,255,0.42)" id="hero-sub-water">5.500 m³ sarnıç • 66 gün otonomi</p>
           </div>
-          <div class="bj-stat-val" id="hero-val-wcov">%57,8</div>
+          <div class="bj-stat-val" id="hero-val-wcov">%34,4</div>
         </div>
 
         <div class="bj-stat-col">
@@ -145,11 +145,11 @@
                 </div>
                 <div>
                   <div class="text-xs" style="color:var(--bj-muted)">Yıllık Tasarruf</div>
-                  <div class="text-lg font-semibold mt-1">+$596k/y</div>
+                  <div class="text-lg font-semibold mt-1">+$556k/y</div>
                 </div>
                 <div>
                   <div class="text-xs" style="color:var(--bj-muted)">Amortisman</div>
-                  <div class="text-lg font-semibold mt-1">3,1 yıl</div>
+                  <div class="text-lg font-semibold mt-1">3,3 yıl</div>
                 </div>
               </div>
               <button type="button" class="text-sm font-medium bj-underline cursor-pointer bg-transparent border-0 p-0" style="color:var(--bj-ink)" data-phase-select="short">
@@ -175,7 +175,7 @@
                 batarya depolama ve sünger kampüs.
               </h2>
               <p class="text-sm mt-5 leading-relaxed" style="color:var(--bj-muted)">
-                Çatı ve otopark güneş gölgelikleriyle GES kapasitesi %65'e (8.420 kWp) çıkarılır. 4,2 MWh merkezi LFP batarya, 185.000 m³/yıl kapasiteli MBR gri su arıtma tesisi ve 7 araçlık optimum e-ring filosu tamamlanır.
+                Çatı ve otopark güneş gölgelikleriyle GES kapasitesi %65'e (8.420 kWp) çıkarılır. 4,2 MWh merkezi LFP batarya, yaklaşık 55.000 m³/yıl kapasiteli MBR gri su arıtma tesisi ve 7 araçlık optimum e-ring filosu tamamlanır.
               </p>
             </div>
 
@@ -187,11 +187,11 @@
                 </div>
                 <div>
                   <div class="text-xs" style="color:var(--bj-muted)">Yıllık Tasarruf</div>
-                  <div class="text-lg font-semibold mt-1">+$733k/y</div>
+                  <div class="text-lg font-semibold mt-1">+$605k/y</div>
                 </div>
                 <div>
                   <div class="text-xs" style="color:var(--bj-muted)">Amortisman</div>
-                  <div class="text-lg font-semibold mt-1">3,6 yıl</div>
+                  <div class="text-lg font-semibold mt-1">4,3 yıl</div>
                 </div>
               </div>
               <button type="button" class="text-sm font-medium bj-underline cursor-pointer bg-transparent border-0 p-0" style="color:var(--bj-ink)" data-phase-select="medium">
@@ -229,11 +229,11 @@
                 </div>
                 <div>
                   <div class="text-xs" style="color:var(--bj-muted)">Yıllık Tasarruf</div>
-                  <div class="text-lg font-semibold mt-1">+$1,03M/y</div>
+                  <div class="text-lg font-semibold mt-1">+$960k/y</div>
                 </div>
                 <div>
                   <div class="text-xs" style="color:var(--bj-muted)">Amortisman</div>
-                  <div class="text-lg font-semibold mt-1">3,5 yıl</div>
+                  <div class="text-lg font-semibold mt-1">3,7 yıl</div>
                 </div>
               </div>
               <button type="button" class="text-sm font-medium bj-underline cursor-pointer bg-transparent border-0 p-0" style="color:var(--bj-ink)" data-phase-select="long">
@@ -296,7 +296,7 @@
   </main>
 </div>
 
-<script src="./model.js"></script>
+<script src="./model.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -348,9 +348,9 @@
       loc: 'Stadyum ve Havacılık ve Uzay Bilimleri Fak. toplama hattı',
       desc: 'Çatı iniş borularının yaprak tutucu ve ilk yıkama filtrelerinden geçirilerek 1.000 m³ yeraltı sarnıcına bağlanması; peyzaj sulamasında şebeke suyunun ikamesi.',
       capexUsd: 145000,
-      savingUsd: 46000,
-      paybackYr: 3.1,
-      impactText: '+78.000 m³/yıl su kazanımı',
+      savingUsd: 6000,
+      paybackYr: 24.2,
+      impactText: '≈ +10.000 m³/yıl su kazanımı',
       timeline: '2026–2027',
       delta: { ges: 0, cistern: 1000, battery: 0 },
       active: true
@@ -458,9 +458,9 @@
       loc: 'Spor Salonu duşları, öğrenci merkezi ve fakülte rezervuarları',
       desc: 'Lavabo ve duş sularının MBR + UV dezenfeksiyon ile arıtılarak bina rezervuarlarına ve iklimlendirme soğutma kulelerine geri beslenmesi.',
       capexUsd: 120000,
-      savingUsd: 106000,
-      paybackYr: 1.2,
-      impactText: '+185.000 m³/yıl geri kazanım',
+      savingUsd: 31600,
+      paybackYr: 3.8,
+      impactText: '≈ +55.000 m³/yıl geri kazanım',
       timeline: '2028–2031',
       delta: { ges: 0, cistern: 0, battery: 0, greywater: true },
       active: true
@@ -476,9 +476,9 @@
       loc: 'Kampüs ana bulvarları, güney toplama havzası (Toplam 3.500 m³)',
       desc: 'Ani sağanak yağışlarda yüzey akışını sönümleyen bitkili yağmur hendekleri (bioswale) ve sarnıç hacminin 3.500 m³ seviyesine yükseltilmesi.',
       capexUsd: 215000,
-      savingUsd: 54000,
-      paybackYr: 4.0,
-      impactText: '42 gün su otonomisi',
+      savingUsd: 0,
+      paybackYr: null,
+      impactText: '42 gün su otonomisi • Taşkın koruması',
       timeline: '2029–2034',
       delta: { ges: 0, cistern: 1500, battery: 0 },
       active: true
@@ -548,11 +548,11 @@
       sectorLabel: 'Su Yönetimi',
       title: 'Kapalı Döngü Su Rejimi ve 5.500 m³ Rezervuar / Ekolojik Gölet Ağı',
       loc: 'Kuzey kampüs ekolojik gölet alanı ve ileri arıtma tesisi',
-      desc: '+2.000 m³ ek depolama ve ileri filtrasyon ile kampüs su ihtiyacının %58\'inin yerel döngüden karşılanması ve 66 gün kritik su otonomisi.',
+      desc: '+2.000 m³ ek depolama ve ileri filtrasyon ile kampüs su ihtiyacının yaklaşık %34\'ünün yerel döngüden karşılanması ve 66 gün kritik su otonomisi.',
       capexUsd: 250000,
-      savingUsd: 68000,
-      paybackYr: 3.7,
-      impactText: '66 gün su otonomisi • %58 karşılama',
+      savingUsd: 0,
+      paybackYr: null,
+      impactText: '66 gün su otonomisi • %34 karşılama',
       timeline: '2035–2046',
       delta: { ges: 0, cistern: 2000, battery: 0 },
       active: true
@@ -679,7 +679,7 @@
           '</div>' +
           '<div class="bj-spec-cell">' +
             '<div class="bj-spec-k">Amortisman</div>' +
-            '<div class="bj-spec-v">' + s.paybackYr.toFixed(1).replace('.', ',') + ' yıl</div>' +
+            '<div class="bj-spec-v">' + (s.paybackYr == null ? 'Hesaplanmadı' : s.paybackYr.toFixed(1).replace('.', ',') + ' yıl') + '</div>' +
           '</div>' +
           '<div class="bj-spec-cell">' +
             '<div class="bj-spec-k">Fiziksel kazanım</div>' +
@@ -734,7 +734,7 @@
           '<div class="text-xs" style="color:var(--bj-muted)">(' + s.sectorLabel + ')</div>' +
           '<div class="text-sm font-semibold lg:text-right">$' + fmtInt(s.capexUsd) + '</div>' +
           '<div class="text-sm font-semibold lg:text-right" style="color:var(--bj-accent)">+$' + fmtInt(s.savingUsd) + '/y</div>' +
-          '<div class="text-xs lg:text-right" style="color:var(--bj-muted)">' + s.paybackYr.toFixed(1).replace('.', ',') + ' yıl • ' + s.timeline + '</div>' +
+          '<div class="text-xs lg:text-right" style="color:var(--bj-muted)">' + (s.paybackYr == null ? 'Dayanıklılık yatırımı' : s.paybackYr.toFixed(1).replace('.', ',') + ' yıl') + ' • ' + s.timeline + '</div>' +
         '</div>';
     });
 

@@ -992,5 +992,410 @@ body.bj-body {
   text-underline-offset: 4px;
 }
 
+/* ==========================================================================
+   3B Dijital İkiz Görselleştirme Merkezi (HUD Cockpit & Tam Ekran Modu)
+   ========================================================================== */
+.dt-shell {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #16323d 0%, #0a1822 65%, #050d14 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 20px 50px rgba(4, 12, 20, 0.35), inset 0 0 0 1px rgba(52, 211, 153, 0.12);
+  color: #e2f1f8;
+  font-family: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+}
+
+.dt-shell.dt-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  z-index: 9999;
+  border: none;
+}
+
+.dt-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#dt-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#dt-canvas:active {
+  cursor: grabbing;
+}
+
+/* Kenar vinyet katmanı: HUD panellerinin 3B sahne üzerinde net okunmasını sağlar */
+.dt-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 13, 20, 0.84) 0%, rgba(4, 13, 20, 0.35) 20%, rgba(4, 13, 20, 0) 36%, rgba(4, 13, 20, 0) 64%, rgba(4, 13, 20, 0.38) 80%, rgba(4, 13, 20, 0.86) 100%),
+    linear-gradient(180deg, rgba(4, 13, 20, 0.85) 0%, rgba(4, 13, 20, 0) 14%, rgba(4, 13, 20, 0) 84%, rgba(4, 13, 20, 0.88) 100%);
+}
+
+/* Üst Komuta Başlığı (Görsel 1 & 2'deki açılı teknoloji başlığı) */
+.dt-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: linear-gradient(180deg, rgba(6, 20, 31, 0.92) 0%, rgba(6, 20, 31, 0.45) 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.dt-topbar-center {
+  position: relative;
+  padding: 7px 34px;
+  background: linear-gradient(180deg, rgba(16, 58, 74, 0.88) 0%, rgba(8, 29, 42, 0.92) 100%);
+  border-bottom: 2px solid #22d3ee;
+  border-left: 1px solid rgba(34, 211, 238, 0.45);
+  border-right: 1px solid rgba(34, 211, 238, 0.45);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(34, 211, 238, 0.22);
+}
+
+.dt-topbar-title {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0fdfa;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  white-space: nowrap;
+}
+
+.dt-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  color: #9bd5e8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sol ve Sağ Yarı Saydam HUD Paneller */
+.dt-hud-left,
+.dt-hud-right {
+  position: absolute;
+  top: 64px;
+  bottom: 66px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.dt-hud-left::-webkit-scrollbar,
+.dt-hud-right::-webkit-scrollbar {
+  display: none;
+}
+
+.dt-hud-left {
+  left: 14px;
+  width: 276px;
+}
+
+.dt-hud-right {
+  right: 14px;
+  width: 296px;
+}
+
+.dt-glass-card {
+  background: linear-gradient(145deg, rgba(9, 27, 38, 0.82) 0%, rgba(6, 18, 27, 0.74) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 10px;
+  padding: 11px 13px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dt-card-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.dt-card-hdr::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 11px;
+  background: #22d3ee;
+  border-radius: 2px;
+  margin-right: 6px;
+  box-shadow: 0 0 8px #22d3ee;
+}
+
+.dt-card-hdr-title {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+/* Sol Sistem Katman / Tesis Seçici (Görsel 2'deki sol menü) */
+.dt-zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dt-zone-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6.5px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  background: rgba(13, 37, 51, 0.45);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dt-zone-btn:hover {
+  background: rgba(20, 62, 82, 0.65);
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #ffffff;
+}
+
+.dt-zone-btn.active {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.28) 0%, rgba(6, 182, 212, 0.18) 100%);
+  border-color: #34d399;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.22);
+}
+
+.dt-zone-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+/* Alt Orta Komuta Çubuğu (Görsel 1'deki alt sekme barı) */
+.dt-bottom-dock {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(6, 20, 31, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+
+.dt-dock-btn {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(15, 42, 58, 0.6);
+  color: #bae6fd;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dt-dock-btn:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.dt-dock-btn.active {
+  background: linear-gradient(90deg, #0d9488 0%, #0284c7 100%);
+  border-color: #67e8f9;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+}
+
+.dt-cam-tools {
+  position: absolute;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(6, 20, 31, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Mobil ve Tablet Uyum (<1120px ekranlarda HUD panelleri alta temiz ızgara olarak dizilir) */
+@media (max-width: 1120px) {
+  .dt-shell:not(.dt-fullscreen) {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .dt-shell:not(.dt-fullscreen) .dt-topbar {
+    position: relative;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .dt-shell:not(.dt-fullscreen) .dt-topbar-center {
+    order: -1;
+    width: 100%;
+    clip-path: none;
+    border-radius: 6px;
+  }
+  .dt-shell:not(.dt-fullscreen) .dt-canvas-wrap {
+    position: relative;
+    height: 430px;
+  }
+  .dt-shell:not(.dt-fullscreen) .dt-vignette,
+  .dt-shell:not(.dt-fullscreen) .dt-cam-tools {
+    display: none;
+  }
+  .dt-shell:not(.dt-fullscreen) .dt-bottom-dock {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    border-radius: 0;
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .dt-shell:not(.dt-fullscreen) .dt-hud-left,
+  .dt-shell:not(.dt-fullscreen) .dt-hud-right {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   Çok Kriterli Karar Verme (ÇKKV — AHP + TOPSIS + VIKOR) Bileşen Stilleri
+   ========================================================================== */
+.mcdm-weight-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: var(--bj-bg);
+  border: 1px solid var(--bj-line);
+}
+
+.mcdm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcdm-table th {
+  padding: 10px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--bj-muted);
+  border-bottom: 1px solid var(--bj-line);
+  text-align: right;
+  white-space: nowrap;
+}
+.mcdm-table th:first-child {
+  text-align: left;
+}
+
+.mcdm-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--bj-line);
+  text-align: right;
+  color: var(--bj-ink);
+}
+.mcdm-table td:first-child {
+  text-align: left;
+}
+
+.mcdm-table tr.mcdm-winner {
+  background-color: rgba(31, 122, 90, 0.09);
+  font-weight: 600;
+}
+
+.mcdm-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--bj-stone);
+  color: var(--bj-ink);
+  margin-right: 8px;
+}
+
+tr.mcdm-winner .mcdm-rank-badge {
+  background-color: #1F7A5A;
+  color: #ffffff;
+}
+
+
 
 

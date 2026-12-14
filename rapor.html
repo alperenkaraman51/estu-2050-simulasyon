@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESTÜ İki Eylül Kampüsü • Sürdürülebilir ve Dirençli Altyapı Dönüşüm Master Planı • Final Raporu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--f:#0b1610;--f2:#112018;--lime:#b9f26b;--paper:#f2f3ee;--ink:#0f1511;--mut:#5f675e;--line:#dcdfd6;--bad:#c2410c;--warn:#b7791f;--sans:"Inter Tight","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--gut:max(24px,calc((100% - 1200px)/2))}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit} b{font-weight:600}
+p{margin:10px 0} ul,ol{margin:8px 0;padding-left:22px} li{margin:5px 0}
+/* üst çubuk */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:24px;padding:16px var(--gut);font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#e6ede3;transition:background .35s,padding .35s}
+.top.solid{background:rgba(11,22,16,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:11px;padding-bottom:11px}
+.top .logo{font-weight:700;letter-spacing:.14em;text-decoration:none} .top .logo em{font-style:normal;color:var(--lime)}
+.top a.l{text-decoration:none;opacity:.7} .top a.l:hover{opacity:1} .top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#eef3ea;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:6px 6px 6px 13px;cursor:pointer;text-decoration:none;transition:border-color .2s}
+.btn i{display:grid;place-items:center;width:21px;height:21px;border-radius:4px;background:var(--lime);color:var(--f);font-style:normal;font-weight:700;font-size:12px}
+.btn:hover{border-color:var(--lime)} .btn.lt{color:var(--ink);border-color:var(--line);background:#fff}
+/* açılış */
+.hero{position:relative;min-height:100vh;padding:140px var(--gut) 34px;color:#eef3ea;background:transparent;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto;gap:40px 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(98deg,rgba(8,17,12,.96) 0%,rgba(8,17,12,.8) 42%,rgba(8,17,12,.42) 100%),linear-gradient(0deg,rgba(8,17,12,.95),transparent 45%)}
+.hero>*{position:relative}
+.hero h1{font-weight:400;font-size:clamp(42px,5.6vw,80px);line-height:1;letter-spacing:-.03em;margin:22px 0 26px;max-width:14ch}
+.hero .lead{color:#b9c4b5;max-width:52ch;font-size:15.5px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .side{align-self:center;display:grid;gap:16px}
+.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.dcard{padding:18px 20px 14px;max-width:360px}
+.dcard .t{font-weight:500;font-size:14px;line-height:1.3} .dcard .t small{display:block;font:500 9.5px/1.6 var(--mono);letter-spacing:.1em;color:#a9b5a5;text-transform:uppercase}
+.dcard .v{font-size:40px;letter-spacing:-.02em;margin:8px 0 0;line-height:1} .dcard .v small{font:500 11px var(--mono);color:#a9b5a5;margin-left:6px}
+.dcard svg{display:block;width:100%;height:auto;margin-top:6px}
+.idx{display:grid}
+.idx a{display:grid;grid-template-columns:34px 1fr 16px;align-items:center;padding:12px 16px;font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:#e6ede3;border-bottom:1px solid rgba(255,255,255,.1);transition:background .2s,color .2s}
+.idx a:last-child{border-bottom:0} .idx a span{color:#8d9a89} .idx a i{font-style:normal;opacity:.6} .idx a:hover{background:rgba(185,242,107,.1);color:var(--lime)}
+.hero .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:13.5px;color:#aab6a6;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+.hero .foot b{color:#eef3ea;font-weight:500} .hero .foot .mono{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+/* bölümler */
+section{position:relative;padding:120px var(--gut) 110px}
+section.dark{color:#e4eae1}
+.head{display:grid;grid-template-columns:1.15fr .85fr;gap:18px 70px;align-items:end;margin-bottom:54px}
+.chip{display:inline-block;font:500 10.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--lime);color:var(--f);padding:2px 7px;border-radius:3px}
+h2{font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.02;letter-spacing:-.028em;margin:16px 0 0}
+.head .sub{margin:0;color:var(--mut);max-width:46ch} .dark .head .sub{color:#93a08f}
+h3{font-weight:500;font-size:23px;letter-spacing:-.015em;margin:64px 0 16px;display:flex;gap:14px;align-items:baseline}
+h3::before{content:"↗";font:400 15px var(--mono);color:var(--mut)} .dark h3::before{color:var(--lime)}
+h4{margin:14px 0 4px;font-size:16px;font-weight:600}
+.note{font:400 11.5px/1.7 var(--mono);color:var(--mut)} .dark .note{color:#8a9786}
+/* tablolar */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font:500 10.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);text-align:left;padding:12px 12px;border-bottom:1px solid var(--ink)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.dark th{color:#93a08f;border-color:#e4eae1} .dark td{border-color:rgba(255,255,255,.1)}
+th.grp{background:var(--f);color:var(--lime);border:0;padding:10px 12px}
+tr.best td{background:rgba(185,242,107,.32)}
+tbody tr:hover td{background:rgba(185,242,107,.08)}
+.lv{font-weight:600;white-space:nowrap} .l4{color:var(--bad)} .l3{color:#d9661c} .l2{color:var(--warn)}
+/* soru–yanıt listesi */
+.qa{border-top:1px solid rgba(255,255,255,.14)} .qa:last-of-type{border-bottom:1px solid rgba(255,255,255,.14)}
+.qa summary{list-style:none;display:grid;grid-template-columns:76px 1fr 34px;align-items:center;padding:26px 0;cursor:pointer;font-size:clamp(19px,2.1vw,27px);line-height:1.25;letter-spacing:-.015em;transition:color .2s}
+.qa summary::-webkit-details-marker{display:none} .qa summary:hover{color:var(--lime)}
+.qa .no{font:500 12px var(--mono);color:var(--lime);letter-spacing:.08em}
+.qa summary i{font:300 28px/1 var(--mono);font-style:normal;text-align:right;color:#93a08f} .qa summary i::before{content:"+"} .qa[open] summary i::before{content:"−"}
+.qa .a{padding:0 34px 34px 76px;color:#c3cdbf;max-width:960px} .qa .a b{color:#fff}
+/* kartlar */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 56px}
+.kpis div{padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.kpis b{display:block;font-size:40px;font-weight:400;letter-spacing:-.025em;line-height:1.05;color:#fff} .kpis span{font:500 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#93a08f}
+.kpis div:nth-child(4){background:var(--lime);border-color:var(--lime)} .kpis div:nth-child(4) b,.kpis div:nth-child(4) span{color:var(--f)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.cardx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.cardx>b:first-child{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.cardx b.big{display:block;font-size:40px;font-weight:400;letter-spacing:-.025em;margin:10px 0 0;line-height:1.05} .cardx small{font:500 10.5px var(--mono);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.pcard{position:relative;border-radius:18px;overflow:hidden;min-height:440px;color:#fff;background:#222 center/cover;padding:22px 24px;display:flex;flex-direction:column;text-decoration:none;transition:transform .35s}
+.pcard:hover{transform:translateY(-4px)}
+.pcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,12,.55) 0%,rgba(8,17,12,.15) 35%,rgba(8,17,12,.92) 100%)}
+.pcard>*{position:relative} .pcard .lb{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#dfe7dc}
+.pcard .arr{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--f);display:grid;place-items:center;font-weight:700}
+.pcard .big{font-size:52px;letter-spacing:-.03em;line-height:1;margin-top:auto} .pcard .big small{font:500 11px var(--mono);letter-spacing:.08em;color:#c7d1c3;margin-left:8px;text-transform:uppercase}
+.pcard p{font-size:14px;color:#d3dccf;margin:12px 0 0}
+.kat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kc{background:var(--f2);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s}
+.kc:hover{border-color:rgba(185,242,107,.5)}
+.kc .im{height:150px;background:#1b2c22 center/cover;position:relative} .kc .im span{position:absolute;left:12px;top:12px;font:500 9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;background:rgba(8,17,12,.72);backdrop-filter:blur(6px);color:var(--lime);padding:3px 7px;border-radius:4px}
+.kc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kc h4{margin:0;font-size:16.5px;font-weight:500;letter-spacing:-.01em;line-height:1.3} .kc p{margin:0;font-size:13.5px;color:#b8c3b4;line-height:1.5}
+.kc .rs{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px} .kc .rs em{font:500 9.5px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:2px 8px;color:#dfe7dc}
+.kc .mt{margin-top:auto;padding-top:10px;border-top:1px dashed rgba(255,255,255,.12);font:400 10.5px/1.6 var(--mono);color:#8a9786}
+/* harita */
+.map{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:14px 0;background:#fff}
+.map svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;padding:14px 18px;border-top:1px solid var(--line)}
+.leg b{font:500 10.5px/1.8 var(--mono);letter-spacing:.08em;text-transform:uppercase;width:100%}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dark .map{border-color:rgba(255,255,255,.12);background:var(--f2)} .dark .leg{border-color:rgba(255,255,255,.1);color:#c3cdbf}
+.box{border-left:3px solid var(--lime);background:#fff;border-radius:0 12px 12px 0;padding:16px 22px;font-size:14.5px;margin:18px 0}
+.tag{display:inline-block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:2px 8px;background:#dbeafe;color:#1e3a8a;margin-right:8px}
+.tag.t{background:#fef3c7;color:#78350f} .tag.u{background:var(--lime);color:var(--f)}
+/* kaydırma efektleri */
+#bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:var(--f);pointer-events:none}
+.bgl{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.18);transition:opacity 1.2s ease,transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.bgl.on{opacity:1;transform:scale(1.04)}
+#prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+section{background:var(--paper)} section.hero{background:transparent} section.dark{background:rgba(11,22,16,.9)}
+.dark + section:not(.dark), .band + section:not(.dark){border-radius:34px 34px 0 0;box-shadow:0 -30px 70px rgba(0,0,0,.3)}
+.band{position:relative;height:82vh;min-height:480px;display:grid;place-items:center;padding:0 var(--gut);color:#fff;text-align:center;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(8,17,12,.2),rgba(8,17,12,.7))}
+.band .bi{position:relative;max-width:940px;will-change:transform}
+.band .big{display:block;font-size:clamp(44px,7vw,104px);font-weight:400;letter-spacing:-.04em;line-height:.98;margin-top:22px}
+.band .big,.band p{text-shadow:0 2px 24px rgba(0,0,0,.55)} .band p{font-size:18px;color:#eef3ea;max-width:56ch;margin:22px auto 0}
+.band .chip{background:rgba(8,17,12,.55);color:var(--lime);border:1px solid rgba(185,242,107,.5);backdrop-filter:blur(8px)}
+.hero [data-speed]{will-change:transform}
+@media (prefers-reduced-motion:reduce){.bgl{transition:opacity .4s;transform:none}.bgl.on{transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)} .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.head{grid-template-columns:1fr}.kat{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.top a.l{display:none}}
+@media (max-width:620px){.kat{grid-template-columns:1fr}.qa summary{grid-template-columns:44px 1fr 26px}.qa .a{padding-left:0;padding-right:0}section{padding:80px 20px}table{font-size:13px;display:block;overflow-x:auto}}
+@media print{
+  #bg,#prog,.band{display:none} section{border-radius:0!important;box-shadow:none!important}
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt} .top,.hero .idx,.hero .cta,.hero .foot .mono:last-child{display:none}
+  .hero{min-height:auto;background:#fff;color:var(--ink);display:block;padding:0}.hero::before{display:none}.hero .lead,.hero .foot{color:var(--ink)}.hero .foot b{color:var(--ink)}
+  .glass{background:#f2f3ee;border-color:var(--line)}.dcard .t small,.dcard .v small{color:var(--mut)}
+  section,section.dark{background:#fff;color:var(--ink);padding:0;break-before:page}
+  .dark th{color:var(--mut);border-color:var(--ink)}.dark td{border-color:var(--line)}.qa,.qa:last-of-type{border-color:var(--line)}.qa .a{color:var(--ink);padding-left:0}.qa .a b{color:var(--ink)}
+  .kpis div{background:#f2f3ee;border-color:var(--line)}.kpis b{color:var(--ink)}.kc{background:#fff;border-color:var(--line)}.kc p{color:var(--ink)}.kc .rs em{color:var(--ink);border-color:var(--line)}.kc .im{height:90px}
+  .pcard{min-height:240px}.rv{opacity:1;transform:none}
+  table,.map,.qa,.cardx,.kc,.pcard{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"><a class="logo" href="./index.html">ESTÜ<em>/</em>2050</a><a class="l" href="#ozet">Sorular</a><a class="l" href="#senaryo">Senaryolar</a><a class="l" href="#master">Master plan</a><a class="l" href="#yolharitasi">Yol haritası</a><span class="sp"></span><a class="l" href="./ikiz3d.html">3B simülasyon</a><button class="btn" onclick="print()">PDF kaydet <i>↓</i></button></header>
+<div id="bg" aria-hidden="true"></div><div id="prog" aria-hidden="true"></div>
+<main>
+
+<section id="kapak" class="hero" data-bg="hero">
+  <div>
+   <div data-speed="-.18">
+    <span class="chip">[ ÇEV515 • Hafta 14 • Final raporu ]</span>
+    <h1>Sürdürülebilir ve Dirençli Altyapı Dönüşüm Master Planı</h1>
+    <p class="lead">ESTÜ İki Eylül Kampüsü için ekip sunumundaki saha değerlendirmesi ve 0–2 / 3–5 / 6–10 yıllık eylem planı, ekip raporundaki risk matrisi ve kaynak hesapları ile simülasyon modelinin sonuçları tek bir planda. Bu sayfadaki sayılar açıldığı anda 3B simülasyonla aynı modelden hesaplanır.</p>
+    <div class="cta"><a class="btn" href="#ozet">Raporu oku <i>→</i></a><a class="btn" href="./ikiz3d.html#butce">Bütçe simülasyonu <i>↗</i></a></div>
+   </div>
+  </div>
+  <div class="side" data-speed=".12">
+    <div class="glass dcard" id="hero-card"></div>
+    <nav class="glass idx">
+      <a href="#ozet"><span>01</span>Araştırma soruları<i>+</i></a>
+      <a href="#mevcut"><span>02</span>Mevcut durum<i>+</i></a>
+      <a href="#risk"><span>03</span>Risk ve kırılganlık<i>+</i></a>
+      <a href="#katalog"><span>04</span>Çözüm kataloğu<i>+</i></a>
+      <a href="#senaryo"><span>05</span>Ucuz • orta • pahalı<i>+</i></a>
+      <a href="#performans"><span>06</span>Performans (KPI + ÇKKV)<i>+</i></a>
+      <a href="#master"><span>07</span>Master plan<i>+</i></a>
+      <a href="#yolharitasi"><span>08</span>Yol haritası 2–5–10 yıl<i>+</i></a>
+    </nav>
+  </div>
+  <div class="foot"><div><b>Etkini ölç, kararını veriyle ver.</b><br>Eskişehir Teknik Üniversitesi • İki Eylül Yerleşkesi (≈ 453 ha) • <span id="tarih"></span></div><span class="mono">↓ Keşfetmek için kaydır</span></div>
+</section>
+
+<!-- 1 -->
+<section id="ozet" class="dark" data-bg="hero">
+  <div class="head"><div><span class="chip">[ Bölüm 01 ]</span><h2>Araştırma soruları ve yanıtlar</h2></div><p class="sub">Projenin altı araştırma sorusu ve kısa yanıtları. Ayrıntılar ilgili bölümlerde.</p></div>
+  <div class="kpis" id="ozet-kpi"></div>
+
+  <details class="qa" open><summary><span class="no">01</span><span>Kampüsün mevcut altyapı performansı nedir?</span><i></i></summary><div class="a">
+    <p>Kampüs <b>geniş ama altyapısı dışarıya bağımlı</b>. Yılda yaklaşık <b>13,5 GWh elektrik</b> ve <b>233.000 m³ su</b> harcıyor, yaklaşık <b>1.540 ton atık</b> üretiyor. Bu ihtiyaçların çok küçük bir kısmı kampüste karşılanıyor. Modelde bugün elektrikte güneşin payı <b id="q1-cov"></b>, suda geri kazanımın payı <b id="q1-w"></b>; ekip raporuna göre ise çatı paneli ve su deposu hiç yok. Elektrik kesilirse kritik bölümler yaklaşık <b id="q1-e"></b>, su kesilirse temel ihtiyaçlar yaklaşık <b id="q1-wd"></b> dayanabiliyor. 453 hektarın yalnızca <b>%6’sı</b> yeşil alan.</p>
+    <p class="note">Ayrıntı: Bölüm 2.</p></div></details>
+
+  <details class="qa"><summary><span class="no">02</span><span>En kritik sürdürülebilirlik sorunları nelerdir?</span><i></i></summary><div class="a">
+    <ol>
+      <li><b>Su:</b> Suyun neredeyse tamamı şebeke ve kuyudan geliyor; yaklaşık %42’si yalnızca yazın çim sulamaya gidiyor.</li>
+      <li><b>Sert yüzey:</b> 700.000 m² asfalt, beton ve çatı var. Yağmur toprağa giremiyor, yazın bu yüzeyler ısınıyor.</li>
+      <li><b>Enerji:</b> Kampüs elektriğin büyük kısmını şebekeden alıyor. Laboratuvarlar, veri merkezi ve havalimanı sistemleri kesintiye açık.</li>
+      <li><b>Atık:</b> Atığın yarısından fazlası gübreye dönüşebilecek organik atık, ama ayrı toplanmıyor.</li>
+      <li><b>Ulaşım:</b> Kampüs şehre yaklaşık 5 km uzakta ve içerideki mesafeler uzun. Kampüs içi ulaşım araca bağımlı.</li>
+      <li><b>Veri eksikliği:</b> Bina bazında akıllı sayaç, zemin veri tabanı ve izleme sistemi yok. Bu yüzden sorunlar ölçülmeden yönetiliyor.</li>
+    </ol><p class="note">Ayrıntı: Bölüm 2 ve 3.</p></div></details>
+
+  <details class="qa"><summary><span class="no">03</span><span>Hangi iklim ve afet riskleri kampüsü tehdit etmektedir?</span><i></i></summary><div class="a">
+    <p>Ekip raporunun risk matrisine göre: <span class="lv l4">kuraklık ve su stresi (çok yüksek)</span>; <span class="lv l3">aşırı sıcak ve ısı adası</span>, <span class="lv l3">ani yağış ve taşkın</span>, <span class="lv l3">deprem</span> (yüksek); <span class="lv l2">enerji ve kritik hizmet kesintisi (orta–yüksek)</span>; <span class="lv l2">havalimanı kaynaklı riskler (orta)</span>. Deprem riskini zemin artırıyor: Eskişehir’de zemin kısa mesafede değiştiği için aynı depremi yan yana iki bina farklı yaşayabilir.</p>
+    <p class="note">Ayrıntı ve risk haritası: Bölüm 3.</p></div></details>
+
+  <details class="qa"><summary><span class="no">04</span><span>Hangi yeşil/mavi altyapı çözümleri uygulanabilir?</span><i></i></summary><div class="a">
+    <p><b>Mavi:</b> çatı yağmur suyu toplama ve depolama; arıtılan lavabo suyunun tuvalet ve sulamada kullanılması; yağmur bahçeleri; biyolojik hendekler; suyu emen otopark ve yollar; taşkın tutma havuzu.<br>
+    <b>Yeşil:</b> yeşil çatı; az su isteyen yerel bitkiler ve damla sulama; gölgeli yaya yolları; kanal boyunca ekolojik koridor; kompostla toprağın iyileştirilmesi.<br>
+    <b>Destekleyenler:</b> çatı ve otopark üstü güneş panelleri, batarya ve mikroşebeke, bisiklet ağı, elektrikli ring, akıllı sayaçlar.</p>
+    <p class="note">Ayrıntı: Bölüm 4.</p></div></details>
+
+  <details class="qa"><summary><span class="no">05</span><span>Alternatif dönüşüm senaryolarının performansları nedir?</span><i></i></summary><div class="a">
+    <p id="q5"></p><p class="note">Ayrıntı: Bölüm 5 ve 6.</p></div></details>
+
+  <details class="qa"><summary><span class="no">06</span><span>2–5–10 yıllık dönüşüm yol haritası nasıl oluşturulabilir?</span><i></i></summary><div class="a">
+    <p><b>0–2 yıl “Ölç, öğren, dene”:</b> zemin ve bina incelemesi, sayaçlar, drenaj haritası; yağmur bahçesi, suyu emen otopark ve güneş paneli pilotları; bisiklet planı; atık ayrıştırma pilotu.<br>
+    <b>3–5 yıl “Kur ve yaygınlaştır”:</b> yap-işlet-devret ile büyük güneş santrali ve batarya; merkezi yağmur suyu depoları; kompost tesisi; yalıtım ve yeşil çatı; kurakçıl peyzaj; taşkın havuzu.<br>
+    <b>6–10 yıl “Birleştir, akıllandır”:</b> mikroşebeke ve ada modu; gri su ve çift tesisat; dijital ikiz ve CBS platformu; zemin ve yapı izleme; ekolojik koridor; döngüsel atık sistemi.</p>
+    <p id="q6"></p><p class="note">Ayrıntı: Bölüm 7 ve 8.</p></div></details>
+</section>
+
+<!-- 2 -->
+<div class="band" data-bg="koridor"><div class="bi" data-speed=".22"><span class="chip">[ Bugün ]</span><span class="big">453 hektarın yalnızca %6’sı yeşil</span><p>700.000 m² asfalt, beton ve çatı var. Yağmur toprağa giremiyor, yazın bu yüzeyler ısınıyor.</p></div></div>
+<section id="mevcut">
+  <div class="head"><div><span class="chip">[ Bölüm 02 ]</span><h2>Mevcut durum</h2></div><p class="sub">Haritalar, veriler ve göstergeler.</p></div>
+  <h3>2.1 Kampüsün yeri ve işlevsel yapısı</h3>
+  <p>İki Eylül Kampüsü şehir merkezinin yaklaşık 5 km kuzeyinde. ESTÜ’nün üç yerleşkesinden en büyüğü (4,53 milyon m²). Mühendislik, havacılık, spor, araştırma, sosyal tesisler ve Hasan Polatkan Havalimanı aynı alanda. Kampüs <b>geniş arazi, düşük–orta yapı yoğunluğu, işlevlere göre ayrılmış bölgeler ve geniş açık alanlardan</b> oluşuyor.</p>
+  <div class="map" id="map-fonk"></div>
+  <h3>2.2 Temel veriler</h3>
+  <table><tr><th>Gösterge</th><th class="n">Değer</th></tr>
+    <tr><td>Toplam alan / yeşil alan</td><td class="n">4.530.000 m² / 273.330 m² (%6)</td></tr>
+    <tr><td>Sert (geçirimsiz) yüzey</td><td class="n">≈ 700.000 m² (%15,5)</td></tr>
+    <tr><td>Kullanıcı sayısı</td><td class="n">13.828 öğrenci + 1.598 personel</td></tr>
+    <tr><td>Kapalı alan / çatı alanı</td><td class="n">200–250 bin m² / 80–90 bin m²</td></tr>
+    <tr><td>Yıllık elektrik tüketimi</td><td class="n">13–14,5 GWh</td></tr>
+    <tr><td>Yıllık su tüketimi</td><td class="n">≈ 233.000 m³ (bina 134.750 + sulama 98.398)</td></tr>
+    <tr><td>Yıllık atık</td><td class="n">≈ 1.540 t (organik %42, ambalaj %36, bahçe %11)</td></tr>
+    <tr><td>Yağış / güneşlenme</td><td class="n">350–400 mm/yıl / ≈ 2.650 saat/yıl</td></tr>
+    <tr><td>Toplu taşıma</td><td class="n">Kırmızı 4, Siyah 55–56, Kırmızı 63 hatları</td></tr>
+  </table>
+  <h3>2.3 Bugünkü performans göstergeleri (model)</h3>
+  <div id="mevcut-kpi"></div>
+  <div class="box"><b>Uyuşmazlık:</b> Ekip raporu, kampüste bugün çatı güneş paneli ve su deposu olmadığını yazıyor. Model ise “bugün” için çatıların %20’sinde panel ve 800 m³ depo varsayıyor. Bu fark sahada doğrulanmalı; doğrulanırsa “bugün” sütunundaki değerler düşer ve çözümlerin etkisi daha büyük görünür.</div>
+</section>
+
+<!-- 3 -->
+<section id="risk">
+  <div class="head"><div><span class="chip">[ Bölüm 03 ]</span><h2>Risk ve kırılganlık</h2></div><p class="sub">Risk = tehlike × maruziyet × kırılganlık. Dereceler ekip raporundaki matristen alınmıştır.</p></div>
+  <table><tr><th>Tehlike</th><th>Ne maruz kalıyor?</th><th>Neden kırılgan?</th><th>Risk</th></tr>
+    <tr><td>Kuraklık ve su stresi</td><td>273.330 m² çim peyzaj; ≈ 17.500 kişilik günlük nüfus</td><td>Alternatif su kaynağı yok; tamamen şebeke ve kuyuya bağımlı</td><td class="lv l4">Çok yüksek</td></tr>
+    <tr><td>Aşırı sıcak ve ısı adası</td><td>700.000 m² asfalt, beton, pist ve çatı</td><td>Gölge, yeşil ve mavi altyapı az; soğutma yükü artıyor</td><td class="lv l3">Yüksek</td></tr>
+    <tr><td>Ani yağış ve taşkın</td><td>Geçirimsiz alanlar, sıkışmış killi toprak (akış katsayısı 0,426)</td><td>Su süzülmeden akıyor, drenaj hatları pik debide yetersiz; stratejik planda kontrol dışı su kanalları risk olarak geçiyor</td><td class="lv l3">Yüksek</td></tr>
+    <tr><td>Deprem</td><td>Fakülte, laboratuvar, hangar ve havalimanı yapıları (Eskişehir Fay Zonu)</td><td>Farklı yapım yılları; zemin büyütmesi ve sıvılaşma ihtimali; laboratuvar kimyasalları</td><td class="lv l3">Yüksek</td></tr>
+    <tr><td>Enerji ve kritik hizmet kesintisi</td><td>Laboratuvarlar (soğuk zincir), veri merkezi, havalimanı seyrüsefer sistemleri</td><td>Yerel üretim ve depolama yetersiz; dış şebekeye bağımlılık</td><td class="lv l2">Orta–yüksek</td></tr>
+    <tr><td>Havalimanı kaynaklı riskler</td><td>3.000 m pist, apron, terminal</td><td>Pistten drenaja hidrokarbon karışabilir; gürültü; panel yansıması pilotu etkileyebilir</td><td class="lv l2">Orta</td></tr>
+  </table>
+  <div class="map" id="map-risk"></div>
+  <h3>3.1 Kırılganlığı azaltacak üç kapasite</h3>
+  <p><span class="tag">Dayanma</span>şok anında sistemin çökmeden yükü taşıması: biyolojik hendek ve geçirgen yüzeyin sağanağı emmesi.<br>
+  <span class="tag t">Toparlanma</span>kesintiden sonra hızla normale dönme: şebeke suyu kesilince sarnıç ve gri su depolarının devreye girmesi.<br>
+  <span class="tag u">Uyum sağlama</span>tekrarlayan risklere göre kendini dönüştürme: kuraklığa karşı peyzajın kurakçıl bitkilerle değiştirilmesi.</p>
+  <h3>3.2 Sistemler arası bağımlılıklar</h3>
+  <p>Su pompaları elektriğe bağlı (fiziksel). Yol altındaki su, gaz ve elektrik hatları aynı koridoru paylaşıyor (mekânsal). Kompost politikası gübre ve sulama bütçesini etkiliyor (operasyonel). Vanalar ve inverterler dijital ağdan yönetiliyor (siber). Bu yüzden çözümler tek tek değil, birlikte tasarlanmalıdır: örneğin batarya, kesintide hem laboratuvarı hem su pompasını besleyecek şekilde planlanmalıdır.</p>
+</section>
+
+<!-- 4 -->
+<section id="katalog" class="dark" data-bg="biyohendek">
+  <div class="head"><div><span class="chip">[ Bölüm 04 ]</span><h2>Sürdürülebilir altyapı çözüm kataloğu</h2></div><p class="sub">Teknik müdahaleler, çözdükleri riskler ve önerilen malzemeler.</p></div>
+  <div class="kat" id="katalog-t"></div>
+  <p class="note" style="margin-top:18px">Görseller ekip sunumundaki örnek uygulamalardır. Malzeme önerileri ekip sunumundan. Havalimanı çevresindeki güneş panelleri için yansıma analizi ile SHGM ve DHMİ görüşü zorunludur. Ağaç ve yapı yükseklikleri uçuş sınırına (mania planı) göre seçilmelidir.</p>
+</section>
+
+<!-- 5 -->
+<div class="band" data-bg="gescati"><div class="bi" data-speed=".22"><span class="chip">[ Orta paket ]</span><span class="big">Elektrikte güneşin payı %<span id="bd-cov"></span></span><p>Orta pakette elektriğin bu kadarı kampüsün kendi çatı ve otoparklarından gelir. Bugün bu pay %<span id="bd-cov0"></span>.</p></div></div>
+<section id="senaryo">
+  <div class="head"><div><span class="chip">[ Bölüm 05 ]</span><h2>Alternatif senaryolar: ucuz, orta, pahalı</h2></div><p class="sub">Üç yatırım düzeyi, bugünkü kampüsle karşılaştırılarak.</p></div>
+  <div class="cards" id="sen-cards"></div>
+  <table id="sen-t"></table>
+  <h3>Ne anlama geliyor?</h3>
+  <ul id="sen-yorum"></ul>
+  <p class="note">Ek yatırım ve ek tasarruf, bugünkü sisteme göre farktır. Model, güneş panelini 395 $/kWp alır; ekip raporundaki 650 $/kWp kullanılırsa yatırımlar yükselir ve geri ödeme uzar. Yağmur bahçesi, ağaçlandırma ve geçirgen kaplama gibi yeşil–mavi altyapının maliyeti modele dahil değildir.</p>
+</section>
+
+<!-- 6 -->
+<section id="performans">
+  <div class="head"><div><span class="chip">[ Bölüm 06 ]</span><h2>Performans değerlendirmesi</h2></div><p class="sub">Temel performans göstergeleri (KPI) ve çok kriterli karar verme (ÇKKV).</p></div>
+  <h3>6.1 KPI tablosu</h3>
+  <table id="kpi-t"></table>
+  <h3>6.2 Çok kriterli değerlendirme (AHP ağırlıkları + TOPSIS)</h3>
+  <p>Altı kriter kullanıldı: ilk yatırım (az olması iyi), 25 yıllık net kazanç, güneşten elektrik payı, su geri kazanımı, önlenen karbon ve kriz dayanıklılığı. Kriz dayanıklılığı, elektrik ve su kesintisinde dayanma süresinden 0–100 puan olarak hesaplanır. Ağırlıklar 3B simülasyondaki AHP profillerinden alınmıştır. TOPSIS her senaryonun en iyi ve en kötü “ideal” senaryoya uzaklığını ölçer; puan 1’e ne kadar yakınsa o kadar iyidir.</p>
+  <table id="topsis-t"></table>
+  <h3>6.3 Bakış açısı değişirse sonuç değişir mi?</h3>
+  <table id="sens-t"></table>
+  <p id="sens-yorum"></p>
+</section>
+
+<!-- 7 -->
+<div class="band" data-bg="sulak"><div class="bi" data-speed=".22"><span class="chip">[ Su ]</span><span class="big"><span id="bd-rain"></span> m³ yağmur</span><p>Orta pakette çatılardan toplanan bu kadar yağmur suyu her yıl sulamada yeniden kullanılır. Sağanakta taşan su ise neredeyse sıfıra iner.</p></div></div>
+<section id="master" class="dark" data-bg="kampus">
+  <div class="head"><div><span class="chip">[ Bölüm 07 ]</span><h2>Master plan</h2></div><p class="sub">Müdahalelerin kampüs üzerindeki yerleri ve dönemleri.</p></div>
+  <div class="map" id="map-master"></div>
+  <p class="note">Harita, uydu altlığı üzerine işlenmiş şematik bir mekânsal plandır; konumlar yaklaşıktır. CBS’ye (QGIS / ArcGIS) aktarırken önerilen katmanlar: <b>1</b> binalar (yapım yılı, taşıyıcı sistem, çatı alanı, GES uygunluğu), <b>2</b> zemin etüt noktaları (Vs30, zemin sınıfı, sıvılaşma), <b>3</b> drenaj hatları ve su birikme noktaları, <b>4</b> sert/geçirgen yüzeyler, <b>5</b> yeşil alanlar ve sulama, <b>6</b> enerji hatları, GES ve batarya, <b>7</b> ulaşım (yol, durak, bisiklet, otopark), <b>8</b> havalimanı mania sınırları, <b>9</b> toplanma alanları ve tahliye güzergâhları.</p>
+  <h3>Bölgelere göre öneriler</h3>
+  <table><tr><th>Bölge</th><th>Ana öneri</th></tr>
+    <tr><td>Merkez (rektörlük, laboratuvarlar, yeşil vadi)</td><td>Yağmur bahçeleri, gri su göleti, laboratuvarlarda batarya ile kesintisiz enerji, sensörler</td></tr>
+    <tr><td>Spor ve stadyum</td><td>En büyük GES çatısı, otopark üstü güneş gölgeliği, suyu emen otopark, acil toplanma alanı</td></tr>
+    <tr><td>Kırmızı çatılı akademik bloklar</td><td>Güney çatılarda GES, yalıtım ve doğu–batı cephede güneş kırıcı</td></tr>
+    <tr><td>Mühendislik ve batı</td><td>Kurakçıl peyzaj, kompost tesisi, zemin etüdü</td></tr>
+    <tr><td>Doğu kapı</td><td>Batarya ve şarj merkezi, taşkın tutma havuzu</td></tr>
+    <tr><td>Kanal boyu (kuzeydoğu)</td><td>Ekolojik koridor, gölgeli yaya ve bisiklet yolu</td></tr>
+    <tr><td>Havalimanı bitişiği</td><td>Yansıma analizi, pist drenajında yağ–su ayırıcı, mania sınırına uygun alçak peyzaj</td></tr>
+  </table>
+</section>
+
+<!-- 8 -->
+<div class="band" data-bg="bisiklet"><div class="bi" data-speed=".22"><span class="chip">[ 2 – 5 – 10 yıl ]</span><span class="big">Ölç. Kur. Birleştir.</span><p>Önce veriyle başla, sonra yaygınlaştır, en sonunda kampüsü tek bir akıllı ve dirençli sistemde birleştir.</p></div></div>
+<section id="yolharitasi">
+  <div class="head"><div><span class="chip">[ Bölüm 08 ]</span><h2>Uygulama yol haritası</h2></div><p class="sub">2–5–10 yıl; sorumlular, KPI’lar ve kaynak ihtiyacı.</p></div>
+  <div class="cards" id="yh-cards"></div>
+  <table id="yh-t"><tr><th>Eylem</th><th>Sorumlu disiplin</th><th>KPI ve hedef</th><th>Kaynak ihtiyacı</th></tr></table>
+  <h3>Yatırım önceliği</h3>
+  <table><tr><th>Yatırım grubu</th><th>Öncelik</th><th>Ekonomik yaklaşım</th></tr>
+    <tr><td>Zemin ve yapı güvenliği</td><td class="lv l4">Çok yüksek</td><td>Risk azaltma</td></tr>
+    <tr><td>Su yönetimi</td><td class="lv l4">Çok yüksek</td><td>Uzun vadeli su tasarrufu</td></tr>
+    <tr><td>Enerji verimliliği</td><td class="lv l4">Çok yüksek</td><td>İşletme gideri azaltımı</td></tr>
+    <tr><td>Güneş panelleri</td><td class="lv l3">Yüksek</td><td>Enerji geri kazanımı</td></tr>
+    <tr><td>Yaya–bisiklet altyapısı</td><td class="lv l3">Yüksek</td><td>Düşük işletme maliyeti</td></tr>
+    <tr><td>Yeşil çatı, dijital ikiz, modüler yapılar</td><td class="lv l2">Orta</td><td>Yaşam döngüsü avantajı, operasyonel verimlilik</td></tr>
+  </table>
+  <p class="note">Sorumlu disiplinler ekip sunumundaki görev tablosundan alınmıştır; kurum içi birim adları üniversiteyle teyit edilmelidir. Finansman için 5627 sayılı Enerji Verimliliği Kanunu kapsamındaki enerji performans sözleşmesi (ESCO, 15 yıla kadar) ve yap-işlet-devret modeli önerilmiştir.</p>
+</section>
+
+</main>
+
+<script src="./model.js?v=2"></script>
+<script>
+(function () {
+  const E = window.ESTU, nf = (v, d = 0) => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const $ = s => document.querySelector(s), set = (id, h) => { const e = document.getElementById(id); if (e) e.innerHTML = h; };
+  const H = 2030, run = p => E.run({ ...E.DEF, ...p, horizon: H });
+  const resil = r => 50 * Math.min(r.autoE / 24, 1) + 50 * Math.min(r.autoW / 45, 1);
+  const M = v => '$' + nf(v / 1e6, 2) + ' M';
+  set('tarih', new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }));
+
+  const SC = [
+    { k: 'bugun', n: 'Bugün', p: E.PRESETS.A },
+    { k: 'ucuz', n: 'Ucuz', p: { ges: 30, cistern: 1200, battery: 0.8, greywater: false, compost: true, esco: false },
+      d: 'Çatıların %30’una güneş paneli, 1.200 m³ yağmur deposu, kompost; yağmur bahçesi, suyu emen otopark, bisiklet yolu, çöp ayırma, zemin incelemesi.' },
+    { k: 'orta', n: 'Orta', p: { ges: 65, cistern: 3000, battery: 4.2, greywater: true, compost: true, esco: false },
+      d: 'Çatıların %65’ine güneş paneli, 4,2 MWh batarya, 3.000 m³ depo, gri su arıtma; yeşil çatı, otopark gölgeliği, taşkın havuzu.' },
+    { k: 'pahali', n: 'Pahalı', p: { ges: 95, cistern: 5500, battery: 8.5, greywater: true, compost: true, esco: false },
+      d: 'Çatıların %95’ine güneş paneli, 8,5 MWh batarya, 5.500 m³ depo, gri su; sensörler, ekolojik koridor ve bütün yeşil–mavi altyapı.' },
+    { k: 'esco', n: 'Pahalı + ESCO', p: E.PRESETS.C, d: 'Pahalı paket; yatırımın bir kısmını özel şirket üstlenir (enerji performans sözleşmesi).' }
+  ];
+  SC.forEach(s => s.r = run(s.p));
+  const B = SC[0].r, add = r => r.capex - B.capex, gain = r => r.annualNet - B.annualNet, pbk = (r, esco) => add(r) / (gain(r) * (esco ? 0.78 : 1));
+  const [, U, O, P, PE] = SC;
+
+  /* Bölüm 1 */
+  set('ozet-kpi', [['Bugün güneşten elektrik', '%' + nf(B.cov)], ['Bugün geri kazanılan su', '%' + nf(B.wCov)], ['Orta pakette ek yatırım', M(add(O.r))], ['Orta pakette güneşten elektrik', '%' + nf(O.r.cov)]]
+    .map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join(''));
+  set('q1-cov', '%' + nf(B.cov)); set('q1-w', '%' + nf(B.wCov)); set('q1-e', nf(B.autoE, 1) + ' saat'); set('q1-wd', nf(B.autoW) + ' gün');
+
+  /* TOPSIS */
+  const CR = [r => r.capex / 1e6, r => r.npv / 1e6, r => r.cov, r => r.wCov, r => r.co2, resil], COST = [true, false, false, false, false, false];
+  const PROF = { 'Dengeli jüri': [0.12, 0.24, 0.18, 0.12, 0.20, 0.14], 'Bütçe disiplini': [0.32, 0.30, 0.12, 0.08, 0.08, 0.10], 'Net-sıfır öncelikli': [0.06, 0.10, 0.24, 0.16, 0.32, 0.12], 'Afet dayanıklılığı': [0.07, 0.10, 0.15, 0.28, 0.12, 0.28] };
+  function topsis(alts, w) {
+    const X = alts.map(a => CR.map(f => f(a.r))), n = CR.length;
+    const nrm = Array.from({ length: n }, (_, j) => Math.hypot(...X.map(r => r[j])) || 1);
+    const V = X.map(r => r.map((v, j) => v / nrm[j] * w[j]));
+    const best = Array.from({ length: n }, (_, j) => (COST[j] ? Math.min : Math.max)(...V.map(r => r[j])));
+    const worst = Array.from({ length: n }, (_, j) => (COST[j] ? Math.max : Math.min)(...V.map(r => r[j])));
+    return V.map(r => { const dp = Math.hypot(...r.map((v, j) => v - best[j])), dm = Math.hypot(...r.map((v, j) => v - worst[j])); return dm / (dp + dm); });
+  }
+  const ALT = SC, rank = c => c.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  const ci = topsis(ALT, PROF['Dengeli jüri']), rk = rank(ci), win = ALT[rk[0]];
+
+  set('q5', `Üç yatırım düzeyi bugünkü kampüsle karşılaştırıldı. <b>Ucuz paket</b> (≈ ${M(add(U.r))} ek yatırım) kendini yaklaşık <b>${nf(pbk(U.r), 1)} yılda</b> öder, ama güneşten elektrik payını yalnızca %${nf(U.r.cov)} düzeyine çıkarır ve kesintide ${nf(U.r.autoE, 1)} saat dayanır. `
+    + `<b>Orta paket</b> (≈ ${M(add(O.r))}) elektrikte <b>%${nf(O.r.cov)}</b>, suda <b>%${nf(O.r.wCov)}</b> oranında kampüsün kendi kaynaklarını kullanır ve kesintide <b>${nf(O.r.autoE, 1)} saat</b> dayanır; geri ödeme ${nf(pbk(O.r), 1)} yıl. `
+    + `<b>Pahalı paket</b> (≈ ${M(add(P.r))}) yıllık bazda elektrikte kendine yeter (%${nf(P.r.cov)}), kesintide <b>${nf(P.r.autoE, 1)} saat</b> ve su kesintisinde <b>${nf(P.r.autoW)} gün</b> dayanır; ek yatırımın geri dönüşü en uzun olanıdır (${nf(pbk(P.r), 1)} yıl). `
+    + `Dengeli ağırlıklarla yapılan çok kriterli değerlendirmede birinci <b>${win.n}</b> senaryosudur.`);
+
+
+  /* açılış veri kartı */
+  (() => { const pts = SC.slice(0, 4), mx = Math.max(...pts.map(s => s.r.co2)) * 1.12, X = i => 22 + i * 98, Y = v => 96 - v / mx * 80;
+    const line = pts.map((s, i) => `${X(i)},${Y(s.r.co2)}`).join(' ');
+    set('hero-card', `<div class="t">Önlenen karbon<small>t CO₂ / yıl • 2030 iklimi</small></div><div class="v">${nf(O.r.co2)}<small>orta paket</small></div>
+    <svg viewBox="0 0 340 128"><polyline points="${line}" fill="none" stroke="#eef3ea" stroke-width="1.6"/>
+    ${pts.map((s, i) => `<circle cx="${X(i)}" cy="${Y(s.r.co2)}" r="${i === 2 ? 6 : 3.5}" fill="${i === 2 ? '#b9f26b' : '#eef3ea'}"/><text x="${X(i)}" y="122" text-anchor="middle" font-size="9.5" fill="#a9b5a5" font-family="JetBrains Mono,monospace" letter-spacing=".06em">${s.n.toUpperCase()}</text>`).join('')}
+    <rect x="${X(2) - 34}" y="${Y(O.r.co2) - 30}" width="68" height="18" rx="4" fill="#b9f26b"/><text x="${X(2)}" y="${Y(O.r.co2) - 18}" text-anchor="middle" font-size="10" font-weight="700" fill="#0b1610" font-family="JetBrains Mono,monospace">×${nf(O.r.co2 / B.co2, 1)} bugün</text></svg>`); })();
+  /* etkileşim */
+  set('bd-cov', nf(O.r.cov)); set('bd-cov0', nf(B.cov)); set('bd-rain', nf(O.r.wRain));
+  const BGS = { hero: 'rapor/hero', koridor: 'rapor/koridor', biyohendek: 'rapor/biyohendek', gescati: 'rapor/ges-cati', sulak: 'rapor/sulak', kampus: 'kampus-temiz', bisiklet: 'rapor/bisiklet' };
+  const bgEl = document.getElementById('bg'), prog = document.getElementById('prog');
+  bgEl.innerHTML = Object.entries(BGS).map(([k, u]) => `<div class="bgl" data-k="${k}" style="background-image:url(assets/${u}.jpg)"></div>`).join('');
+  const layers = [...bgEl.children], trig = [...document.querySelectorAll('[data-bg]')], RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let curBg = null, ticking = false;
+  const setBg = k => { if (k === curBg) return; curBg = k; layers.forEach(l => l.classList.toggle('on', l.dataset.k === k)); };
+  function frame() {
+    ticking = false; const vh = innerHeight; let k = 'hero', act = null;
+    for (const t of trig) { const r = t.getBoundingClientRect(); if (r.top <= vh * .6) { k = t.dataset.bg; act = r; } }
+    setBg(k);
+    const max = document.documentElement.scrollHeight - vh; prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    if (RM) return;
+    document.querySelectorAll('[data-speed]').forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+      el.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed)).toFixed(1)}px,0)`; });
+    document.querySelectorAll('.pcard, .kc .im').forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      el.style.backgroundPosition = `center ${(50 + (r.top + r.height / 2 - vh / 2) / vh * 30).toFixed(1)}%`; });
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); setTimeout(frame, 0);
+  const top = document.getElementById('top'), onS = () => top.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onS, { passive: true }); onS();
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  setTimeout(() => document.querySelectorAll('section:not(.hero) .head, section:not(.hero) table, .map, .cards, .kat .kc, .qa, .kpis, .box').forEach(el => { if (io) { el.classList.add('rv'); io.observe(el); } }), 0);
+
+  /* Bölüm 2 */
+  set('mevcut-kpi', `<table><tr><th>Gösterge (bugün)</th><th class="n">Değer</th><th>Ne anlama geliyor?</th></tr>
+    <tr><td>Güneşten elektrik payı</td><td class="n">%${nf(B.cov)}</td><td>Elektriğin büyük kısmı şebekeden.</td></tr>
+    <tr><td>Geri kazanılan su payı</td><td class="n">%${nf(B.wCov)}</td><td>Suyun neredeyse tamamı şebeke ve kuyudan.</td></tr>
+    <tr><td>Elektrik kesintisinde dayanma</td><td class="n">${nf(B.autoE, 1)} saat</td><td>Kritik laboratuvarlar birkaç saat sonra durur.</td></tr>
+    <tr><td>Su kesintisinde dayanma</td><td class="n">${nf(B.autoW)} gün</td><td>Bir haftalık kesinti temel ihtiyaçları zorlar.</td></tr>
+    <tr><td>Önlenen karbon</td><td class="n">${nf(B.co2)} t/yıl</td><td>2050 hedefinin %${nf(B.netZeroPct)}’i.</td></tr>
+    <tr><td>Taşma riski olan yağmur</td><td class="n">${nf(B.over)} m³/yıl</td><td>Depolanamayan, yol ve otoparkta biriken su.</td></tr></table>`);
+
+  /* Bölüm 4 katalog */
+  const KAT = [
+    ['Çatı yağmur suyu toplama ve depo', 'Çatı yağmurunu depolar, sulamada kullanır', 'Kuraklık, taşkın', 'UV dayanımlı HDPE veya betonarme depo, ilk yıkama filtresi', '0–2 pilot, 3–5'],
+    ['Gri su arıtma ve çift tesisat', 'Lavabo ve duş suyunu arıtıp tuvalet ve sulamaya verir', 'Kuraklık', 'Membran biyoreaktör + UV; ayrı içme ve kullanım suyu tesisatı', '6–10'],
+    ['Yağmur bahçesi ve biyolojik hendek', 'Yüzey akışını yavaşlatıp toprağa süzer', 'Taşkın, ısı', 'Kum, çakıl, organik toprak, yerel bitkiler', '0–2 pilot, 6–10'],
+    ['Suyu emen otopark ve yaya yolu', 'Yağmurun toprağa girmesini sağlar', 'Taşkın, ısı', 'Boşluklu beton parke, filtre geotekstil, kırmataş', '0–2'],
+    ['Taşkın tutma havuzu', 'Sağanakta suyu geçici olarak tutar', 'Taşkın', 'Sızdırmaz geomembran, acil taşma güzergâhı', '3–5'],
+    ['Kurakçıl peyzaj ve damla sulama', 'Çim yerine az su isteyen bitkiler', 'Kuraklık, ısı', 'Yerel bitkiler, mineral malç, nem sensörlü sulama', '3–5'],
+    ['Yeşil çatı', 'Binayı serinletir, yağmuru tutar', 'Isı, taşkın', 'Hafif agregalı yetiştirme ortamı', '3–5'],
+    ['Ekolojik koridor ve gölgeli yaya aksı', 'Gölge ve canlı yaşamı için kesintisiz yeşil hat', 'Isı', 'Yerel ağaç ve çalılar', '6–10'],
+    ['Çatı ve otopark güneş panelleri', 'Kampüsün elektriğini yerinde üretir', 'Kesinti, karbon', 'Monokristal PV, alüminyum profil; yansıma analizi', '0–2 pilot, 3–5, 6–10'],
+    ['Batarya ve mikroşebeke', 'Kesintide kritik binaları besler', 'Kesinti', 'LFP batarya, akıllı inverter, ada modu', '3–5, 6–10'],
+    ['Yalıtım, Low-E cam, güneş kırıcı, LED', 'Isıtma, soğutma ve aydınlatma tüketimini düşürür', 'Isı, enerji', 'Taş yünü, XPS, Low-E cam, sensörlü LED', '0–2, 3–5'],
+    ['Kompost ve atık ayrıştırma', 'Organik atığı gübreye çevirir', 'Karbon, kuraklık', 'Kapalı tambur kompost (≈ 2,5 t/gün)', '0–2 pilot, 3–5'],
+    ['Zemin etüdü, yapı envanteri, güçlendirme', 'Depreme karşı zayıf yapıları bulur ve güçlendirir', 'Deprem', 'SPT, CPT, MASW; Vs30; düşük karbonlu güçlendirme', '0–2, 3–5'],
+    ['Zemin ve yapı sağlığı izleme', 'Oturma ve hasarı erken fark eder', 'Deprem', 'İvmeölçer, yeraltı suyu gözlem kuyusu', '6–10'],
+    ['Bisiklet–yaya ağı ve elektrikli ring', 'Araç kullanımını ve karbonu azaltır', 'Karbon, ısı', 'Geçirgen kaplama, LED aydınlatma, şarj noktaları', '0–2, 3–5'],
+    ['Akıllı sayaçlar ve dijital ikiz', 'Su, enerji ve atığı anlık izler', 'Tümü', 'Akıllı sayaç, sensör, CBS + BIM', '0–2, 6–10']
+  ];
+  const KIMG = ['depo', 'grisu', 'biyohendek', 'golge', 'sulak', 'kurakcil', 'yesil-cati', 'koridor', 'ges-otopark', 'batarya', 'cephe', 'atik', 'zemin', 'izleme', 'bisiklet', 'dijital'];
+  $('#katalog-t').innerHTML = KAT.map((r, i) => `<article class="kc"><div class="im" style="background-image:url(assets/rapor/${KIMG[i]}.jpg)"><span>${r[4]} yıl</span></div><div class="bd"><h4>${r[0]}</h4><p>${r[1]}</p><div class="rs">${r[2].split(', ').map(x => `<em>${x}</em>`).join('')}</div><div class="mt">${r[3]}</div></div></article>`).join('');
+
+  /* Bölüm 5 */
+  const PIMG = { ucuz: 'yagmur-bahcesi', orta: 'ges-cati', pahali: 'batarya' };
+  set('sen-cards', [U, O, P].map(s => `<a class="pcard" href="./ikiz3d.html#butce" style="background-image:url(assets/rapor/${PIMG[s.k]}.jpg)"><span class="lb">[ ${s.n} paket ]</span><span class="arr">→</span><div class="big">${M(add(s.r))}<small>ek yatırım</small></div><p>${s.d}</p></a>`).join(''));
+  const rows = [
+    ['Ek yatırım', r => M(add(r))], ['Yıllık ek tasarruf', r => '$' + nf(gain(r) / 1e3) + ' bin'], ['Ek yatırımın geri dönüşü', r => nf(pbk(r), 1) + ' yıl'],
+    ['Güneşten elektrik', r => '%' + nf(r.cov)], ['Geri kazanılan su', r => '%' + nf(r.wCov)], ['Elektrik kesintisinde', r => nf(r.autoE, 1) + ' saat'],
+    ['Su kesintisinde', r => nf(r.autoW) + ' gün'], ['Önlenen karbon', r => nf(r.co2) + ' t/yıl'], ['2050 net-sıfır hedefine yakınlık', r => '%' + nf(r.netZeroPct)],
+    ['Taşma riski olan yağmur', r => nf(r.over) + ' m³']];
+  set('sen-t', `<tr><th>Gösterge</th>${SC.map(s => `<th class="n">${s.n}</th>`).join('')}</tr>` + rows.map(([l, f]) => `<tr><td>${l}</td>${SC.map((s, i) => `<td class="n">${i === 0 && /Ek|geri dönüşü/.test(l) ? '—' : i === 4 && /geri dönüşü/.test(l) ? nf(pbk(s.r, true), 1) + ' yıl' : f(s.r)}</td>`).join('')}</tr>`).join(''));
+  set('sen-yorum', [
+    `<b>Ucuz</b> paket parasını en hızlı geri getirir (${nf(pbk(U.r), 1)} yıl), ama kampüsü krize hazırlamaz: kesintide ${nf(U.r.autoE, 1)} saat, su kesintisinde ${nf(U.r.autoW)} gün.`,
+    `<b>Orta</b> paket her dolardan en dengeli sonucu verir. Taşma riskini neredeyse sıfırlar (${nf(O.r.over)} m³), elektriğin dörtte üçünü yerinde üretir ve kesintide bir güne yakın dayanır.`,
+    `<b>Pahalı</b> paket, yıllık bazda elektrikte kendine yeten ve kesintide bir buçuk gün dayanan tek seçenek. Ek yatırımın geri dönüşü ${nf(pbk(P.r), 1)} yıl.`,
+    `<b>ESCO</b> ile pahalı paketin üniversiteye maliyeti ${M(add(P.r))} yerine ${M(add(PE.r))} olur. İlk 10 yıl tasarrufun yaklaşık %22’si şirkete gittiği hesaba katılınca geri dönüş ${nf(pbk(PE.r, true), 1)} yıla iner.`,
+    `Önerimiz: Önce ucuz paketle ölçüp denemeler yapmak, 3–5. yılda orta pakete geçmek ve 6–10. yılda ESCO desteğiyle pahalı pakete ulaşmak. Bölüm 8’deki yol haritası bu sırayı izler.`
+  ].map(x => `<li>${x}</li>`).join(''));
+
+  /* Bölüm 6 */
+  set('kpi-t', `<tr><th>KPI</th><th>Birim</th>${SC.slice(0, 4).map(s => `<th class="n">${s.n}</th>`).join('')}<th>Hedef</th></tr>` + [
+    ['Güneşten elektrik payı', '%', r => nf(r.cov), '≥ %100, yıllık denge'],
+    ['Güneş paneli gücü', 'kWp', r => nf(r.kwp), 'Uygun tüm çatılar'],
+    ['Geri kazanılan su payı', '%', r => nf(r.wCov), 'Uygun kullanımlarda alternatif su'],
+    ['Elektrik kesintisinde dayanma', 'saat', r => nf(r.autoE, 1), '≥ 24 saat kritik yük'],
+    ['Su kesintisinde dayanma', 'gün', r => nf(r.autoW), '15–30 gün'],
+    ['Önlenen karbon', 't CO₂/yıl', r => nf(r.co2), '2050 net-sıfır'],
+    ['Taşma riski olan yağmur', 'm³/yıl', r => nf(r.over), '0'],
+    ['Kriz dayanıklılığı', '0–100', r => nf(resil(r)), '100'],
+    ['25 yıllık net kazanç (NPV)', '$ M', r => nf(r.npv / 1e6, 2), '> 0']
+  ].map(([a, u, f, h]) => `<tr><td>${a}</td><td>${u}</td>${SC.slice(0, 4).map(s => `<td class="n">${f(s.r)}</td>`).join('')}<td>${h}</td></tr>`).join('')
+    + `<tr><td colspan="7" class="note">Modelde ölçülmeyen ama izlenecek KPI’lar: enerji tüketiminde baz yıla göre %20 azalma (5. yıl), kişi başı atık (kg/kişi·gün), ayrı toplama oranı, yeşil alan oranı (bugün %6), geçirgen yüzey artışı, yağış sonrası yağmur bahçesi boşalma süresi, acil tahliye süresi, ortalama yürüme mesafesi, toplu taşıma kullanım oranı.</td></tr>`);
+  set('topsis-t', `<tr><th>Sıra</th><th>Senaryo</th><th class="n">İlk yatırım</th><th class="n">NPV</th><th class="n">Elektrik</th><th class="n">Su</th><th class="n">Karbon</th><th class="n">Dayanıklılık</th><th class="n">TOPSIS puanı</th></tr>`
+    + rk.map((i, k) => { const r = ALT[i].r; return `<tr class="${k === 0 ? 'best' : ''}"><td>${k + 1}</td><td>${ALT[i].n}</td><td class="n">${M(r.capex)}</td><td class="n">${M(r.npv)}</td><td class="n">%${nf(r.cov)}</td><td class="n">%${nf(r.wCov)}</td><td class="n">${nf(r.co2)} t</td><td class="n">${nf(resil(r))}</td><td class="n"><b>${nf(ci[i], 3)}</b></td></tr>`; }).join('')
+    + `<tr><td colspan="9" class="note">Ağırlıklar (dengeli jüri): ilk yatırım 0,12 • NPV 0,24 • elektrik 0,18 • su 0,12 • karbon 0,20 • dayanıklılık 0,14. İlk yatırım ve NPV, bugünkü sistem dahil toplam değerlerdir.</td></tr>`);
+  const sens = Object.entries(PROF).map(([n, w]) => [n, rank(topsis(ALT, w))]);
+  set('sens-t', `<tr><th>Bakış açısı</th><th>1.</th><th>2.</th><th>3.</th></tr>` + sens.map(([n, r]) => `<tr><td>${n}</td>${r.slice(0, 3).map(i => `<td>${ALT[i].n}</td>`).join('')}</tr>`).join(''));
+  const firsts = [...new Set(sens.map(([, r]) => ALT[r[0]].n))];
+  set('sens-yorum', firsts.length === 1 ? `Dört bakış açısında da birinci <b>${firsts[0]}</b> oluyor; sonuç ağırlıklara karşı dayanıklı.` : `Birinci senaryo bakış açısına göre değişiyor (${firsts.join(', ')}). Karar, üniversitenin önceliğine bağlıdır: bütçe sıkıysa ilk yatırımı düşük seçenekler, iklim ve afet öncelikliyse kapsamlı seçenekler öne çıkar.`);
+
+  /* Bölüm 8 */
+  const ST = [{ n: '0–2 yıl', h: 'Ölç, öğren, dene', p: { ges: 30, cistern: 1200, battery: 0.8, greywater: false, compost: false, esco: false } },
+    { n: '3–5 yıl', h: 'Kur ve yaygınlaştır', p: { ges: 65, cistern: 3000, battery: 4.2, greywater: false, compost: true, esco: true } },
+    { n: '6–10 yıl', h: 'Birleştir, akıllandır', p: E.PRESETS.C }];
+  let prev = B; ST.forEach(s => { s.r = run(s.p); s.cost = s.r.capex - prev.capex; prev = s.r; });
+  set('yh-cards', ST.map(s => `<div class="cardx"><b>${s.n} • ${s.h}</b><b class="big">${M(s.cost)}</b><small>modeldeki ek yatırım (ESCO dahil)</small><p style="font-size:13.5px">Güneşten elektrik %${nf(s.r.cov)} • su %${nf(s.r.wCov)} • kesintide ${nf(s.r.autoE, 1)} saat</p></div>`).join(''));
+  set('q6', `Modeldeki ek yatırım ihtiyacı (ESCO dahil, yeşil–mavi altyapı hariç): 0–2 yıl ≈ <b>${M(ST[0].cost)}</b>, 3–5 yıl ≈ <b>${M(ST[1].cost)}</b>, 6–10 yıl ≈ <b>${M(ST[2].cost)}</b>. Her eylemin sorumlusu, KPI’sı ve kaynak ihtiyacı Bölüm 8’de.`);
+  const YH = [
+    ['0–2 yıl', [
+      ['Zemin etütleri ve risk haritası', 'Geoteknik', 'Zemin bilgi sistemi; etüt edilen kritik bina %100', 'Arazi deneyleri (SPT, CPT, MASW)'],
+      ['Yapı envanteri, deprem ön incelemesi', 'İnşaat', 'Envanteri çıkarılan bina %100', 'Mühendislik hizmeti'],
+      ['Sayaç okuma, kaçak tespiti, enerji etüdü', 'Mimarlık / enerji', 'Bina enerji karnesi; kWh/m²·yıl', 'Düşük maliyet; akıllı sayaç'],
+      ['Drenaj haritası, yağmur bahçesi ve geçirgen otopark pilotu', 'Hidroloji / peyzaj', 'Yönetilen akış (m³/yıl); boşalma süresi (saat)', 'Pilot uygulama bütçesi'],
+      [`Güneş paneli pilotu (çatıların %30’u)`, 'Elektrik / mimarlık', `%${nf(ST[0].r.cov)} elektrik; ${nf(ST[0].r.kwp)} kWp`, `Model: ${M(ST[0].cost)} (panel, depo, batarya)`],
+      ['Bisiklet ve yaya ağı planı', 'Mimarlık / ulaşım', 'Ulaşım master planı; bisiklet ağı (km)', 'Planlama'],
+      ['Atık karakterizasyonu ve ayrı toplama pilotu', 'Çevre', 'kg/kişi·gün; ayrı toplama oranı (%)', 'Toplama ekipmanı']]],
+    ['3–5 yıl', [
+      [`Yap-işlet-devret ile güneş santrali (%65) ve 4,2 MWh batarya`, 'Elektrik / strateji (finans)', `%${nf(ST[1].r.cov)} elektrik; kesintide ${nf(ST[1].r.autoE, 1)} saat`, `Model: ${M(ST[1].cost)} (ESCO dahil)`],
+      ['Merkezi yağmur suyu depoları (3.000 m³)', 'Hidroloji / inşaat', 'Toplanan su (m³/yıl); şebeke suyunda azalma (%)', 'Modelde depo dahil'],
+      ['Kompost tesisi', 'Çevre', '≈ 250 t/yıl kompost; bertarafa giden organik atıkta azalma (%)', '≈ $70.000 yatırım + $7.500/yıl (rapor)'],
+      ['Yalıtım, Low-E cam, yeşil çatı', 'Mimarlık', 'Enerji tüketimi baz yıla göre −%20', 'Bina bazlı keşif'],
+      ['Kurakçıl peyzaj, damla sulama, taşkın havuzu', 'Peyzaj / hidroloji', 'Sulama suyu (L/m²); taşkın olayı (adet/yıl)', 'Peyzaj projesi'],
+      ['Zemin iyileştirme ve güçlendirme', 'Geoteknik / inşaat', 'Güçlendirilen öncelikli bina (%)', 'Etüt sonuçlarına göre']]],
+    ['6–10 yıl', [
+      [`Güneş santrali %95, 8,5 MWh batarya, mikroşebeke`, 'Elektrik', `%${nf(ST[2].r.cov)} elektrik; kesintide ${nf(ST[2].r.autoE, 1)} saat`, `Model: ${M(ST[2].cost)} (ESCO dahil)`],
+      ['Gri su arıtma ve çift tesisat', 'Çevre / mekanik', `Alternatif su payı %${nf(ST[2].r.wCov)}; su kesintisinde ${nf(ST[2].r.autoW)} gün`, 'Modelde dahil'],
+      ['Dijital ikiz, akıllı sayaçlar, CBS platformu', 'Bilgi işlem + tüm disiplinler', 'Dijital izlenen tüketim (%)', 'Yazılım ve sensör'],
+      ['Zemin ve yapı sağlığı izleme', 'Geoteknik / inşaat', 'İzlenen kritik yapı (%)', 'İvmeölçer, gözlem kuyusu'],
+      ['Ekolojik koridor, yağmur bahçelerinin yaygınlaşması', 'Peyzaj', 'Yeşil alan oranı (bugün %6); geçirgen yüzey artışı (%)', 'Peyzaj uygulaması'],
+      ['Acil toplanma alanı ve alternatif güzergâhlar', 'Afet / inşaat', 'Tahliye süresi (dakika)', 'Düşük maliyet'],
+      ['Döngüsel atık ve sökülebilir yapı sistemleri', 'Çevre / mimarlık', 'Geri kazanım oranı (%); bertarafa giden atık (t/yıl)', 'LCA ve LCC analizi']]]
+  ];
+  $('#yh-t').insertAdjacentHTML('beforeend', YH.map(([d, L]) => `<tr><th colspan="4" class="grp">${d}</th></tr>` + L.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')).join(''));
+
+  /* Haritalar (campus-near görüntü pikselleri: 1230×762) */
+  const IMG = './assets/kampus-temiz.jpg';
+  const rect = (x, y, w, h, c, lbl) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${c}" fill-opacity=".38" stroke="${c}" stroke-width="3"/>` + (lbl ? txt(x + w / 2, y + h / 2, lbl) : '');
+  const txt = (x, y, t, s = 17) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="${s}" font-weight="700" fill="#0b1b24" stroke="#fff" stroke-width="4" paint-order="stroke" font-family="Segoe UI,sans-serif">${t}</text>`;
+  const dot = (x, y, c, n, r = 13) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="3"/>` + (n ? `<text x="${x}" y="${y + 1}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI,sans-serif">${n}</text>` : '');
+  const ell = (x, y, rx, ry, c, o = .45) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2"/>`;
+  const map = (id, body, leg, title) => { document.getElementById(id).innerHTML = `<svg viewBox="0 0 1230 762" role="img" aria-label="${title}"><image href="${IMG}" width="1230" height="762" opacity=".9"/><rect width="1230" height="762" fill="#fff" opacity=".18"/>${body}<text x="1210" y="40" text-anchor="end" font-size="22" font-weight="700" fill="#0b1b24" stroke="#fff" stroke-width="5" paint-order="stroke" font-family="Segoe UI">K ↑</text></svg><div class="leg"><b style="margin-right:6px">${title}</b>${leg.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`; };
+
+  map('map-fonk',
+    rect(330, 5, 190, 255, '#2563eb', 'Spor') + rect(500, 60, 160, 175, '#9333ea', 'Rektörlük / idari') + rect(640, 240, 320, 250, '#ea580c', 'Akademik bloklar')
+    + rect(320, 295, 140, 150, '#0891b2', 'Laboratuvarlar') + rect(100, 415, 220, 145, '#ea580c', 'Mühendislik') + rect(460, 500, 180, 95, '#ea580c', 'Eğitim')
+    + rect(650, 515, 170, 125, '#ea580c', '') + rect(330, 520, 140, 110, '#db2777', 'Sosyal') + rect(470, 300, 110, 160, '#16a34a', 'Yeşil vadi')
+    + rect(190, 200, 115, 65, '#64748b', 'Otopark') + rect(590, 305, 100, 85, '#64748b', 'Otopark') + rect(100, 630, 270, 130, '#475569', 'Havalimanı bölgesi')
+    + rect(660, 10, 380, 200, '#a16207', 'Gelişme alanı') + dot(975, 560, '#0f172a', 'G') + dot(250, 650, '#0f172a', 'G'),
+    [['#ea580c', 'Eğitim'], ['#0891b2', 'Araştırma'], ['#2563eb', 'Spor'], ['#9333ea', 'İdari'], ['#db2777', 'Sosyal'], ['#16a34a', 'Yeşil alan'], ['#64748b', 'Ulaşım / otopark'], ['#475569', 'Havalimanı'], ['#a16207', 'Gelişme alanı'], ['#0f172a', 'G: giriş kapısı']],
+    'Şekil 2.1 • İşlevsel bölgeler (ekip sunumundaki fonksiyon planına göre, şematik)');
+
+  map('map-risk',
+    ell(248, 232, 85, 50, '#dc2626') + ell(440, 235, 115, 65, '#dc2626') + ell(640, 350, 80, 60, '#dc2626') + ell(170, 600, 65, 130, '#dc2626') + ell(760, 330, 120, 85, '#dc2626', .3) + ell(375, 372, 75, 95, '#dc2626', .3)
+    + ell(500, 380, 45, 95, '#d97706') + ell(620, 450, 65, 40, '#d97706') + ell(940, 480, 60, 55, '#d97706') + ell(445, 92, 40, 55, '#d97706')
+    + [[250, 235], [460, 240], [640, 355], [466, 470], [240, 540], [560, 647], [740, 600], [330, 270], [840, 480]].map(([x, y]) => dot(x, y, '#2563eb', '', 11)).join('')
+    + [[190, 350], [640, 530], [900, 470]].map(([x, y]) => dot(x, y, '#7c3aed', 'Z')).join('') + rect(320, 295, 140, 150, '#0f172a', '') + txt(390, 470, 'Kritik yük: laboratuvarlar', 15)
+    + rect(100, 630, 270, 130, '#eab308', '') + txt(235, 735, 'Yansıma ve mania sınırı', 15),
+    [['#dc2626', 'Isı adası (sert yüzey)'], ['#d97706', 'Kuraklıktan etkilenen yeşil alan'], ['#2563eb', 'Su birikme noktası'], ['#7c3aed', 'Z: zemin etüdü önceliği'], ['#0f172a', 'Kesintiye hassas kritik yük'], ['#eab308', 'Havalimanı etki alanı']],
+    'Şekil 3.1 • Risk haritası (şematik; konumlar modelden ve uydu yorumundan)');
+
+  const S1 = '#0ea5e9', S2 = '#16a34a', S3 = '#9333ea';
+  map('map-master',
+    `<polyline points="966,572 968,610 960,650 760,648 560,646 400,648 244,646 240,560 240,470 240,380 244,290 350,286 452,282 530,262 615,246 660,300 730,380 800,450 880,500 950,535 966,572" fill="none" stroke="${S1}" stroke-width="7" stroke-dasharray="14 8"/>`
+    + dot(497, 425, S1, '1') + rect(195, 205, 105, 55, S1, '') + dot(248, 232, S1, '2') + [[190, 350], [640, 530], [900, 470]].map(([x, y]) => dot(x, y, S1, '3')).join('')
+    + dot(452, 282, S1, '4') + dot(370, 222, S1, '5')
+    + dot(248, 212, S2, '6') + dot(285, 190, S2, '7') + ell(200, 375, 60, 36, S2, .4) + dot(200, 375, S2, '8') + ell(945, 480, 30, 22, S2, .5) + dot(945, 480, S2, '9') + dot(650, 470, S2, '10') + dot(298, 560, S2, '11') + dot(640, 350, S2, '12') + dot(925, 598, S2, '13')
+    + `<line x1="530" y1="8" x2="1010" y2="283" stroke="${S3}" stroke-width="16" stroke-opacity=".45" stroke-linecap="round"/>` + dot(760, 150, S3, '14') + dot(484, 228, S3, '15') + dot(525, 366, S3, '16') + dot(590, 470, S3, '17') + dot(850, 520, S3, '17') + dot(560, 196, S3, '18'),
+    [[S1, '0–2 yıl: 1 yağmur bahçesi • 2 suyu emen otopark • 3 zemin etüdü • 4 bisiklet yolu (kesikli) ve atık noktaları • 5 güneş paneli pilotu'],
+     [S2, '3–5 yıl: 6 panelli otopark gölgeliği • 7 yeşil çatı • 8 kurakçıl bahçe • 9 taşkın havuzu • 10 yağmur suyu depoları • 11 kompost • 12 şarj • 13 batarya']],
+    'Şekil 7.1 • Master plan');
+  document.querySelector('#map-master .leg').insertAdjacentHTML('beforeend', `<span><i style="background:${S3}"></i>6–10 yıl: 14 ekolojik koridor • 15 acil toplanma alanı • 16 gri su göleti • 17 yağmur bahçeleri • 18 sensörler ve dijital ikiz merkezi</span>`);
+})();
+</script>
+</body>
+</html>

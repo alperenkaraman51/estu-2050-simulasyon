@@ -140,10 +140,11 @@
     var self = prod > 0 ? (S / prod) * 100 : 100;
 
     // 3. Su döngüsü, sarnıç doluluğu (tl), pik yağış aşımı (over), su otonomisi (autoW)
-    var annualWaterNeed = cfg.pop * 54.138; // ~785.000 m³/yıl
+    // Ekip raporu: bina içi 134.750 + peyzaj sulama 98.398 = ~233.148 m³/yıl (bina payı nüfusla ölçeklenir)
+    var annualWaterNeed = 134750 * (cfg.pop / DEF.pop) + 98398;
     var catchmentArea = cfg.roof * 2.4 + 260000;
     var runoffCoeff = 0.84;
-    var greySaved = cfg.greywater ? (annualWaterNeed * 0.2356) : 0; // ~185.000 m³
+    var greySaved = cfg.greywater ? (annualWaterNeed * 0.2356) : 0; // ~55.000 m³
     var rainHarvested = 0;
     var over = 0;
     var tl = [];
@@ -153,7 +154,8 @@
       var inflow = (mRainMm / 1000) * catchmentArea * runoffCoeff;
       var capCapture = (cfg.cistern / 3500) * 19500 + 4500;
       var captured = Math.min(inflow, capCapture);
-      rainHarvested += captured;
+      // Kullanılabilir yağmur hasadı yalnızca çatılardan; depo ayda en çok 2 kez dolup boşalır (varsayım)
+      rainHarvested += Math.min((mRainMm / 1000) * cfg.roof * runoffCoeff, cfg.cistern * 2);
 
       // Sarnıç kapasitesini aşan pik yağış / taşkın hacmi (over)
       var monthOver = Math.max(0, (inflow - captured) * 0.12 + Math.max(0, (3800 - cfg.cistern) * 0.04));
@@ -165,7 +167,7 @@
       tl.push(Math.round(level));
     }
 
-    var rainUsed = Math.min(annualWaterNeed * 0.45, rainHarvested * 1.02);
+    var rainUsed = Math.min(annualWaterNeed * 0.45, rainHarvested);
     var totalRecoveredWater = Math.min(annualWaterNeed * 0.88, rainUsed + greySaved);
     var wCov = annualWaterNeed > 0 ? (totalRecoveredWater / annualWaterNeed) * 100 : 0;
 

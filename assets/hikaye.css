@@ -1,0 +1,76 @@
+/* Kolay anlatım katmanı: Sorunlar → Yol Haritası → Kazanımlar + Kaynaklar */
+.story-p{position:fixed;top:70px;left:12px;bottom:74px;width:450px;z-index:12;display:none;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.story-p.show{display:flex}
+.story-p .card,#ozet .card{background:rgba(6,20,31,.93)}
+.story-p .card{padding:14px 16px;flex:none}
+.story-p h2{margin:0 0 6px;font-size:20px;line-height:1.25}
+.story-p .lead{margin:0;font-size:14px;line-height:1.55;color:#c4dbe7}
+body.story #left,body.story #right{visibility:hidden;opacity:0;pointer-events:none}
+body.story #hz,body.story .datebox,body.story #clock,body.story .expert{display:none!important}
+body[data-mode=risk] .tag:not(.st),body[data-mode=yol] .tag:not(.st){visibility:hidden}
+body.story .tag.s{visibility:hidden}
+body[data-mode=kaynak] #labels,body[data-mode=ckkv] #labels{visibility:hidden}
+body:not([data-mode=risk]):not([data-mode=yol]):not([data-mode=ozet]) .tag.st{visibility:hidden}
+.tag.st .t{font-size:13px} .tag.st .box{padding:5px 10px}
+/* risk düğmeleri */
+.rk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rk{display:grid;grid-template-columns:30px 1fr;gap:2px 8px;text-align:left;align-items:center;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:9px 10px;cursor:pointer;font:inherit}
+.rk i{font-style:normal;font-size:22px;grid-row:1/3}
+.rk b{font-size:13.5px} .rk span{font-size:11.5px;color:var(--muted)}
+.rk:hover{border-color:var(--line2)} .rk.on{border-color:var(--cyan);background:rgba(63,208,255,.16)}
+.lv{font-weight:600} .lv.l4{color:#ff8a8a!important} .lv.l3{color:#fdba74!important} .lv.l2{color:#fde68a!important} .lv.l1{color:#a7f3d0!important}
+.sw{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin:12px 0 10px}
+.sw button{border:0;background:transparent;color:var(--muted);padding:10px;font:600 14px inherit;font-size:14px;font-weight:600;cursor:pointer}
+.sw button.on{background:rgba(248,113,113,.24);color:#fff} .sw button.good.on{background:rgba(52,211,153,.28)}
+.st-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.st-list li{font-size:13.5px;line-height:1.5}
+.cap{display:inline-block;font-size:11px;font-weight:600;border-radius:9px;padding:1px 8px;margin-right:6px;background:rgba(63,208,255,.16);color:#9fe6ff}
+.cap.t{background:rgba(251,191,36,.16);color:#fde68a} .cap.u{background:rgba(52,211,153,.16);color:#a7f3d0}
+.big-m{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;text-align:center;background:var(--panel2);border-radius:8px;padding:10px;margin-top:12px}
+.big-m b{display:block;font-size:24px;font-variant-numeric:tabular-nums} .big-m small{font-size:12px;color:var(--muted)}
+.big-m div:last-of-type b{color:var(--green)} .big-m p{grid-column:1/4;margin:6px 0 0;font-size:12.5px;color:#c4dbe7}
+.src{font-size:11.5px;color:var(--muted);line-height:1.45;margin:10px 0 0}
+/* yol haritası */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.tl button{border:1px solid var(--line);border-top:4px solid #40596a;border-radius:6px;background:var(--panel2);color:var(--muted);padding:8px 2px;cursor:pointer;font:inherit;font-size:12px}
+.tl button b{display:block;font-size:14px;color:var(--ink)} .tl button.past{border-top-color:var(--green)}
+.tl button.on{background:rgba(52,211,153,.2);border-color:var(--green);color:#fff}
+.yk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yk div{background:var(--panel2);border-radius:6px;padding:9px 11px}
+.yk span{font-size:12px;color:var(--muted);display:block} .yk b{font-size:22px;color:var(--green);font-variant-numeric:tabular-nums} .yk em{font-style:normal;font-size:12px;color:var(--muted);margin-left:5px}
+.act{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.act:last-child{border:0} .act>i{font-style:normal;font-size:23px;text-align:center}
+.act h4{margin:0 0 2px;font-size:14px} .act p{margin:0;font-size:12.8px;line-height:1.45;color:#b4cbd8}
+.act .btn{font-size:12px;padding:6px 10px;white-space:nowrap}
+.gbtn{font-size:13.5px!important;padding:9px 14px!important;border-radius:6px!important}
+.row-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* kaynaklar */
+#kaynak{right:12px;width:auto;max-width:1180px;margin:0 auto}
+#kaynak table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+#kaynak th{color:var(--muted);text-align:left;font-weight:600;padding:7px 10px;border-bottom:1px solid var(--line)}
+#kaynak td{padding:7px 10px;border-bottom:1px solid rgba(70,200,255,.1);vertical-align:top}
+#kaynak tr.warn td{background:rgba(251,191,36,.09)} #kaynak td:first-child{font-weight:600}
+#kaynak h3{margin:0 0 8px;font-size:16px}
+#info .ph{width:100%;height:130px;object-fit:cover;border-radius:4px;display:block;margin-bottom:8px}
+/* okunabilirlik */
+#info{left:auto;right:12px;transform:none;top:76px;width:320px}
+#info table{font-size:13px}
+.k .l,.sl label,.note,.legend,.chip,.feed div,.sl output{font-size:11.8px} .ch b{font-size:14px} .note{color:var(--muted)}
+.oz-card p,.cmp-row{font-size:13px} .oz-card h4{font-size:14.5px} .oz-eq,.cb em{font-size:12px} .oz-leg,.oz-ctl .lbl{font-size:12px} #tourcap p{font-size:14px}
+.seg button{font-size:12px;padding:6px 10px}
+.modes button{font-size:13px;padding:9px 13px} .modes .num{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:rgba(255,255,255,.16);font-size:11px;margin-right:5px;text-align:center}
+.modes .ex{font-weight:400;font-size:12px}
+@media (max-width:1100px){.story-p{width:380px}}
+@media (max-width:860px){
+  .story-p,#ozet{top:auto;left:8px;right:8px;width:auto;height:42vh;bottom:164px} #kaynak{top:66px;height:auto}
+  #tourcap{left:8px;right:8px;width:auto;transform:none}
+  #info{width:auto;left:8px}
+}
+#dock{width:max-content}
+body[data-mode=butce] .tag:not(.st){visibility:hidden}
+table.bt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.bt th{color:var(--muted);font-weight:600;padding:6px 4px;text-align:right}
+table.bt td{padding:7px 4px;border-top:1px solid rgba(70,200,255,.1);text-align:right;white-space:nowrap}
+table.bt td:first-child{text-align:left;white-space:normal;font-weight:600} table.bt td small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+table.bt .on{color:var(--green);background:rgba(52,211,153,.08)}
+#butce{width:480px}
