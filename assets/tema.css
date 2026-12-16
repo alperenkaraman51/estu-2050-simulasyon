@@ -119,6 +119,9 @@ body.bj-body {
 .lp-btn.lime { background: var(--g-lime); color: var(--g-deep); box-shadow: 0 10px 26px rgba(179, 228, 58, 0.4); }
 .lp-btn.lime:hover { background: var(--g-lime-2); }
 .lp-btn.lime .ar { background: transparent; }
+.lp-btn.red { background: #dc2626; color: #fff; box-shadow: 0 10px 26px rgba(220, 38, 38, 0.38); }
+.lp-btn.red:hover { background: #b91c1c; }
+.lp-btn.red .ar { background: transparent; color: #fff; }
 .lp-btn.dark { background: var(--g-deep); color: #fff; box-shadow: 0 10px 26px rgba(18, 64, 44, 0.3); }
 .lp-btn.dark .ar { background: #fff; color: var(--g-deep); }
 .lp-cards { display: grid; grid-template-columns: repeat(3, 1.25fr) repeat(2, 1fr); gap: 14px; margin-top: auto; padding-top: 48px; }
